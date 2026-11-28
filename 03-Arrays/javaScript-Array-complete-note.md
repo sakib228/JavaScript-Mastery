@@ -1,5 +1,22 @@
 # JavaScript Arrays
 
+## Table of Contents
+- [01. What is an Array?](#01-what-is-an-array)
+- [02. Why Do We Use Arrays?](#02-why-do-we-use-arrays)
+- [03. How Does an Array Work?](#03-how-does-an-array-work)
+- [04. Array Syntax](#04-array-syntax)
+- [05. Basic Array Examples](#05-basic-array-examples)
+- [06. Array Length](#06-array-length)
+- [07. Real-world Examples](#07-real-world-examples)
+- [08. Array Methods](#08-array-methods)
+- [09. Loop with Arrays](#09-loop-with-arrays)
+- [10. Common Mistakes](#10-common-mistakes)
+- [11. Interview Questions](#11-interview-questions)
+- [12. Practice Problems](#12-practice-problems)
+- [13. Summary](#13-summary)
+
+---
+
 ## 01. What is an Array?
 
 **English Explanation:**  
@@ -417,7 +434,7 @@ Mango
 ```
 
 **Explanation:**  
-প্রথমে `i = 0`, তারপর `fruits[0]` থেকে `"Apple"` print হয়। এরপর `i`-এর value বাড়তে থাকে এবং পরবর্তী element print হয়।
+প্রথমে `i = 0`, তারপর `fruits[0]` থেকে `"Apple"` print হয়। এরপর `i`-এর value বাড়তে থাকে (`1`, `2`) এবং পরবর্তী element print হয়।
 
 ### Example: `for...of` Loop
 ```javascript
