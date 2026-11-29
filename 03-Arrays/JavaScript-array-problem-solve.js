@@ -108,6 +108,87 @@ const fruits = ["Apple", "Banana", "Mango"];
 console.log(fruits[fruits.length - 1]);
 // Output: Mango
 
+--------------------------------------------v
+Problem 15: Filter Even Numbers
+/*Question: Given const nums = [12, 7, 19, 24, 30, 5];,
+create a new array containing only the even numbers using a loop.
+Expected Output: [ 12, 24, 30 ] */
+solve :
+const nums = [12, 7, 19, 24, 30, 5];
+const evens = [];
+
+for (let i = 0; i < nums.length; i++) {
+  if (nums[i] % 2 === 0) {
+    evens.push(nums[i]);
+  }
+}
+
+console.log(evens);
+
+--------------------------------------------
+Problem 16: Count Occurrences of a Value
+/* Question: Given const votes = ["yes", "no", "yes", "yes", "no", "yes"];,
+count how many times "yes" appears.
+Expected Output: 4 */
+solve :
+const votes = ["yes", "no", "yes", "yes", "no", "yes"];
+let yesCount = 0;
+
+for (let i = 0; i < votes.length; i++) {
+  if (votes[i] === "yes") {
+    yesCount++;
+  }
+}
+
+console.log(yesCount);
+
+--------------------------------------------
+Problem 17: Reverse an Array Manually
+/* Question: Given const letters = ["A", "B", "C", "D"];,
+create a new reversed array using a loop (without .reverse()).
+Expected Output: [ 'D', 'C', 'B', 'A' ] */
+solve :
+const letters = ["A", "B", "C", "D"];
+const reversed = [];
+
+for (let i = letters.length - 1; i >= 0; i--) {
+  reversed.push(letters[i]);
+}
+
+console.log(reversed);
+
+--------------------------------------------
+Problem 18: Find the Smallest Number
+/* Question: Given const scores = [42, 18, 95, 7, 63];,
+find the smallest number using a loop.
+Expected Output: 7 */
+solve :
+const scores = [42, 18, 95, 7, 63];
+let smallest = scores[0];
+
+for (let i = 1; i < scores.length; i++) {
+  if (scores[i] < smallest) {
+    smallest = scores[i];
+  }
+}
+
+console.log(smallest);
+
+--------------------------------------------
+Problem 19: Double Every Element
+/* Question: Given const prices = [100, 250, 400];,
+create a new array where every price is doubled.
+Expected Output: [ 200, 500, 800 ] */
+solve :
+const prices = [100, 250, 400];
+const doubled = [];
+
+for (let i = 0; i < prices.length; i++) {
+  doubled.push(prices[i] * 2);
+}
+
+console.log(doubled);
+
 
 --------------------------------------------
 Challenge Problems
