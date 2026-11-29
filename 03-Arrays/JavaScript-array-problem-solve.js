@@ -1,4 +1,4 @@
-Basic Level : 
+# Basic Level : 
 --------------
 // Problem 1: Create an Array -
 const fruits = ["Apple", "Banana", "Mango"];
@@ -73,7 +73,8 @@ const cities = ["Dhaka", "Chittagong", "Sylhet", "Khulna"];
 console.log(cities.indexOf("Sylhet"));
 
 --------------------------------------------
-Intermediate Level 
+## Intermediate Level 
+--------------------------------------------
 // Problem 10: Add an Element -
 
 const numbers = [10, 20, 30];
@@ -189,11 +190,10 @@ for (let i = 0; i < prices.length; i++) {
 
 console.log(doubled);
 
-
 --------------------------------------------
-Challenge Problems
+### Challenge Problems :-
 --------------------------------------------
-// Problem 15: Calculate Total Marks -
+// Problem 20: Calculate Total Marks -
 const marks = [80, 75, 90, 85, 70];
 let total = 0;
 
@@ -205,7 +205,7 @@ console.log(total);
 // Output: 400
 
 --------------------------------------------
-// Problem 16: Find the Largest Number - 
+// Problem 21: Find the Largest Number - 
 JavaScript
 const numbers = [10, 45, 20, 80, 35];
 let largest = numbers[0];
@@ -218,3 +218,103 @@ for (let i = 1; i < numbers.length; i++) {
 
 console.log(largest);
 // Output: 80
+
+--------------------------------------------
+Problem 22: Remove Duplicate Values
+/* Question: Given const items = [1, 2, 2, 3, 4, 4, 5, 1];,
+return a new array with all duplicates removed.
+Expected Output: [ 1, 2, 3, 4, 5 ] */
+solve :
+const items = [1, 2, 2, 3, 4, 4, 5, 1];
+const unique = [];
+
+for (let i = 0; i < items.length; i++) {
+  if (!unique.includes(items[i])) {
+    unique.push(items[i]);
+  }
+}
+
+console.log(unique);
+
+--------------------------------------------
+Problem 23: Find the Second Largest Number
+/* Question: Given const numbers = [15, 42, 8, 99, 67, 99];,
+find the second largest distinct number.
+Expected Output: 67 */
+solve :
+const numbers = [15, 42, 8, 99, 67, 99];
+let largest = -Infinity;
+let secondLargest = -Infinity;
+
+for (let i = 0; i < numbers.length; i++) {
+  const num = numbers[i];
+  if (num > largest) {
+    secondLargest = largest;
+    largest = num;
+  } else if (num > secondLargest && num < largest) {
+    secondLargest = num;
+  }
+}
+
+console.log(secondLargest);
+
+--------------------------------------------
+Problem 24: Frequency Counter Object
+/* Question: Given const fruits = ["apple", "banana", "apple", "mango", "banana", "apple"];,
+count the frequency of each fruit in an object.
+Expected Output: { apple: 3, banana: 2, mango: 1 } */
+solve :
+const fruits = ["apple", "banana", "apple", "mango", "banana", "apple"];
+const count = {};
+
+for (let i = 0; i < fruits.length; i++) {
+  const fruit = fruits[i];
+  count[fruit] = (count[fruit] || 0) + 1;
+}
+
+console.log(count);
+
+--------------------------------------------
+Problem 25: Find Pairs That Sum to a Target
+/* Question: Given const arr = [2, 4, 3, 5, 7, 8, 9]; and target = 10,
+print all pairs of numbers that add up to 10.
+Expected Output:
+Plaintext
+[ 2, 8 ]
+[ 3, 7 ] */
+solve :
+const arr = [2, 4, 3, 5, 7, 8, 9];
+const target = 10;
+
+for (let i = 0; i < arr.length; i++) {
+  for (let j = i + 1; j < arr.length; j++) {
+    if (arr[i] + arr[j] === target) {
+      console.log([arr[i], arr[j]]);
+    }
+  }
+}
+
+--------------------------------------------
+Problem 26: Move All Zeros to the End
+/* Question: Given const nums = [0, 1, 0, 3, 12];,
+move all 0s to the end while keeping the relative order of non-zero elements.
+Expected Output: [ 1, 3, 12, 0, 0 ] */
+
+solve :
+const nums = [0, 1, 0, 3, 12];
+const nonZeros = [];
+let zeroCount = 0;
+
+for (let i = 0; i < nums.length; i++) {
+  if (nums[i] === 0) {
+    zeroCount++;
+  } else {
+    nonZeros.push(nums[i]);
+  }
+}
+
+for (let i = 0; i < zeroCount; i++) {
+  nonZeros.push(0);
+}
+
+console.log(nonZeros);
