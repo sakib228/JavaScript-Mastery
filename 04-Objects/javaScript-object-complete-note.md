@@ -108,9 +108,239 @@ console.log(student);
 **Expected Output:**
 ```text
 {
+
   name: "Sakib",
   age: 22,
   department: "CSE",
   university: "BUBT"
 }
 ```
+> **Key Point:** Object ব্যবহার করলে related data একটি meaningful structure-এর মধ্যে রাখা যায়।
+
+---
+
+## 03. How Does an Object Work?
+
+**English Explanation:**  
+A JavaScript object stores data using key-value pairs. Each property has:
+* A **key** (property name)
+* A **value** (property value)
+
+The key is used to identify and access the value.
+
+**সহজ বাংলা Explanation:**  
+Object-এর মধ্যে প্রতিটি data একটি key এবং value দিয়ে তৈরি হয়। Key ব্যবহার করে আমরা নির্দিষ্ট value access করতে পারি।
+
+**Example:**
+```javascript
+const person = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+};
+
+console.log(person.name);
+console.log(person.age);
+console.log(person.city);
+```
+
+**Expected Output:**
+```text
+Sakib
+22
+Dhaka
+```
+
+### Object Structure
+```text
+Object: person
+
+Key          Value
+----------------------
+name         "Sakib"
+age          22
+city         "Dhaka"
+```
+
+### Important Concept
+Object-এর property name সাধারণত `string` বা `symbol` হয়। Property value যেকোনো JavaScript data type হতে পারে, যেমন:
+* String
+* Number
+* Boolean
+* Array
+* Object
+* Function
+* Null
+* Undefined
+
+---
+
+## 04. Object Syntax
+
+### Basic Syntax
+```javascript
+const objectName = {
+  key1: value1,
+  key2: value2,
+  key3: value3
+};
+```
+
+### Syntax Explanation
+
+| Part | Explanation |
+| :--- | :--- |
+| **`const`** | Variable declare করার keyword |
+| **`objectName`** | Object-এর নাম |
+| **`{ }`** | Object তৈরি করার curly braces |
+| **`key`** | Property name |
+| **`value`** | Property value |
+| **`:`** | Key এবং value আলাদা করে |
+| **`,`** | Properties আলাদা করে |
+
+### Example
+```javascript
+const car = {
+  brand: "Toyota",
+  model: "Corolla",
+  year: 2024
+};
+
+console.log(car);
+```
+
+**Expected Output:**
+```text
+{
+  brand: "Toyota",
+  model: "Corolla",
+  year: 2024
+}
+```
+
+> **Important Note:** Object তৈরি করার সময় curly braces `{}` ব্যবহার করা হয়। Array-এর ক্ষেত্রে square brackets `[]` ব্যবহার করা হয়।
+
+---
+
+## 05. Basic Object Examples
+
+### Example 1: Simple Object
+```javascript
+const person = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+};
+
+console.log(person);
+```
+
+**Expected Output:**
+```text
+{
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+}
+```
+
+### Example 2: Access Object Properties
+```javascript
+const student = {
+  name: "Sakib",
+  age: 22,
+  department: "CSE"
+};
+
+console.log(student.name);
+console.log(student.age);
+console.log(student.department);
+```
+
+**Expected Output:**
+```text
+Sakib
+22
+CSE
+```
+
+**Explanation:**  
+Object-এর property access করার জন্য dot notation ব্যবহার করা হয়েছে। `student.name` দিয়ে `student` object-এর `name` property access করা হয়েছে।
+
+### Example 3: Update Object Property
+```javascript
+const student = {
+  name: "Sakib",
+  age: 22
+};
+
+student.age = 23;
+
+console.log(student);
+```
+
+**Expected Output:**
+```text
+{
+  name: "Sakib",
+  age: 23
+}
+```
+
+**Explanation:**  
+Object-এর `age` property-এর value পরিবর্তন করে `23` করা হয়েছে।
+
+---
+
+## 06. Object Properties and Values
+
+**English Explanation:**  
+An object property is a named piece of data stored inside an object. A property consists of a key and its associated value.
+
+**সহজ বাংলা Explanation:**  
+Object-এর মধ্যে যে data রাখা হয়, তাকে property বলা হয়। প্রতিটি property-এর একটি key এবং একটি value থাকে।
+
+**Example:**
+```javascript
+const product = {
+  name: "Laptop",
+  price: 65000,
+  brand: "Acer",
+  available: true
+};
+
+console.log(product.name);
+console.log(product.price);
+console.log(product.brand);
+console.log(product.available);
+```
+
+**Expected Output:**
+```text
+Laptop
+65000
+Acer
+true
+```
+
+### Property Types
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22,
+  isStudent: true,
+  skills: ["HTML", "CSS", "JavaScript"],
+  address: {
+    city: "Dhaka",
+    country: "Bangladesh"
+  }
+};
+```
+
+এখানে object-এর মধ্যে `string`, `number`, `boolean`, `array` এবং nested `object` রাখা হয়েছে।
+
+---
+
+## 07. Accessing Object Properties
+
+JavaScript-এ object property access করার প্রধান দুটি উপায় রয়েছে।
