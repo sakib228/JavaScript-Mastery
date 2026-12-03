@@ -344,3 +344,308 @@ const user = {
 ## 07. Accessing Object Properties
 
 JavaScript-এ object property access করার প্রধান দুটি উপায় রয়েছে।
+### 1. Dot Notation
+
+**Syntax:**
+```javascript
+objectName.propertyName;
+```
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+console.log(user.name);
+console.log(user.age);
+```
+
+**Expected Output:**
+```text
+Sakib
+22
+```
+
+**Explanation:**  
+Dot notation ব্যবহার করে property name সরাসরি লেখা হয়।
+
+### 2. Bracket Notation
+
+**Syntax:**
+```javascript
+objectName["propertyName"];
+```
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+console.log(user["name"]);
+console.log(user["age"]);
+```
+
+**Expected Output:**
+```text
+Sakib
+22
+```
+
+**Explanation:**  
+Bracket notation-এর মধ্যে property name string হিসেবে লেখা হয়।
+
+### 3. Dynamic Property Access
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+const property = "name";
+
+console.log(user[property]);
+```
+
+**Expected Output:**
+```text
+Sakib
+```
+
+> **Important Note:** Dynamic property access-এর জন্য bracket notation ব্যবহার করতে হয়। `user[property]` এখানে `user["name"]` access করে। কিন্তু `user.property` লিখলে সেটি `"property"` নামের key খুঁজবে।
+
+---
+
+## 08. Adding, Updating and Deleting Properties
+
+### 1. Adding Properties
+Object-এর মধ্যে নতুন property যোগ করা যায়।
+
+```javascript
+const user = {
+  name: "Sakib"
+};
+
+user.age = 22;
+
+console.log(user);
+```
+
+**Expected Output:**
+```text
+{
+  name: "Sakib",
+  age: 22
+}
+```
+
+### 2. Updating Properties
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+user.age = 23;
+
+console.log(user.age);
+```
+
+**Expected Output:**
+```text
+23
+```
+
+### 3. Deleting Properties
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+};
+
+delete user.city;
+
+console.log(user);
+```
+
+**Expected Output:**
+```text
+{
+  name: "Sakib",
+  age: 22
+}
+```
+
+**Explanation:**  
+`delete` operator ব্যবহার করে object-এর property remove করা যায়।
+
+---
+
+## 09. Object Methods
+
+**English Explanation:**  
+A method is a function stored as a property of an object.
+
+**সহজ বাংলা Explanation:**  
+Object-এর মধ্যে function রাখা হলে সেটিকে method বলা হয়। Method ব্যবহার করে object-এর data নিয়ে কাজ করা যায়।
+
+**Example:**
+```javascript
+const person = {
+  name: "Sakib",
+
+  greet: function () {
+    console.log("Hello!");
+  }
+};
+
+person.greet();
+```
+
+**Expected Output:**
+```text
+Hello!
+```
+
+### Modern Method Syntax
+```javascript
+const person = {
+  name: "Sakib",
+
+  greet() {
+    console.log("Hello " + this.name);
+  }
+};
+
+person.greet();
+```
+
+**Expected Output:**
+```text
+Hello Sakib
+```
+
+**Explanation:**  
+এখানে `greet()` হলো object method। `this.name` ব্যবহার করে একই object-এর `name` property access করা হয়েছে।
+
+---
+
+## 10. Real-world Examples
+
+### Example 1: Student Information
+```javascript
+const student = {
+  name: "Sakib",
+  age: 22,
+  department: "CSE",
+  university: "BUBT",
+  isActive: true
+};
+
+console.log(student.name);
+console.log(student.department);
+```
+
+**Expected Output:**
+```text
+Sakib
+CSE
+```
+
+> **Real-life Use Case:** University management system-এ student-এর information store করতে object ব্যবহার করা যায়।
+
+### Example 2: Product Information
+```javascript
+const product = {
+  name: "Keyboard",
+  price: 2500,
+  brand: "Fantech",
+  inStock: true
+};
+
+console.log(product.name);
+console.log(product.price);
+```
+
+**Expected Output:**
+```text
+Keyboard
+2500
+```
+
+> **Real-life Use Case:** E-commerce website-এ product details store করতে object ব্যবহার করা হয়।
+
+### Example 3: User Profile
+```javascript
+const user = {
+  username: "sakib",
+  email: "sakib@example.com",
+  role: "Frontend Developer",
+  skills: ["HTML", "CSS", "JavaScript"]
+};
+
+console.log(user.username);
+console.log(user.skills);
+```
+
+**Expected Output:**
+```text
+sakib
+[ 'HTML', 'CSS', 'JavaScript' ]
+```
+
+> **Real-life Use Case:** User profile, dashboard এবং authentication system-এ object ব্যবহার করা হয়।
+
+### Example 4: API Response
+```javascript
+const response = {
+  status: 200,
+  message: "Success",
+  data: {
+    name: "Sakib",
+    age: 22
+  }
+};
+
+console.log(response.data.name);
+```
+
+**Expected Output:**
+```text
+Sakib
+```
+
+> **Real-life Use Case:** API থেকে পাওয়া JSON data সাধারণত JavaScript object-এর মতো structure-এ থাকে।
+
+---
+
+## 11. Output Explanation
+
+**Example:**
+```javascript
+const product = {
+  name: "Laptop",
+  price: 50000
+};
+
+product.price = 45000;
+
+console.log(product.name);
+console.log(product.price);
+```
+
+### Step-by-step Execution
+* **Step 1: Object Declaration** — `product` নামের একটি object তৈরি হয়েছে (`name: "Laptop"`, `price: 50000`)।
+* **Step 2: Update Property** — `product.price = 45000;` এর মাধ্যমে `price` property-এর value আপডেট হয়েছে।
+* **Step 3: Access Property** — `console.log(product.name);` এর output হলো `Laptop`।
+* **Step 4: Access Updated Value** — `console.log(product.price);` এর output হলো `45000`।
+
+**Final Output:**
+```text
+Laptop
+45000
+```
