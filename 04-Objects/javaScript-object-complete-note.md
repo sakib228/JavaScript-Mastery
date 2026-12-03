@@ -649,3 +649,402 @@ console.log(product.price);
 Laptop
 45000
 ```
+---
+
+## 12. Object vs Array
+
+**English Explanation:**  
+An object stores data using named properties, while an array stores elements in an ordered collection using numeric indexes.
+
+**সহজ বাংলা Explanation:**  
+Object-এর data key দিয়ে access করা হয়। Array-এর data index দিয়ে access করা হয়।
+
+**Example:**
+```javascript
+const student = {
+  name: "Sakib",
+  age: 22
+};
+
+const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(student.name);
+console.log(fruits[0]);
+```
+
+**Expected Output:**
+```text
+Sakib
+Apple
+```
+
+### Comparison Table
+
+| Feature | Object | Array |
+| :--- | :--- | :--- |
+| **Structure** | Key-value pairs | Ordered elements |
+| **Access** | Property key | Index (`0`, `1`, `2`...) |
+| **Syntax** | `{}` | `[]` |
+| **Example** | `user.name` | `fruits[0]` |
+| **Use** | Related information | List of items |
+
+---
+
+## 13. Common Mistakes
+
+### Mistake 1: Using Incorrect Property Name
+```javascript
+const user = {
+  name: "Sakib"
+};
+
+console.log(user.Name);
+```
+
+**Output:**
+```text
+undefined
+```
+
+**Why?**  
+JavaScript property names are case-sensitive। `name` এবং `Name` এক নয়।
+
+**Correct:**
+```javascript
+console.log(user.name);
+// Output: Sakib
+```
+
+### Mistake 2: Forgetting Quotes in Bracket Notation
+```javascript
+const user = {
+  name: "Sakib"
+};
+
+console.log(user["name"]);
+```
+
+**Correct Output:**
+```text
+Sakib
+```
+
+> Bracket notation-এ সরাসরি property key ব্যবহার করলে সেটি string হিসেবে quote-এর ভেতরে লিখতে হয়।
+
+### Mistake 3: Using Dot Notation for Dynamic Properties
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+const property = "name";
+
+console.log(user.property);
+```
+
+**Output:**
+```text
+undefined
+```
+
+**Correct:**
+```javascript
+console.log(user[property]);
+// Output: Sakib
+```
+
+### Mistake 4: Reassigning a `const` Object
+```javascript
+const user = {
+  name: "Sakib"
+};
+
+user = {
+  name: "Rahim"
+};
+```
+
+**Output:**
+```text
+TypeError
+```
+
+**Why?**  
+`const` variable-কে নতুন object দিয়ে reassign করা যায় না। তবে object-এর property update করা যায়।
+
+**Correct:**
+```javascript
+user.name = "Rahim";
+
+console.log(user.name);
+// Output: Rahim
+```
+
+### Mistake 5: Accessing a Missing Property
+```javascript
+const user = {
+  name: "Sakib"
+};
+
+console.log(user.age);
+```
+
+**Output:**
+```text
+undefined
+```
+
+কারণ object-এর মধ্যে `age` property নেই।
+
+### Mistake 6: Forgetting Commas
+```javascript
+const user = {
+  name: "Sakib"
+  age: 22
+};
+```
+
+এটি `SyntaxError` তৈরি করবে।
+
+**Correct:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+```
+
+---
+
+## 14. Interview Questions
+
+### Q1. What is an object in JavaScript?
+* **English:** An object is a collection of related data and functionality stored as key-value pairs.
+* **বাংলা:** Object হলো related data এবং functionality-কে key-value pair আকারে রাখার একটি structure।
+
+### Q2. Why do we use objects?
+* **English:** Objects help us organize related data, represent real-world entities, and write maintainable code.
+* **বাংলা:** Related data organized রাখতে এবং real-world entity represent করতে object ব্যবহার করা হয়।
+
+### Q3. What is a property?
+* **English:** A property is a named value stored inside an object.
+* **বাংলা:** Object-এর মধ্যে key-value pair আকারে থাকা data-কে property বলা হয়।
+
+### Q4. What is an object method?
+* **English:** A method is a function stored as a property of an object.
+* **বাংলা:** Object-এর property হিসেবে থাকা function-কে method বলা হয়।
+
+### Q5. How can we access object properties?
+* **English:** We can access object properties using dot notation or bracket notation.
+* **বাংলা:** Dot notation এবং bracket notation ব্যবহার করে object property access করা যায়।
+
+### Q6. What is the difference between dot notation and bracket notation?
+* **English:** Dot notation uses a fixed property name, while bracket notation can use a string or a dynamic expression.
+* **বাংলা:** Dot notation-এ property name সরাসরি লেখা হয়, আর bracket notation-এ dynamic property access করা যায়।
+
+### Q7. Can we change properties of a `const` object?
+* **English:** Yes, we can modify its properties, but we cannot reassign the object variable.
+* **বাংলা:** `const` object-এর property পরিবর্তন করা যায়, কিন্তু variable-টিকে নতুন object দিয়ে reassign করা যায় না।
+
+### Q8. What happens when we access a missing property?
+* **English:** Accessing a missing property usually returns `undefined`.
+* **বাংলা:** Object-এর missing property access করলে সাধারণত `undefined` পাওয়া যায়।
+
+### Q9. Can an object contain another object?
+* **English:** Yes, an object can contain another object as a property. This is called a nested object.
+* **বাংলা:** একটি object-এর property হিসেবে আরেকটি object রাখা যায়। এটিকে nested object বলা হয়।
+
+### Q10. Can an object contain an array?
+* **English:** Yes, an object can contain an array as a property value.
+* **বাংলা:** Object-এর property value হিসেবে array রাখা যায়।
+
+---
+
+## 15. Practice Problems
+
+### Beginner Level
+
+#### Problem 1: Create a Person Object
+Create an object named `person` with the following properties:
+* `name`: `"Sakib"`
+* `age`: `22`
+* `city`: `"Dhaka"`
+
+Print the object.
+
+#### Problem 2: Access Object Properties
+Given:
+```javascript
+const student = {
+  name: "Sakib",
+  department: "CSE",
+  university: "BUBT"
+};
+```
+Print:
+* Student name
+* Department
+* University
+
+```text
+Expected Output:
+Sakib
+CSE
+BUBT
+```
+
+#### Problem 3: Update Object Property
+Given:
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+```
+Update the `age` to `23`.
+
+```text
+Expected Output:
+23
+```
+
+#### Problem 4: Add a New Property
+Given:
+```javascript
+const product = {
+  name: "Laptop",
+  price: 50000
+};
+```
+Add a new property: `brand: "Acer"`. Print the updated object.
+
+---
+
+### Intermediate Level
+
+#### Problem 5: Delete a Property
+Given:
+```javascript
+const student = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+};
+```
+Delete the `city` property.
+
+#### Problem 6: Use Bracket Notation
+Given:
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+```
+Create a variable:
+```javascript
+const property = "name";
+```
+Access the value using bracket notation.
+
+```text
+Expected Output:
+Sakib
+```
+
+#### Problem 7: Create an Object Method
+Create an object named `person` with:
+* `name`: `"Sakib"`
+
+Create a method named `greet()` that prints:
+```text
+Hello Sakib
+```
+
+---
+
+### Challenge Problems
+
+#### Problem 8: Calculate Product Total
+Create an object:
+```javascript
+const product = {
+  name: "Keyboard",
+  price: 2500,
+  quantity: 3
+};
+```
+Calculate the total price.
+
+```text
+Expected Output:
+7500
+```
+
+#### Problem 9: Student Result
+Create an object:
+```javascript
+const student = {
+  name: "Sakib",
+  marks: 85
+};
+```
+If `marks` are greater than or equal to `80`, print:
+```text
+Excellent Result
+```
+Otherwise, print:
+```text
+Keep Practicing
+```
+
+#### Problem 10: Nested Object
+Create an object:
+```javascript
+const student = {
+  name: "Sakib",
+  address: {
+    city: "Dhaka",
+    country: "Bangladesh"
+  }
+};
+```
+Print:
+* Student name
+* City
+* Country
+
+```text
+Expected Output:
+Sakib
+Dhaka
+Bangladesh
+```
+
+---
+
+## 16. Summary
+
+| Concept | Meaning |
+| :--- | :--- |
+| **Object** | Collection of key-value pairs |
+| **Property** | Data stored inside an object |
+| **Key** | Property name |
+| **Value** | Property value |
+| **Dot Notation** | Access property using `.` |
+| **Bracket Notation** | Access property using `[]` |
+| **Object Method** | Function stored inside an object |
+| **Nested Object** | Object inside another object |
+| **`delete`** | Removes an object property |
+| **`this`** | Refers to the current context |
+
+### Final Reminder
+* Objects store related data using key-value pairs.
+* Use `{}` to create an object.
+* Use dot notation or bracket notation to access properties.
+* Object properties can be added, updated, and deleted.
+* Functions stored inside objects are called methods.
+* Objects are widely used in JavaScript, React, API data, and real-world applications.
+
+Keep practicing objects because they are one of the most important foundations of JavaScript and modern web development.
