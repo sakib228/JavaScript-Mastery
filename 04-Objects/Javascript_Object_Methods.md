@@ -180,3 +180,135 @@ console.log(target); // { a: 99, b: 2, c: 3 }
 > দুইটা object merge করে নতুন object বানাও (original object পরিবর্তন না করে)।
 
 ---
+### 6. `Object.create()`
+
+**কী কাজ করে:**  
+একটা নির্দিষ্ট prototype দিয়ে নতুন object তৈরি করে।
+
+**কীভাবে কাজ করে:**  
+প্রথম argument হিসেবে prototype নেয়, এবং দ্বিতীয় argument-এ নতুন object-এর properties define করা যায়।
+
+**কোথায় লাগে:**  
+- Inheritance তৈরি করতে
+- Pure prototype-based object বানাতে
+- `null` prototype object বানাতে (security-এর জন্য)
+
+**উদাহরণ:**
+```javascript
+const animal = {
+  eats: true,
+  walk() {
+    console.log("Walking...");
+  }
+};
+
+const rabbit = Object.create(animal);
+rabbit.jumps = true;
+
+console.log(rabbit.eats); // true (inherited)
+rabbit.walk();            // Walking...
+```
+
+> **Practice Question:**  
+> `Object.create()` দিয়ে একটা object বানাও যার prototype হবে `{ greet() { console.log("Hello") } }`।
+
+---
+
+### 7. `Object.freeze()`
+
+**কী কাজ করে:**  
+Object-কে সম্পূর্ণ lock করে দেয়। কোনো property add, delete বা change করা যায় না।
+
+**কীভাবে কাজ করে:**  
+Object-কে immutable করে তোলে (shallow freeze)। Nested object freeze হয় না।
+
+**কোথায় লাগে:**  
+- Configuration object lock করতে
+- Constant data রাখতে
+- অনিচ্ছাকৃত mutation বা bug কমাতে
+
+**উদাহরণ:**
+```javascript
+const config = { api: "[https://api.example.com](https://api.example.com)", version: 1 };
+Object.freeze(config);
+
+config.version = 2;     // কাজ করবে না
+config.newProp = "x";   // কাজ করবে না
+
+console.log(config);    // { api: "[https://api.example.com](https://api.example.com)", version: 1 }
+```
+
+> **Practice Question:**  
+> একটা object freeze করে দেখাও যে property-এর value change হচ্ছে না।
+
+---
+
+### 8. `Object.seal()`
+
+**কী কাজ করে:**  
+নতুন property add বা delete করা যায় না, কিন্তু existing property-এর value change করা যায়।
+
+**কীভাবে কাজ করে:**  
+প্রতিটি property-এর জন্য `configurable: false` করে দেয়, কিন্তু `writable` আগের মতোই থাকে।
+
+**কোথায় লাগে:**  
+- Object-এর structure fix রাখতে চাইলে কিন্তু value update করতে চাইলে
+
+**উদাহরণ:**
+```javascript
+const user = { name: "Rafi" };
+Object.seal(user);
+
+user.name = "Rafi Updated"; // সম্ভব
+user.age = 25;              // সম্ভব না
+delete user.name;           // সম্ভব না
+
+console.log(user);          // { name: "Rafi Updated" }
+```
+
+---
+
+### 9. `Object.preventExtensions()`
+
+**কী কাজ করে:**  
+Object-এ নতুন property add করা বন্ধ করে দেয়। তবে existing property delete ও modify করা যায়।
+
+**কীভাবে কাজ করে:**  
+Object-কে non-extensible করে তোলে।
+
+**কোথায় লাগে:**  
+- Object-এ নতুন কোনো property আসা বন্ধ করতে চাইলে
+
+**উদাহরণ:**
+```javascript
+const item = { title: "Book" };
+Object.preventExtensions(item);
+
+item.price = 300;   // কাজ করবে না
+item.title = "Pen"; // কাজ করবে
+console.log(item);  // { title: "Pen" }
+```
+
+---
+
+### 10. `Object.is()`
+
+**কী কাজ করে:**  
+দুইটা value একই কিনা চেক করে (`===` এর চেয়েও stricter)।
+
+**কীভাবে কাজ করে:**  
+- `NaN === NaN` → `false`, কিন্তু `Object.is(NaN, NaN)` → `true`
+- `+0 === -0` → `true`, কিন্তু `Object.is(+0, -0)` → `false`
+
+**কোথায় লাগে:**  
+- `NaN` চেক করতে
+- Exact strict equality লাগলে
+
+**উদাহরণ:**
+```javascript
+console.log(Object.is(25, 25));     // true
+console.log(Object.is(NaN, NaN));   // true
+console.log(Object.is(+0, -0));     // false
+```
+
+---
