@@ -312,3 +312,126 @@ console.log(Object.is(+0, -0));     // false
 ```
 
 ---
+### 11. `Object.hasOwn()` (Modern - ES2022)
+
+**কী কাজ করে:**  
+কোনো property object-এর নিজস্ব (own) property কিনা চেক করে।
+
+**কীভাবে কাজ করে:**  
+`hasOwnProperty()`-এর modern ও safer version (এটি `Object.create(null)` দিয়ে তৈরি object-এও কাজ করে)।
+
+**কোথায় লাগে:**  
+- `hasOwnProperty()`-এর বদলে নিরাপদভাবে own property চেক করতে
+
+**উদাহরণ:**
+```javascript
+const obj = { name: "Nila" };
+
+console.log(Object.hasOwn(obj, "name"));     // true
+console.log(Object.hasOwn(obj, "toString")); // false
+```
+
+---
+
+### 12. `Object.getOwnPropertyNames()`
+
+**কী কাজ করে:**  
+Object-এর সব own property-এর নাম return করে (non-enumerable সহ)।
+
+**কীভাবে কাজ করে:**  
+`Object.keys()` শুধু enumerable property নেয়, কিন্তু এটি enumerable ও non-enumerable দুটোই নেয়।
+
+**উদাহরণ:**
+```javascript
+const user = { name: "Sakib" };
+Object.defineProperty(user, "secret", { value: 123, enumerable: false });
+
+console.log(Object.keys(user));                // ["name"]
+console.log(Object.getOwnPropertyNames(user)); // ["name", "secret"]
+```
+
+---
+
+### 13. `Object.getPrototypeOf()` & `Object.setPrototypeOf()`
+
+**কী কাজ করে:**  
+- `Object.getPrototypeOf(obj)` → কোনো object-এর prototype দেখায়।
+- `Object.setPrototypeOf(obj, proto)` → কোনো object-এর prototype change করে।
+
+**উদাহরণ:**
+```javascript
+const proto = { role: "Admin" };
+const user = Object.create(proto);
+
+console.log(Object.getPrototypeOf(user) === proto); // true
+```
+
+> **সতর্কতা:** `Object.setPrototypeOf()` performance খারাপ করতে পারে। তাই নতুন object বানানোর সময় `Object.create()` ব্যবহার করা ভালো।
+
+---
+
+### 14. `Object.defineProperty()`
+
+**কী কাজ করে:**  
+একটা property-কে খুব নিয়ন্ত্রিতভাবে define করে (`writable`, `enumerable`, `configurable` ফ্ল্যাগসহ)।
+
+**কোথায় লাগে:**  
+- Library / Framework বানানোর সময়
+- Read-only বা hidden property তৈরি করতে
+
+**উদাহরণ:**
+```javascript
+const obj = {};
+
+Object.defineProperty(obj, "id", {
+  value: 101,
+  writable: false,
+  enumerable: true,
+  configurable: false
+});
+
+obj.id = 202; // পরিবর্তন হবে না
+console.log(obj.id); // 101
+```
+---
+## Prototype Methods (`Object.prototype`)
+
+### `hasOwnProperty()`
+```javascript
+const obj = { name: "Sakib" };
+console.log(obj.hasOwnProperty("name")); // true
+```
+> **Note:** Modern code-এ `obj.hasOwnProperty()`-এর পরিবর্তে `Object.hasOwn(obj, "name")` ব্যবহার করা ভালো।
+
+### `toString()`
+Object-কে string-এ convert করে। Custom output দেখানোর জন্য এটি সাধারণত override করা হয়।
+
+### `valueOf()`
+Object-এর primitive value return করে।
+
+---
+
+## Quick Summary Table
+
+| Method | কাজ | Mutable? |
+| :--- | :--- | :--- |
+| **`Object.keys()`** | Keys-এর array return করে | No |
+| **`Object.values()`** | Values-এর array return করে | No |
+| **`Object.entries()`** | `[key, value]` pair-এর array return করে | No |
+| **`Object.fromEntries()`** | Entries array → Object তৈরি করে | No |
+| **`Object.assign()`** | Object merge বা shallow copy করে | Yes (target-কে modify করে) |
+| **`Object.create()`** | নির্দিষ্ট prototype দিয়ে নতুন object তৈরি করে | No |
+| **`Object.freeze()`** | Object সম্পূর্ণ lock করে (add, delete, update বন্ধ) | No (Immutable করে) |
+| **`Object.seal()`** | Add এবং delete বন্ধ করে, কিন্তু update করা যায় | Partial |
+| **`Object.is()`** | দুইটি value-এর strict equality চেক করে | No |
+| **`Object.hasOwn()`** | Own property আছে কিনা চেক করে | No |
+
+---
+
+## Practice Section (Extra)
+
+1. একটা object নাও। `Object.keys()`, `Object.values()`, এবং `Object.entries()` দিয়ে আলাদা আলাদা print করো।
+2. দুইটা object merge করে নতুন object বানাও `Object.assign()` বা spread operator (`{ ...obj1, ...obj2 }`) ব্যবহার করে।
+3. একটা object freeze করে দেখাও যে এর property change হচ্ছে না।
+4. `Object.entries()` + `Object.fromEntries()` ব্যবহার করে একটা object-এর সব numeric value-কে double করে নতুন object বানাও।
+5. `Object.create(null)` দিয়ে একটা pure object বানাও এবং দেখাও যে এতে `toString` method নেই।
