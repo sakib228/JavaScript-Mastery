@@ -1,0 +1,182 @@
+# JavaScript Object Methods - সম্পূর্ণ নোট
+
+এই নোটে JavaScript-এর **Object**-এর সব গুরুত্বপূর্ণ **static methods** এবং **prototype methods** আছে।
+
+প্রতিটি মেথডে থাকবে:
+- **কী কাজ করে**
+- **কীভাবে কাজ করে**
+- **কোথায় লাগে**
+- **উদাহরণ**
+- **Practice Question**
+
+---
+
+## Table of Contents
+- [Static Methods](#static-methods)
+  - [1. `Object.keys()`](#1-objectkeys)
+  - [2. `Object.values()`](#2-objectvalues)
+  - [3. `Object.entries()`](#3-objectentries)
+  - [4. `Object.fromEntries()`](#4-objectfromentries)
+  - [5. `Object.assign()`](#5-objectassign)
+  - [6. `Object.create()`](#6-objectcreate)
+  - [7. `Object.freeze()`](#7-objectfreeze)
+  - [8. `Object.seal()`](#8-objectseal)
+  - [9. `Object.preventExtensions()`](#9-objectpreventextensions)
+  - [10. `Object.is()`](#10-objectis)
+  - [11. `Object.hasOwn()` (Modern - ES2022)](#11-objecthasown-modern---es2022)
+  - [12. `Object.getOwnPropertyNames()`](#12-objectgetownpropertynames)
+  - [13. `Object.getPrototypeOf()` & `Object.setPrototypeOf()`](#13-objectgetprototypeof--objectsetprototypeof)
+  - [14. `Object.defineProperty()`](#14-objectdefineproperty)
+- [Prototype Methods (`Object.prototype`)](#prototype-methods-objectprototype)
+  - [`hasOwnProperty()`](#hasownproperty)
+  - [`toString()`](#tostring)
+  - [`valueOf()`](#valueof)
+- [Quick Summary Table](#quick-summary-table)
+- [Practice Section (Extra)](#practice-section-extra)
+
+---
+
+## Static Methods
+
+### 1. `Object.keys()`
+
+**কী কাজ করে:**  
+একটা object-এর সব **enumerable own property**-এর key গুলো একটা array আকারে return করে।
+
+**কীভাবে কাজ করে:**  
+শুধুমাত্র object-এর নিজস্ব (own) এবং enumerable property গুলোর key নেয়। Inherited property আসে না।
+
+**কোথায় লাগে:**  
+- Object-এর key গুলো loop করতে
+- Form data / API response-এর key চেক করতে
+- Dynamic property access করতে
+
+**উদাহরণ:**
+```javascript
+const user = {
+  name: "Rahim",
+  age: 25,
+  city: "Dhaka"
+};
+
+console.log(Object.keys(user)); // ["name", "age", "city"]
+```
+
+> **Practice Question:**  
+> নিচের object থেকে শুধু key গুলো print করো।
+> ```javascript
+> const product = { id: 101, title: "Laptop", price: 55000 };
+> ```
+
+---
+
+### 2. `Object.values()`
+
+**কী কাজ করে:**  
+Object-এর সব enumerable own property-এর value গুলো একটা array আকারে return করে।
+
+**কীভাবে কাজ করে:**  
+`Object.keys()`-এর মতোই কাজ করে, শুধু key-এর পরিবর্তে value নেয়।
+
+**কোথায় লাগে:**  
+- Value গুলো নিয়ে হিসাব করতে (যেমন: sum, average)
+- Value চেক করতে
+
+**উদাহরণ:**
+```javascript
+const marks = { math: 90, english: 85, science: 78 };
+
+console.log(Object.values(marks)); // [90, 85, 78]
+```
+
+> **Practice Question:**  
+> `Object.values()` ব্যবহার করে `marks`-এর total বের করো।
+
+---
+
+### 3. `Object.entries()`
+
+**কী কাজ করে:**  
+Object-এর key-value pair গুলোকে `[key, value]` আকারে array of arrays return করে।
+
+**কীভাবে কাজ করে:**  
+প্রতিটি property-কে একটা ছোট array বানিয়ে একটি বড় array-তে রাখে।
+
+**কোথায় লাগে:**  
+- `for...of` loop দিয়ে key ও value একসাথে ব্যবহার করতে
+- `Map`-এ convert করতে
+- Data transform করতে
+
+**উদাহরণ:**
+```javascript
+const person = { name: "Karim", age: 30 };
+
+console.log(Object.entries(person));
+// [["name", "Karim"], ["age", 30]]
+
+for (let [key, value] of Object.entries(person)) {
+  console.log(`${key}: ${value}`);
+}
+```
+
+> **Practice Question:**  
+> `Object.entries()` ব্যবহার করে প্রত্যেক key-value print করো।
+
+---
+
+### 4. `Object.fromEntries()`
+
+**কী কাজ করে:**  
+Array of `[key, value]` থেকে আবার object তৈরি করে (এটি `Object.entries()`-এর উল্টো)।
+
+**কীভাবে কাজ করে:**  
+`Map` বা entries array-কে object-এ রূপান্তর করে।
+
+**কোথায় লাগে:**  
+- `URLSearchParams` থেকে object বানাতে
+- `Map` → `Object` convert করতে
+- Data clean বা transform করার পর নতুন object বানাতে
+
+**উদাহরণ:**
+```javascript
+const entries = [["name", "Sara"], ["age", 22]];
+const obj = Object.fromEntries(entries);
+
+console.log(obj); // { name: "Sara", age: 22 }
+```
+
+> **Practice Question:**  
+> নিচের array থেকে object বানাও:
+> ```javascript
+> [["brand", "Samsung"], ["model", "S24"]]
+> ```
+
+---
+
+### 5. `Object.assign()`
+
+**কী কাজ করে:**  
+এক বা একাধিক object-এর property গুলো target object-এ copy করে।
+
+**কীভাবে কাজ করে:**  
+Source object গুলো থেকে target-এ property কপি করে (shallow copy)। একই key থাকলে পরের source আগেরটাকে overwrite করে।
+
+**কোথায় লাগে:**  
+- Object merge করতে
+- Default value সেট করতে
+- Shallow copy করতে
+
+**উদাহরণ:**
+```javascript
+const target = { a: 1 };
+const source1 = { b: 2 };
+const source2 = { c: 3, a: 99 };
+
+Object.assign(target, source1, source2);
+console.log(target); // { a: 99, b: 2, c: 3 }
+```
+
+> **Practice Question:**  
+> দুইটা object merge করে নতুন object বানাও (original object পরিবর্তন না করে)।
+
+---
