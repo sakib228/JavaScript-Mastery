@@ -192,5 +192,153 @@ console.log(user);
 ```text
 { name: "Sakib", age: 22 }
 ```
+---
+## 05. Object Spread Operator
+
+**English Explanation:**  
+The spread operator (`...`) allows us to copy or combine properties from existing objects into a new object.
+
+**সহজ বাংলা Explanation:**  
+একটি object-এর properties অন্য object-এর মধ্যে copy বা combine করার জন্য spread operator ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+const updatedUser = {
+  ...user,
+  city: "Dhaka"
+};
+
+console.log(updatedUser);
+```
+
+**Expected Output:**
+```text
+{
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+}
+```
+
+> **Important Note:** Object spread performs a shallow copy, not a deep copy.
+
+---
+
+## 06. Object Rest Operator
+
+**English Explanation:**  
+The rest operator collects remaining object properties into a new object.
+
+**সহজ বাংলা Explanation:**  
+Destructuring-এর সময় কিছু property আলাদা করে নেওয়ার পর বাকি properties একটি নতুন object-এ রাখার জন্য rest operator ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka",
+  country: "Bangladesh"
+};
+
+const { name, ...otherInfo } = user;
+
+console.log(name);
+console.log(otherInfo);
+```
+
+**Expected Output:**
+```text
+Sakib
+{ age: 22, city: "Dhaka", country: "Bangladesh" }
+```
+
+---
+
+## 07. Shallow Copy vs Deep Copy
+
+**English Explanation:**  
+A shallow copy copies the top-level properties of an object but shares nested object references. A deep copy creates an independent copy of nested objects as well.
+
+**সহজ বাংলা Explanation:**  
+Shallow copy করলে nested object-এর reference একই থাকতে পারে। Deep copy করলে nested data-সহ আলাদা copy তৈরি হয়।
+
+### Example: Shallow Copy
+```javascript
+const user = {
+  name: "Sakib",
+  address: {
+    city: "Dhaka"
+  }
+};
+
+const copyUser = { ...user };
+
+copyUser.address.city = "Faridpur";
+
+console.log(user.address.city);
+```
+
+**Expected Output:**
+```text
+Faridpur
+```
+> কারণ nested `address` object-এর reference share হয়েছে।
+
+### Example: Deep Copy (`structuredClone()`)
+```javascript
+const user = {
+  name: "Sakib",
+  address: {
+    city: "Dhaka"
+  }
+};
+
+const copyUser = structuredClone(user);
+
+copyUser.address.city = "Faridpur";
+
+console.log(user.address.city);
+console.log(copyUser.address.city);
+```
+
+**Expected Output:**
+```text
+Dhaka
+Faridpur
+```
+
+> **Important Note:** `structuredClone()` supported structured-cloneable data-এর জন্য ব্যবহার করা যায়। Functions বা কিছু special values clone করা যায় না।
+
+---
+
+## 08. `Object.keys()`
+
+**English Explanation:**  
+`Object.keys()` returns an array containing an object's own enumerable string-keyed property names.
+
+**সহজ বাংলা Explanation:**  
+Object-এর সব enumerable string property-এর key একটি array আকারে পাওয়ার জন্য `Object.keys()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+};
+
+console.log(Object.keys(user));
+```
+
+**Expected Output:**
+```text
+["name", "age", "city"]
+```
 
 ---
