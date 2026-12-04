@@ -764,3 +764,179 @@ false
 ```
 
 ---
+## 22. `in` Operator
+
+**English Explanation:**  
+The `in` operator checks whether a property exists in an object or anywhere in its prototype chain.
+
+**সহজ বাংলা Explanation:**  
+কোনো property object-এর মধ্যে অথবা তার prototype chain-এ আছে কি না, তা check করতে `in` operator ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+console.log("name" in user);
+console.log("city" in user);
+```
+
+**Expected Output:**
+```text
+true
+false
+```
+
+> **Difference:** `Object.hasOwn()` শুধু নিজের property check করে। `in` operator নিজের property এবং inherited property দুটোই check করে।
+
+---
+
+## 23. `JSON.stringify()` and `JSON.parse()`
+
+**English Explanation:**  
+`JSON.stringify()` converts a JavaScript value into a JSON string. `JSON.parse()` converts a valid JSON string into a JavaScript value.
+
+**সহজ বাংলা Explanation:**  
+JavaScript object-কে JSON string-এ convert করতে `JSON.stringify()` ব্যবহার করা হয়। JSON string-কে আবার JavaScript object-এ convert করতে `JSON.parse()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+const jsonData = JSON.stringify(user);
+
+console.log(jsonData);
+
+const parsedData = JSON.parse(jsonData);
+
+console.log(parsedData.name);
+```
+
+**Expected Output:**
+```text
+{"name":"Sakib","age":22}
+Sakib
+```
+
+---
+
+## 24. Object Reference and Equality
+
+**English Explanation:**  
+Objects are compared by reference, not by their property values. Two objects with identical properties are not equal unless they refer to the same object.
+
+**সহজ বাংলা Explanation:**  
+JavaScript-এ দুটি object-এর properties একই হলেও তারা আলাদা object হলে `===` দিয়ে compare করলে `false` পাওয়া যায়। কারণ object comparison reference অনুযায়ী হয়।
+
+**Example:**
+```javascript
+const user1 = {
+  name: "Sakib"
+};
+
+const user2 = {
+  name: "Sakib"
+};
+
+console.log(user1 === user2);
+
+const user3 = user1;
+
+console.log(user1 === user3);
+```
+
+**Expected Output:**
+```text
+false
+true
+```
+
+---
+
+## 25. Common Mistakes
+
+1. Confusing shallow copy with deep copy.
+2. Thinking `Object.freeze()` freezes nested objects automatically.
+3. Forgetting that objects are compared by reference.
+4. Confusing `||` with `??`.
+5. Using dot notation for dynamic property access.
+6. Forgetting that `Object.assign()` modifies its target.
+7. Assuming `Object.keys()` includes inherited properties.
+8. Assuming `const` makes an object immutable.
+
+---
+
+## 26. Interview Questions
+
+1. What is object destructuring?
+2. What is nested destructuring?
+3. What is the difference between spread and rest operators?
+4. What is shallow copy?
+5. What is deep copy?
+6. What is the difference between `Object.assign()` and spread?
+7. What is `structuredClone()`?
+8. What is the difference between `Object.keys()`, `Object.values()`, and `Object.entries()`?
+9. What is the difference between `Object.freeze()` and `Object.seal()`?
+10. What are property descriptors?
+11. What are getters and setters?
+12. What is a prototype?
+13. What is the prototype chain?
+14. What is optional chaining?
+15. What is the difference between `||` and `??`?
+16. What is the difference between `Object.hasOwn()` and `in`?
+17. Why are two identical objects not equal using `===`?
+18. What is the difference between JSON and JavaScript objects?
+
+---
+
+## 27. Practice Problems
+
+### Beginner Level
+1. Extract object properties using destructuring.
+2. Rename object properties during destructuring.
+3. Set default values using destructuring.
+4. Create a new object using spread operator.
+5. Convert an object into an array using `Object.entries()`.
+
+### Intermediate Level
+1. Extract nested object properties.
+2. Merge three objects using spread.
+3. Remove a property using destructuring and rest.
+4. Convert an array of key-value pairs into an object.
+5. Create a deep copy using `structuredClone()`.
+
+### Advanced Level
+1. Create a getter and setter for a full name.
+2. Prevent object modifications using `Object.freeze()`.
+3. Create an object using `Object.create()`.
+4. Check own and inherited properties.
+5. Compare two objects and explain reference equality.
+
+---
+
+## 28. Summary
+
+| Concept | Purpose |
+| :--- | :--- |
+| **Destructuring** | Extract object properties |
+| **Spread** | Copy and merge properties |
+| **Rest** | Collect remaining properties |
+| **`Object.keys()`** | Get property names |
+| **`Object.values()`** | Get property values |
+| **`Object.entries()`** | Get key-value pairs |
+| **`Object.fromEntries()`** | Create object from entries |
+| **`Object.assign()`** | Copy properties |
+| **`structuredClone()`** | Deep clone supported data |
+| **`Object.freeze()`** | Prevent property changes |
+| **`Object.seal()`** | Prevent adding/removing properties |
+| **Getters & Setters** | Control property access |
+| **Prototype** | Share properties and methods |
+| **Optional Chaining** | Safely access nested properties |
+| **Nullish Coalescing** | Provide fallback values |
+
+> **Final Goal:** Understand advanced JavaScript objects and apply them confidently in real-world JavaScript and React projects.
