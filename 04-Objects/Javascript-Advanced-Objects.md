@@ -342,3 +342,186 @@ console.log(Object.keys(user));
 ```
 
 ---
+---
+
+## 09. `Object.values()`
+
+**English Explanation:**  
+`Object.values()` returns an array containing an object's own enumerable string-keyed property values.
+
+**সহজ বাংলা Explanation:**  
+Object-এর সব enumerable property-এর value একটি array আকারে পাওয়ার জন্য `Object.values()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+};
+
+console.log(Object.values(user));
+```
+
+**Expected Output:**
+```text
+["Sakib", 22, "Dhaka"]
+```
+
+---
+
+## 10. `Object.entries()`
+
+**English Explanation:**  
+`Object.entries()` returns an array of an object's own enumerable string-keyed key-value pairs.
+
+**সহজ বাংলা Explanation:**  
+Object-এর key এবং value একসাথে array আকারে পাওয়ার জন্য `Object.entries()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+console.log(Object.entries(user));
+```
+
+**Expected Output:**
+```text
+[
+  ["name", "Sakib"],
+  ["age", 22]
+]
+```
+
+---
+
+## 11. `Object.fromEntries()`
+
+**English Explanation:**  
+`Object.fromEntries()` converts an iterable of key-value pairs into an object.
+
+**সহজ বাংলা Explanation:**  
+Key-value pair-এর array থেকে নতুন object তৈরি করতে `Object.fromEntries()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const entries = [
+  ["name", "Sakib"],
+  ["age", 22]
+];
+
+const user = Object.fromEntries(entries);
+
+console.log(user);
+```
+
+**Expected Output:**
+```text
+{ name: "Sakib", age: 22 }
+```
+
+---
+
+## 12. `Object.assign()`
+
+**English Explanation:**  
+`Object.assign()` copies enumerable own properties from one or more source objects into a target object.
+
+**সহজ বাংলা Explanation:**  
+এক বা একাধিক object-এর properties অন্য একটি target object-এ copy করতে `Object.assign()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib"
+};
+
+const details = {
+  age: 22,
+  city: "Dhaka"
+};
+
+const result = Object.assign({}, user, details);
+
+console.log(result);
+```
+
+**Expected Output:**
+```text
+{
+  name: "Sakib",
+  age: 22,
+  city: "Dhaka"
+}
+```
+
+> **Important Note:** `Object.assign()` shallow copy করে এবং target object পরিবর্তন করে।
+
+---
+
+## 13. `Object.freeze()`
+
+**English Explanation:**  
+`Object.freeze()` prevents adding, removing, or changing an object's own properties.
+
+**সহজ বাংলা Explanation:**  
+Object-এর existing property add, delete বা update হওয়া বন্ধ করতে `Object.freeze()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+Object.freeze(user);
+
+user.age = 25;
+user.city = "Dhaka";
+
+console.log(user);
+```
+
+**Expected Output:**
+```text
+{ name: "Sakib", age: 22 }
+```
+
+> **Important Note:** `Object.freeze()` shallow operation। Nested object আলাদাভাবে freeze না করলে পরিবর্তন করা সম্ভব।
+
+---
+
+## 14. `Object.seal()`
+
+**English Explanation:**  
+`Object.seal()` prevents adding or removing properties but allows modifying existing writable properties.
+
+**সহজ বাংলা Explanation:**  
+`Object.seal()` ব্যবহার করলে নতুন property যোগ করা বা পুরোনো property delete করা যায় না। তবে existing property-এর value পরিবর্তন করা যায়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+Object.seal(user);
+
+user.age = 25;
+user.city = "Dhaka";
+
+delete user.name;
+
+console.log(user);
+```
+
+**Expected Output:**
+```text
+{ name: "Sakib", age: 25 }
+```
+
+---
