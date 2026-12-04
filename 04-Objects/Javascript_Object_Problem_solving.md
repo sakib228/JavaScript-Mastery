@@ -164,3 +164,197 @@ console.log(formData);
 ```
 
 ---
+## Problem 05: Immutable Property Update Using Spread
+
+### Problem Description
+Update `price` of a product from `50000` to `45000` without mutating the original product object.
+
+### Input
+```javascript
+const product = {
+  id: 1,
+  name: "Laptop",
+  price: 50000
+};
+```
+
+### Expected Output
+```text
+Original Price: 50000
+Discounted Price: 45000
+```
+
+### Logic / Explanation
+Spread operator (`...product`) দিয়ে নতুন object তৈরি করে পরে `price: 45000` দিলে মূল `product` object-এর মান বদলায় না।
+
+### JavaScript Solution Code
+```javascript
+const product = {
+  id: 1,
+  name: "Laptop",
+  price: 50000
+};
+
+const discountedProduct = {
+  ...product,
+  price: 45000
+};
+
+console.log(`Original Price: ${product.price}`);
+console.log(`Discounted Price: ${discountedProduct.price}`);
+```
+
+---
+
+## Problem 06: Remove Sensitive Fields Using Rest Destructuring
+
+### Problem Description
+Create a public user object excluding the `password` field without mutating the original object.
+
+### Input
+```javascript
+const account = {
+  id: 101,
+  username: "sakib",
+  password: "secret_password_123"
+};
+```
+
+### Expected Output
+```text
+{ id: 101, username: "sakib" }
+```
+
+### Logic / Explanation
+Destructuring-এ `password` আলাদা করে নিয়ে `...publicAccount` rest syntax ব্যবহার করলে বাকি সব property নতুন object-এ জমা হয়।
+
+### JavaScript Solution Code
+```javascript
+const account = {
+  id: 101,
+  username: "sakib",
+  password: "secret_password_123"
+};
+
+const { password, ...publicAccount } = account;
+
+console.log(publicAccount);
+```
+
+---
+
+## Problem 07: Deep Clone vs Shallow Clone Check
+
+### Problem Description
+Clone a nested settings object deeply using `structuredClone()`, modify `theme.mode` in the clone, and verify the original remains untouched.
+
+### Input
+```javascript
+const settings = {
+  theme: { mode: "dark", accent: "cyan" },
+  notifications: true
+};
+```
+
+### Expected Output
+```text
+Original Mode: dark
+Cloned Mode: light
+```
+
+### Logic / Explanation
+Shallow copy করলে nested `theme` object-এর reference এক থাকত; `structuredClone()` nested object-সহ আলাদা copy তৈরি করে।
+
+### JavaScript Solution Code
+```javascript
+const settings = {
+  theme: { mode: "dark", accent: "cyan" },
+  notifications: true
+};
+
+const clonedSettings = structuredClone(settings);
+clonedSettings.theme.mode = "light";
+
+console.log(`Original Mode: ${settings.theme.mode}`);
+console.log(`Cloned Mode: ${clonedSettings.theme.mode}`);
+```
+
+---
+
+## Problem 08: Count Total Properties Using `Object.keys()`
+
+### Problem Description
+Count how many own properties exist in a given object.
+
+### Input
+```javascript
+const course = {
+  code: "CSE-317",
+  title: "Compiler Design",
+  credits: 3,
+  semester: "Fall"
+};
+```
+
+### Expected Output
+```text
+4
+```
+
+### Logic / Explanation
+`Object.keys(course)` object-এর সব own enumerable key-এর একটি array return করে, যার `.length` property সংখ্যা বলে দেয়।
+
+### JavaScript Solution Code
+```javascript
+const course = {
+  code: "CSE-317",
+  title: "Compiler Design",
+  credits: 3,
+  semester: "Fall"
+};
+
+const propertyCount = Object.keys(course).length;
+
+console.log(propertyCount);
+```
+
+---
+
+## Problem 09: Sum Numeric Values Using `Object.values()`
+
+### Problem Description
+Calculate the total marks across all subjects stored as properties in a `marks` object.
+
+### Input
+```javascript
+const marks = {
+  math: 90,
+  english: 85,
+  science: 78,
+  algorithm: 92
+};
+```
+
+### Expected Output
+```text
+345
+```
+
+### Logic / Explanation
+`Object.values(marks)` সব value নিয়ে `[90, 85, 78, 92]` array বানায়; এরপর `reduce()` দিয়ে যোগফল বের করা হয়।
+
+### JavaScript Solution Code
+```javascript
+const marks = {
+  math: 90,
+  english: 85,
+  science: 78,
+  algorithm: 92
+};
+
+const totalMarks = Object.values(marks).reduce((sum, score) => sum + score, 0);
+
+console.log(totalMarks);
+```
+
+---
