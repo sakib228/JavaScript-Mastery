@@ -358,3 +358,250 @@ console.log(totalMarks);
 ```
 
 ---
+## Problem 10: Transform Object Entries (`Object.entries()` + `Object.fromEntries()`)
+
+### Problem Description
+Double every item's price in a price map object and return a new object with updated prices.
+
+### Input
+```javascript
+const prices = {
+  keyboard: 1500,
+  mouse: 800,
+  hoodie: 1200
+};
+```
+
+### Expected Output
+```text
+{ keyboard: 3000, mouse: 1600, hoodie: 2400 }
+```
+
+### Logic / Explanation
+`Object.entries(prices)` দিয়ে `[key, value]` pair বের করে `.map()` দিয়ে value দ্বিগুণ করা হয়, তারপর `Object.fromEntries()` দিয়ে আবার object বানানো হয়।
+
+### JavaScript Solution Code
+```javascript
+const prices = {
+  keyboard: 1500,
+  mouse: 800,
+  hoodie: 1200
+};
+
+const doubledPrices = Object.fromEntries(
+  Object.entries(prices).map(([item, price]) => [item, price * 2])
+);
+
+console.log(doubledPrices);
+```
+
+---
+
+## Problem 11: Merge Configuration Objects Safely
+
+### Problem Description
+Merge `defaultConfig` and `userConfig` into a new object where `userConfig` overrides matching keys without mutating either input object.
+
+### Input
+```javascript
+const defaultConfig = { retries: 3, timeout: 5000, cache: true };
+const userConfig = { timeout: 2000, cache: false };
+```
+
+### Expected Output
+```text
+{ retries: 3, timeout: 2000, cache: false }
+```
+
+### Logic / Explanation
+Empty object `{}`-কে প্রথম target হিসেবে রেখে `Object.assign({}, defaultConfig, userConfig)` call করলে মূল দুটি object অপরিবর্তিত থাকে এবং পরের source-এর key আগেরটাকে overwrite করে।
+
+### JavaScript Solution Code
+```javascript
+const defaultConfig = { retries: 3, timeout: 5000, cache: true };
+const userConfig = { timeout: 2000, cache: false };
+
+const finalConfig = Object.assign({}, defaultConfig, userConfig);
+
+console.log(finalConfig);
+```
+
+---
+
+## Problem 12: Own Property vs Prototype Property Check
+
+### Problem Description
+Given an object `admin` inheriting from `baseUser`, check whether `"role"` is an own property or inherited via prototype chain.
+
+### Input
+```javascript
+const baseUser = { role: "Viewer" };
+const admin = Object.create(baseUser);
+admin.username = "sakib";
+```
+
+### Expected Output
+```text
+username own: true | role own: false | role in admin: true
+```
+
+### Logic / Explanation
+`Object.hasOwn()` শুধু নিজস্ব property চেক করে, whereas `in` operator prototype chain-সহ property খুঁজে পায়।
+
+### JavaScript Solution Code
+```javascript
+const baseUser = { role: "Viewer" };
+const admin = Object.create(baseUser);
+admin.username = "sakib";
+
+const usernameOwn = Object.hasOwn(admin, "username");
+const roleOwn = Object.hasOwn(admin, "role");
+const roleInAdmin = "role" in admin;
+
+console.log(`username own: ${usernameOwn} | role own: ${roleOwn} | role in admin: ${roleInAdmin}`);
+```
+
+---
+
+## Problem 13: Computed Getter & Validated Setter
+
+### Problem Description
+Create a `rectangle` object with `width` and `height`, a getter `area` (`width * height`), and a setter `width` that rejects non-positive values.
+
+### Input
+```javascript
+const rectangle = {
+  width: 5,
+  height: 4,
+  get area() {
+    return this.width * this.height;
+  },
+  set newWidth(value) {
+    if (value > 0) {
+      this.width = value;
+    }
+  }
+};
+```
+
+### Expected Output
+```text
+20
+50
+```
+
+### Logic / Explanation
+Getter (`get area()`) property-এর মতো read করলে dynamically ক্ষেত্রফল হিসাব করে, এবং setter (`set newWidth(value)`) assign করার সময় validation চালায়।
+
+### JavaScript Solution Code
+```javascript
+const rectangle = {
+  width: 5,
+  height: 4,
+  get area() {
+    return this.width * this.height;
+  },
+  set newWidth(value) {
+    if (value > 0) {
+      this.width = value;
+    }
+  }
+};
+
+console.log(rectangle.area);
+rectangle.newWidth = 10;
+rectangle.newWidth = -3; // Ignored because <= 0
+console.log(rectangle.area);
+```
+
+---
+
+## Problem 14: JSON Round-Trip Serialization & Parsing
+
+### Problem Description
+Convert a JavaScript task object to a JSON string using `JSON.stringify()`, then parse it back with `JSON.parse()` and read a property.
+
+### Input
+```javascript
+const task = {
+  id: 42,
+  title: "Finish JS Objects Chapter",
+  completed: true
+};
+```
+
+### Expected Output
+```text
+{"id":42,"title":"Finish JS Objects Chapter","completed":true}
+Finish JS Objects Chapter
+```
+
+### Logic / Explanation
+`JSON.stringify()` object-কে JSON string-এ রূপান্তর করে (network/storage-এর জন্য উপযোগী) এবং `JSON.parse()` সেই string থেকে আবার object ফিরিয়ে দেয়।
+
+### JavaScript Solution Code
+```javascript
+const task = {
+  id: 42,
+  title: "Finish JS Objects Chapter",
+  completed: true
+};
+
+const jsonString = JSON.stringify(task);
+const restoredTask = JSON.parse(jsonString);
+
+console.log(jsonString);
+console.log(restoredTask.title);
+```
+
+---
+
+## Problem 15: Group Array of Objects by Category
+
+### Problem Description
+Group an array of items by their `category` property into an object where each key is a category and each value is an array of matching items.
+
+### Input
+```javascript
+const items = [
+  { name: "Laptop", category: "Tech" },
+  { name: "Hoodie", category: "Apparel" },
+  { name: "Mouse", category: "Tech" }
+];
+```
+
+### Expected Output
+```text
+{
+  Tech: [
+    { name: "Laptop", category: "Tech" },
+    { name: "Mouse", category: "Tech" }
+  ],
+  Apparel: [
+    { name: "Hoodie", category: "Apparel" }
+  ]
+}
+```
+
+### Logic / Explanation
+`reduce()` ব্যবহার করে accumulator object-এর ভেতরে `[item.category]` dynamic key তৈরি করা হয়; key আগে না থাকলে `[]` initialize করে item push করা হয়।
+
+### JavaScript Solution Code
+```javascript
+const items = [
+  { name: "Laptop", category: "Tech" },
+  { name: "Hoodie", category: "Apparel" },
+  { name: "Mouse", category: "Tech" }
+];
+
+const groupedByCategory = items.reduce((acc, item) => {
+  const key = item.category;
+  if (!acc[key]) {
+    acc[key] = [];
+  }
+  acc[key].push(item);
+  return acc;
+}, {});
+
+console.log(groupedByCategory);
+```
