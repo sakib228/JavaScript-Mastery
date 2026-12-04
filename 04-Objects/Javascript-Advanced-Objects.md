@@ -525,3 +525,242 @@ console.log(user);
 ```
 
 ---
+## 15. Property Descriptors
+
+**English Explanation:**  
+Property descriptors define the behavior and characteristics of object properties.
+
+**সহজ বাংলা Explanation:**  
+Object-এর কোনো property কীভাবে কাজ করবে, সেটির `writable`, `enumerable` এবং `configurable` behavior নিয়ন্ত্রণ করতে property descriptors ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {};
+
+Object.defineProperty(user, "name", {
+  value: "Sakib",
+  writable: false,
+  enumerable: true,
+  configurable: false
+});
+
+console.log(user.name);
+```
+
+**Expected Output:**
+```text
+Sakib
+```
+
+### Important Properties
+
+| Property | Meaning |
+| :--- | :--- |
+| **`writable`** | Value পরিবর্তন করা যাবে কি না |
+| **`enumerable`** | Loop বা `Object.keys`-এ দেখা যাবে কি না |
+| **`configurable`** | Property delete বা descriptor পরিবর্তন করা যাবে কি না |
+
+---
+
+## 16. Getters and Setters
+
+**English Explanation:**  
+Getters and setters allow us to define custom behavior when accessing or modifying object properties.
+
+**সহজ বাংলা Explanation:**  
+Object-এর property read বা update করার সময় custom logic চালানোর জন্য getter এবং setter ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  firstName: "Sakib",
+  lastName: "Hossain",
+
+  get fullName() {
+    return `${this.firstName} ${this.lastName}`;
+  },
+
+  set fullName(value) {
+    const parts = value.split(" ");
+    this.firstName = parts[0];
+    this.lastName = parts[1];
+  }
+};
+
+console.log(user.fullName);
+
+user.fullName = "Rahim Ahmed";
+
+console.log(user.fullName);
+```
+
+**Expected Output:**
+```text
+Sakib Hossain
+Rahim Ahmed
+```
+
+---
+
+## 17. `Object.create()`
+
+**English Explanation:**  
+`Object.create()` creates a new object using another object as its prototype.
+
+**সহজ বাংলা Explanation:**  
+একটি existing object-কে prototype হিসেবে ব্যবহার করে নতুন object তৈরি করতে `Object.create()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const person = {
+  greet() {
+    return "Hello!";
+  }
+};
+
+const user = Object.create(person);
+
+user.name = "Sakib";
+
+console.log(user.name);
+console.log(user.greet());
+```
+
+**Expected Output:**
+```text
+Sakib
+Hello!
+```
+
+---
+
+## 18. Prototype and Prototype Chain
+
+**English Explanation:**  
+A prototype is an object from which another object can inherit properties and methods. The prototype chain is the mechanism JavaScript uses to look up properties through linked prototypes.
+
+**সহজ বাংলা Explanation:**  
+একটি object অন্য object থেকে property এবং method ব্যবহার করতে পারে prototype-এর মাধ্যমে। কোনো property নিজের object-এ না থাকলে JavaScript prototype chain অনুসরণ করে সেটি খোঁজে।
+
+**Example:**
+```javascript
+const animal = {
+  eat() {
+    return "Eating...";
+  }
+};
+
+const dog = Object.create(animal);
+
+dog.bark = function () {
+  return "Woof!";
+};
+
+console.log(dog.bark());
+console.log(dog.eat());
+```
+
+**Expected Output:**
+```text
+Woof!
+Eating...
+```
+
+---
+
+## 19. Optional Chaining
+
+**English Explanation:**  
+Optional chaining (`?.`) allows us to safely access nested properties without causing an error when an intermediate value is `null` or `undefined`.
+
+**সহজ বাংলা Explanation:**  
+Nested object-এর কোনো property missing, `null` বা `undefined` হলে error এড়াতে optional chaining ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  address: {
+    city: "Dhaka"
+  }
+};
+
+console.log(user.address?.city);
+console.log(user.contact?.phone);
+```
+
+**Expected Output:**
+```text
+Dhaka
+undefined
+```
+
+---
+
+## 20. Nullish Coalescing Operator
+
+**English Explanation:**  
+The nullish coalescing operator (`??`) provides a fallback value when the left-hand side is `null` or `undefined`.
+
+**সহজ বাংলা Explanation:**  
+কোনো value `null` অথবা `undefined` হলে default value দেওয়ার জন্য `??` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: null
+};
+
+const age = user.age ?? 18;
+
+console.log(age);
+```
+
+**Expected Output:**
+```text
+18
+```
+
+### Important Difference
+`||` এবং `??` এক নয়।
+
+```javascript
+console.log(0 || 10);
+console.log(0 ?? 10);
+```
+
+**Expected Output:**
+```text
+10
+0
+```
+
+---
+
+## 21. `Object.hasOwn()`
+
+**English Explanation:**  
+`Object.hasOwn()` checks whether an object directly contains a specified property.
+
+**সহজ বাংলা Explanation:**  
+কোনো property সরাসরি object-এর নিজের property কি না, তা check করতে `Object.hasOwn()` ব্যবহার করা হয়।
+
+**Example:**
+```javascript
+const user = {
+  name: "Sakib",
+  age: 22
+};
+
+console.log(Object.hasOwn(user, "name"));
+console.log(Object.hasOwn(user, "city"));
+```
+
+**Expected Output:**
+```text
+true
+false
+```
+
+---
