@@ -2089,3 +2089,170 @@ console.log(isRotation("abcd", "cdab"));
 console.log(isRotation("abcd", "acbd"));
 ```
 **Output:** `true`, `false`
+#### Problem 20 — Most Frequent Character
+```javascript
+function mostFrequentCharacter(text) {
+  const frequency = new Map();
+
+  for (const char of text) {
+    frequency.set(
+      char,
+      (frequency.get(char) || 0) + 1
+    );
+  }
+
+  let maxCount = 0;
+  let result = null;
+
+  for (const [char, count] of frequency) {
+    if (count > maxCount) {
+      maxCount = count;
+      result = char;
+    }
+  }
+
+  return result;
+}
+
+console.log(mostFrequentCharacter("success"));
+```
+**Output:** `s`
+
+---
+
+## 12. Interview Preparation
+
+### 41. Important Interview Questions
+
+#### Basic Questions
+- **Q1. What is a String in JavaScript?**  
+  **Answer:** A String is a primitive data type used to represent text.
+- **Q2. Is String a primitive or reference type?**  
+  **Answer:** String is a primitive data type.
+- **Q3. Are JavaScript Strings mutable?**  
+  **Answer:** No. JavaScript Strings are immutable.
+- **Q4. What does `typeof "hello"` return?**  
+  **Answer:** `"string"`.
+- **Q5. What are the three ways to create a String?**  
+  **Answer:** Single quotes (`'...'`), Double quotes (`"..."`), and Backticks (`` `...` ``).
+
+#### Method-Based Questions
+- **Q6. What is the difference between `slice()` and `substring()`?**  
+  **Answer:** `slice()` supports negative indexes, while `substring()` treats negative values as zero and swaps reversed arguments.
+- **Q7. What does `includes()` return?**  
+  **Answer:** Boolean (`true` or `false`).
+- **Q8. What does `indexOf()` return if no match is found?**  
+  **Answer:** `-1`.
+- **Q9. What is the difference between `replace()` and `replaceAll()`?**  
+  **Answer:** With a string search value, `replace()` replaces the first occurrence, while `replaceAll()` replaces all occurrences.
+- **Q10. What does `split()` return?**  
+  **Answer:** An Array.
+- **Q11. What does `trim()` do?**  
+  **Answer:** Removes whitespace from both ends of a String.
+- **Q12. What is `padStart()` used for?**  
+  **Answer:** Adds characters at the beginning until the target length is reached.
+
+#### Advanced Questions
+- **Q13. Why does `"😊".length` return `2`?**  
+  **Answer:** Because the emoji is represented by two UTF-16 code units.
+- **Q14. Does `toUpperCase()` modify the original String?**  
+  **Answer:** No. It returns a new String.
+- **Q15. What is a Template Literal?**  
+  **Answer:** A backtick-delimited String that supports interpolation and multiline text.
+- **Q16. What is Regular Expression?**  
+  **Answer:** A pattern used to search, match, validate, or replace text.
+- **Q17. What is the purpose of `localeCompare()`?**  
+  **Answer:** Locale-aware String comparison and sorting.
+- **Q18. What is the difference between `charCodeAt()` and `codePointAt()`?**  
+  **Answer:** `charCodeAt()` returns a UTF-16 code unit, while `codePointAt()` returns a Unicode code point.
+- **Q19. What is the difference between `String()` and `toString()`?**  
+  **Answer:** Both can convert values to strings, but `String()` also handles `null` and `undefined`.
+- **Q20. What is the difference between `at()` and bracket notation?**  
+  **Answer:** `at()` supports negative indexes, while bracket notation does not.
+
+---
+
+### 42. Common Mistakes
+
+#### Mistake 01 — Confusing String and Number
+```javascript
+console.log("5" + 2);
+```
+**Output:** `52`  
+কারণ `"5"` একটি String।
+
+#### Mistake 02 — Calling `length` as a Method
+```javascript
+// Wrong
+const text = "Hello";
+console.log(text.length());
+
+// Correct
+console.log(text.length);
+```
+
+#### Mistake 03 — Forgetting Immutability
+```javascript
+let text = "hello";
+text.toUpperCase();
+console.log(text); // hello
+
+// Correct
+text = text.toUpperCase();
+console.log(text); // HELLO
+```
+
+#### Mistake 04 — Confusing `split()` and `join()`
+```javascript
+const text = "HTML CSS JS";
+const result = text.split(" ");
+console.log(result); // [ 'HTML', 'CSS', 'JS' ]
+```
+`split()` String-কে Array বানায়। `join()` Array-কে String বানায়।
+
+#### Mistake 05 — Case-Sensitive Searching
+```javascript
+const text = "JavaScript";
+console.log(text.includes("javascript")); // false
+```
+কারণ JavaScript String searching case-sensitive।
+
+#### Mistake 06 — Forgetting End Index Exclusion
+```javascript
+const text = "JavaScript";
+console.log(text.slice(0, 4)); // Java
+```
+Index `4` include হয়নি।
+
+---
+
+### 43. Final Revision Checklist
+
+- **String Fundamentals:** What is String, String Creation, String Data Type, Escape Characters, String Conversion
+- **Character Access:** `length`, Indexing, `at()`, `charAt()`, `charCodeAt()`, `codePointAt()`
+- **Searching:** `includes()`, `indexOf()`, `lastIndexOf()`, `startsWith()`, `endsWith()`
+- **Extraction:** `slice()`, `substring()`, `slice()` vs `substring()`
+- **Modification:** `replace()`, `replaceAll()`, `concat()`
+- **Formatting:** `toUpperCase()`, `toLowerCase()`, `trim()`, `trimStart()`, `trimEnd()`, `padStart()`, `padEnd()`
+- **Advanced:** `split()`, `join()`, Template Literals, String Immutability, String Comparison, Regular Expressions, Unicode, `normalize()`, `repeat()`, `Intl.Segmenter`
+- **Problem Solving:** Reverse String, Palindrome, Count Vowels, Character Frequency, Anagram, Remove Duplicates, First Unique Character, Most Frequent Character
+
+---
+
+## 🎯 Final Learning Goal
+
+By completing this chapter, you should be able to:
+1. Understand JavaScript Strings deeply.
+2. Use built-in String methods confidently.
+3. Manipulate and format text.
+4. Understand String immutability.
+5. Work with Regular Expressions.
+6. Handle common Unicode scenarios.
+7. Solve String-related coding problems.
+8. Answer JavaScript String interview questions.
+
+> **Remember:** Don't just memorize methods. Understand how they work, practice their use cases, and learn to solve problems independently.  
+> Keep Learning. Keep Practicing. Keep Building. 🚀
+
+**JavaScript Mastery — Phase 05 Complete Note**  
+[⬅ Back to JavaScript Mastery](../README.md)
