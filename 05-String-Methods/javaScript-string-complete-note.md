@@ -765,3 +765,274 @@ Scr
 ```
 
 ---
+### 17. `substring()`
+
+`substring()` নির্দিষ্ট Index-এর মধ্যবর্তী অংশ return করে।
+
+**Syntax:**
+```javascript
+string.substring(start, end);
+```
+
+**Example:**
+```javascript
+const text = "JavaScript";
+
+console.log(text.substring(0, 4));
+console.log(text.substring(4));
+```
+
+**Output:**
+```text
+Java
+Script
+```
+
+#### Negative Index
+```javascript
+const text = "JavaScript";
+
+console.log(text.substring(-3, 4));
+```
+
+**Output:**
+```text
+Java
+```
+
+> `substring()` negative value-কে `0` হিসেবে বিবেচনা করে।
+
+---
+
+### 18. `slice()` vs `substring()`
+
+| Feature | `slice()` | `substring()` |
+| :--- | :--- | :--- |
+| **Extract Text** | Yes | Yes |
+| **Negative Index** | Supported | Treated as `0` |
+| **Start > End** | Empty String (`""`) | Arguments swapped |
+| **Original String** | Unchanged | Unchanged |
+
+**Example:**
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(4, 1));
+console.log(text.substring(4, 1));
+```
+
+**Output:**
+```text
+
+ava
+```
+
+#### Which One Should You Use?
+সাধারণত `slice()` ব্যবহার করাই ভালো, কারণ Negative Index support করে এবং behavior সহজে বোঝা যায়।
+
+> **Note:** `substr()` নামে একটি legacy method আছে। নতুন code-এ এটি ব্যবহার না করে `slice()` ব্যবহার করো।
+
+---
+
+## 05. Modification Methods
+
+### 19. `replace()`
+
+`replace()` String-এর নির্দিষ্ট অংশ replace করে নতুন String return করে।
+
+**Syntax:**
+```javascript
+string.replace(searchValue, newValue);
+```
+
+**Example:**
+```javascript
+const text = "I love Java";
+
+const result = text.replace("Java", "JavaScript");
+
+console.log(result);
+```
+
+**Output:**
+```text
+I love JavaScript
+```
+
+#### Important Example
+```javascript
+const text = "apple apple apple";
+
+console.log(text.replace("apple", "mango"));
+```
+
+**Output:**
+```text
+mango apple apple
+```
+
+> সাধারণ String search value ব্যবহার করলে `replace()` প্রথম occurrence replace করে।
+
+---
+
+### 20. `replaceAll()`
+
+`replaceAll()` সব matching occurrence replace করে।
+
+**Example:**
+```javascript
+const text = "apple apple apple";
+
+const result = text.replaceAll("apple", "mango");
+
+console.log(result);
+```
+
+**Output:**
+```text
+mango mango mango
+```
+
+#### `replace()` vs `replaceAll()`
+
+| `replace()` | `replaceAll()` |
+| :--- | :--- |
+| String search value হলে প্রথম match | সব match |
+| Regex ব্যবহার করা যায় | Global Regex ব্যবহার করা যায় |
+| Original String পরিবর্তন করে না | Original String পরিবর্তন করে না |
+
+#### Regex Example
+```javascript
+const text = "apple apple apple";
+
+console.log(text.replace(/apple/g, "mango"));
+```
+
+**Output:**
+```text
+mango mango mango
+```
+
+---
+
+### 21. `concat()`
+
+`concat()` একাধিক String একসাথে যুক্ত করে।
+
+**Syntax:**
+```javascript
+string1.concat(string2, string3);
+```
+
+**Example:**
+```javascript
+const firstName = "Md. Sakib";
+const lastName = "Hossain";
+
+const fullName = firstName.concat(" ", lastName);
+
+console.log(fullName);
+```
+
+**Output:**
+```text
+Md. Sakib Hossain
+```
+
+#### Alternative Method
+```javascript
+const firstName = "Md. Sakib";
+const lastName = "Hossain";
+
+console.log(firstName + " " + lastName);
+```
+
+**Output:**
+```text
+Md. Sakib Hossain
+```
+
+> Template Literals দিয়েও করা যায়:
+> ```javascript
+> console.log(`${firstName} ${lastName}`);
+> ```
+
+---
+
+## 06. Case Conversion
+
+### 22. `toUpperCase()`
+
+String-এর সব Letter Uppercase করে।
+
+**Example:**
+```javascript
+const text = "javascript";
+
+console.log(text.toUpperCase());
+```
+
+**Output:**
+```text
+JAVASCRIPT
+```
+
+---
+
+### 23. `toLowerCase()`
+
+String-এর সব Letter Lowercase করে।
+
+**Example:**
+```javascript
+const text = "JAVASCRIPT";
+
+console.log(text.toLowerCase());
+```
+
+**Output:**
+```text
+javascript
+```
+
+#### Real-Life Example — Case-Insensitive Check
+```javascript
+const userInput = "ADMIN";
+
+if (userInput.toLowerCase() === "admin") {
+  console.log("Welcome Admin");
+}
+```
+
+**Output:**
+```text
+Welcome Admin
+```
+
+---
+
+### 24. Locale Case Conversion
+
+কিছু ভাষায় Uppercase/Lowercase conversion-এর বিশেষ নিয়ম থাকে। তাই JavaScript-এ Locale-aware method রয়েছে।
+
+#### Methods
+```javascript
+text.toLocaleUpperCase();
+text.toLocaleLowerCase();
+```
+
+**Example:**
+```javascript
+const text = "istanbul";
+
+console.log(text.toLocaleUpperCase("tr"));
+```
+
+**Output:**
+```text
+İSTANBUL
+```
+
+> Turkish ভাষার casing rules-এর কারণে এখানে সাধারণ `I`-এর পরিবর্তে dotted `İ` এসেছে।
+
+---
