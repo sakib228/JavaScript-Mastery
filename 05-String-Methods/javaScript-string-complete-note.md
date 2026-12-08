@@ -227,3 +227,243 @@ number
 > দুটো দেখতে একই রকম হলেও Data Type আলাদা।
 
 ---
+### 5. Escape Characters
+
+Escape Characters ব্যবহার করা হয় String-এর মধ্যে বিশেষ কিছু character দেখানোর জন্য।
+
+| Escape Character | Meaning |
+| :--- | :--- |
+| **`\n`** | New Line |
+| **`\t`** | Tab |
+| **`\'`** | Single Quote |
+| **`\"`** | Double Quote |
+| **`\\`** | Backslash |
+
+**Example:**
+```javascript
+console.log("Hello\nJavaScript");
+
+console.log("Hello\tJavaScript");
+
+console.log("It's JavaScript");
+
+console.log("I am \"Sakib\"");
+```
+
+**Output:**
+```text
+Hello
+JavaScript
+
+Hello	JavaScript
+
+It's JavaScript
+
+I am "Sakib"
+```
+
+---
+
+### 6. String Conversion
+
+অন্যান্য Data Type-কে String-এ Convert করা যায়।
+
+#### `String()`
+```javascript
+const number = 100;
+
+const result = String(number);
+
+console.log(result);
+console.log(typeof result);
+```
+
+**Output:**
+```text
+100
+string
+```
+
+#### `toString()`
+```javascript
+const number = 500;
+
+const result = number.toString();
+
+console.log(result);
+console.log(typeof result);
+```
+
+**Output:**
+```text
+500
+string
+```
+
+#### Difference
+
+| `String()` | `toString()` |
+| :--- | :--- |
+| General conversion function | Value-এর method |
+| `null` convert করতে পারে | `null`-এর উপর call করা যায় না |
+| `undefined` convert করতে পারে | `undefined`-এর উপর call করা যায় না |
+
+```javascript
+console.log(String(null));      // "null"
+console.log(String(undefined)); // "undefined"
+```
+
+---
+
+## 02. String Length & Character Access
+
+### 7. String Length
+
+`length` property দিয়ে String-এর length জানা যায়।
+
+**Syntax:**
+```javascript
+string.length
+```
+
+**Example:**
+```javascript
+const language = "JavaScript";
+
+console.log(language.length);
+```
+
+**Output:**
+```text
+10
+```
+
+**সহজ বাংলা Explanation:**  
+String-এর মধ্যে কতগুলো UTF-16 code unit আছে, তা `length` property দিয়ে জানা যায়।
+
+#### Real-Life Example
+```javascript
+const password = "abc123";
+
+if (password.length >= 6) {
+  console.log("Password length valid");
+} else {
+  console.log("Password too short");
+}
+```
+
+**Output:**
+```text
+Password length valid
+```
+
+> **Important:** `length` একটি property, method নয়।  
+> * ভুল: `language.length();`  
+> * সঠিক: `language.length;`
+
+---
+
+### 8. Accessing Characters
+
+String-এর প্রতিটি Character-এর একটি Index থাকে। Index শুরু হয় `0` থেকে।
+
+**Example:**
+```javascript
+const text = "JavaScript";
+
+console.log(text[0]);
+console.log(text[1]);
+console.log(text[2]);
+console.log(text[3]);
+```
+
+**Output:**
+```text
+J
+a
+v
+a
+```
+
+#### Index Diagram
+```text
+String:  J  a  v  a  S  c  r  i  p  t
+Index:   0  1  2  3  4  5  6  7  8  9
+```
+
+#### Last Character
+```javascript
+const text = "JavaScript";
+
+console.log(text[text.length - 1]);
+```
+
+**Output:**
+```text
+t
+```
+
+#### Out of Range
+```javascript
+const text = "Hello";
+
+console.log(text[10]);
+```
+
+**Output:**
+```text
+undefined
+```
+
+---
+
+### 9. `at()` Method
+
+`at()` method দিয়ে Index ব্যবহার করে Character access করা যায়। এটির বিশেষ সুবিধা হলো Negative Index ব্যবহার করা যায়।
+
+**Syntax:**
+```javascript
+string.at(index)
+```
+
+**Example:**
+```javascript
+const text = "JavaScript";
+
+console.log(text.at(0));
+console.log(text.at(4));
+console.log(text.at(-1));
+console.log(text.at(-2));
+```
+
+**Output:**
+```text
+J
+S
+t
+p
+```
+
+#### `at()` vs Bracket Notation
+
+| Feature | `at()` | `[]` |
+| :--- | :---: | :---: |
+| **Positive Index** | Yes | Yes |
+| **Negative Index** | Yes | No |
+| **Out of Range** | `undefined` | `undefined` |
+
+#### Real-Life Example
+```javascript
+const username = "sakib";
+
+const lastCharacter = username.at(-1);
+
+console.log(lastCharacter);
+```
+
+**Output:**
+```text
+b
+```
+
+---
