@@ -391,3 +391,261 @@ console.log(`Hello ${name}`); ```  ---  ## 10. Interview Questions  ### Q1. What
 - Escape characters represent special characters.
 
 [⬅ Back to String Methods README](./README.md)
+
+# 📏 02. String Length and Access
+
+**Phase 05 — String Methods**
+
+---
+
+## 📚 Table of Contents
+- [1. What Is String Length?](#1-what-is-string-length)
+- [2. Understanding String Index](#2-understanding-string-index)
+- [3. Access Characters Using Bracket Notation](#3-access-characters-using-bracket-notation)
+- [4. Using `at()` Method](#4-using-at-method)
+- [5. First and Last Character](#5-first-and-last-character)
+- [6. String Length vs Visible Characters](#6-string-length-vs-visible-characters)
+- [7. Real-Life Use Cases](#7-real-life-use-cases)
+- [8. Common Mistakes](#8-common-mistakes)
+- [9. Interview Questions](#9-interview-questions)
+- [10. Practice Problems](#10-practice-problems)
+- [Final Revision](#-final-revision)
+
+---
+
+## 1. What Is String Length?
+
+**English Explanation:**  
+The `length` property returns the number of UTF-16 code units in a string.
+
+**সহজ বাংলা Explanation:**  
+কোনো String-এর `length` property ব্যবহার করে তার মোট UTF-16 code unit সংখ্যা জানা যায়।
+
+**Syntax:**
+```javascript
+string.length
+```
+
+**Example:**
+```javascript
+const language = "JavaScript";
+
+console.log(language.length);
+```
+
+**Expected Output:**
+```text
+10
+```
+
+> **Remember:** `length` is a property, not a method.  
+> * **Correct:** `language.length;`  
+> * **Incorrect:** `language.length();`
+
+---
+
+## 2. Understanding String Index
+
+JavaScript uses **zero-based indexing**. That means indexing starts from `0`.
+
+**Example:**
+```javascript
+const word = "HELLO";
+```
+
+| Character | `H` | `E` | `L` | `L` | `O` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Index** | `0` | `1` | `2` | `3` | `4` |
+
+- The first character has index `0`.
+- The last character has index `length - 1`.
+
+---
+
+## 3. Access Characters Using Bracket Notation
+
+**Syntax:**
+```javascript
+string[index]
+```
+
+**Example:**
+```javascript
+const language = "JavaScript";
+
+console.log(language[0]);
+console.log(language[1]);
+console.log(language[4]);
+console.log(language[9]);
+```
+
+**Expected Output:**
+```text
+J
+a
+S
+t
+```
+
+> **Important:** If the index does not exist, JavaScript returns `undefined`.
+> ```javascript
+> const word = "Hello";
+>
+> console.log(word[10]); // undefined
+> ```
+
+---
+
+## 4. Using `at()` Method
+
+**English Explanation:**  
+The `at()` method returns the character at a specified index. It also supports negative indexing.
+
+**সহজ বাংলা Explanation:**  
+`at()` method দিয়ে নির্দিষ্ট index-এর character পাওয়া যায়। এর বিশেষ সুবিধা হলো negative index ব্যবহার করে শেষ দিক থেকে character access করা যায়।
+
+**Syntax:**
+```javascript
+string.at(index)
+```
+
+**Example:**
+```javascript
+const language = "JavaScript";
+
+console.log(language.at(0));
+console.log(language.at(4));
+console.log(language.at(-1));
+console.log(language.at(-2));
+```
+
+**Expected Output:**
+```text
+J
+S
+t
+p
+```
+
+### Negative Index
+
+| Expression | Result |
+| :--- | :--- |
+| `text.at(-1)` | Last character |
+| `text.at(-2)` | Second-last character |
+| `text.at(-3)` | Third-last character |
+
+---
+
+## 5. First and Last Character
+
+### First Character
+```javascript
+const word = "Programming";
+
+console.log(word[0]);
+```
+
+**Output:**
+```text
+P
+```
+
+### Last Character Using `length`
+```javascript
+const word = "Programming";
+
+console.log(word[word.length - 1]);
+```
+
+**Output:**
+```text
+g
+```
+
+### Last Character Using `at()`
+```javascript
+const word = "Programming";
+
+console.log(word.at(-1));
+```
+
+**Output:**
+```text
+g
+```
+
+### Comparison
+
+| Target | Example |
+| :--- | :--- |
+| **First character** | `word[0]` |
+| **Last character** | `word[word.length - 1]` |
+| **Last character** | `word.at(-1)` |
+
+---
+
+## 6. String Length vs Visible Characters
+
+An important JavaScript concept: `length` counts **UTF-16 code units**, not necessarily the number of visible characters.
+
+**Example:**
+```javascript
+console.log("A".length);
+console.log("😊".length);
+```
+
+**Output:**
+```text
+1
+2
+```
+
+**Why does `"😊".length` return `2`?**  
+Because this emoji is represented by two UTF-16 code units (a surrogate pair).
+
+### Count Code Points
+```javascript
+const emoji = "😊";
+
+console.log([...emoji].length);
+```
+
+**Output:**
+```text
+1
+```
+
+> For complex visible characters made from multiple Unicode code points, use `Intl.Segmenter` when you need grapheme counting.
+
+---
+
+## 7. Real-Life Use Cases
+
+### Username Length Validation
+```javascript
+const username = "sakib123";
+
+if (username.length >= 5) {
+  console.log("Valid username");
+} else {
+  console.log("Username is too short");
+}
+```
+
+**Output:**
+```text
+Valid username
+```
+
+### Get Last Character
+```javascript
+const fileName = "index.html";
+
+console.log(fileName.at(-1));
+```
+
+**Output:**
+```text
+l
+```
