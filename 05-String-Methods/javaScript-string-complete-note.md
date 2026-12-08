@@ -467,3 +467,301 @@ b
 ```
 
 ---
+### 10. Character Methods
+
+JavaScript-এ Character নিয়ে কাজ করার জন্য কিছু গুরুত্বপূর্ণ method রয়েছে।
+
+#### 1. `charAt()`
+নির্দিষ্ট Index-এর Character return করে।
+```javascript
+const text = "JavaScript";
+
+console.log(text.charAt(0));
+console.log(text.charAt(4));
+```
+
+**Output:**
+```text
+J
+S
+```
+
+#### 2. `charCodeAt()`
+নির্দিষ্ট Index-এর UTF-16 code unit return করে।
+```javascript
+const text = "ABC";
+
+console.log(text.charCodeAt(0));
+console.log(text.charCodeAt(1));
+console.log(text.charCodeAt(2));
+```
+
+**Output:**
+```text
+65
+66
+67
+```
+
+#### 3. `codePointAt()`
+Unicode code point return করে।
+```javascript
+const text = "😊";
+
+console.log(text.codePointAt(0));
+```
+
+**Output:**
+```text
+128522
+```
+
+#### Difference
+
+| Method | Return |
+| :--- | :--- |
+| **`charAt()`** | Character |
+| **`charCodeAt()`** | UTF-16 code unit |
+| **`codePointAt()`** | Unicode code point |
+| **`at()`** | Character |
+
+---
+
+## 03. Searching Methods
+
+### 11. `includes()`
+
+`includes()` check করে কোনো নির্দিষ্ট Text String-এর মধ্যে আছে কি না।
+
+**Syntax:**
+```javascript
+string.includes(searchValue);
+```
+
+**Example:**
+```javascript
+const text = "I love JavaScript";
+
+console.log(text.includes("JavaScript"));
+console.log(text.includes("Python"));
+```
+
+**Output:**
+```text
+true
+false
+```
+
+#### Real-Life Example
+```javascript
+const email = "sakib@gmail.com";
+
+if (email.includes("@")) {
+  console.log("Email contains @");
+} else {
+  console.log("Invalid email");
+}
+```
+
+**Output:**
+```text
+Email contains @
+```
+
+> **Note:** এটি শুধু basic example, সম্পূর্ণ email validation নয়।
+
+---
+
+### 12. `indexOf()`
+
+`indexOf()` কোনো Text প্রথম কোথায় পাওয়া গেছে তার Index return করে।
+
+**Syntax:**
+```javascript
+string.indexOf(searchValue);
+```
+
+**Example:**
+```javascript
+const text = "JavaScript";
+
+console.log(text.indexOf("a"));
+console.log(text.indexOf("S"));
+console.log(text.indexOf("z"));
+```
+
+**Output:**
+```text
+1
+4
+-1
+```
+
+> কোনো Text পাওয়া না গেলে `-1` return করে।
+
+#### Starting Position
+```javascript
+const text = "banana";
+
+console.log(text.indexOf("a", 2));
+```
+
+**Output:**
+```text
+3
+```
+
+---
+
+### 13. `lastIndexOf()`
+
+`lastIndexOf()` কোনো Text-এর শেষ occurrence-এর Index return করে।
+
+**Example:**
+```javascript
+const text = "banana";
+
+console.log(text.indexOf("a"));
+console.log(text.lastIndexOf("a"));
+```
+
+**Output:**
+```text
+1
+5
+```
+
+#### Difference
+
+| Method | কাজ |
+| :--- | :--- |
+| **`indexOf()`** | প্রথম occurrence |
+| **`lastIndexOf()`** | শেষ occurrence |
+
+---
+
+### 14. `startsWith()`
+
+String কোনো নির্দিষ্ট Text দিয়ে শুরু হয়েছে কি না check করে।
+
+**Syntax:**
+```javascript
+string.startsWith(searchValue);
+```
+
+**Example:**
+```javascript
+const website = "[https://example.com](https://example.com)";
+
+console.log(website.startsWith("https"));
+console.log(website.startsWith("http"));
+console.log(website.startsWith("www"));
+```
+
+**Output:**
+```text
+true
+true
+false
+```
+
+> **Real-Life Use Case:** URL-এর prefix check করতে এটি ব্যবহার করা যায়।
+
+---
+
+### 15. `endsWith()`
+
+String কোনো নির্দিষ্ট Text দিয়ে শেষ হয়েছে কি না check করে।
+
+**Example:**
+```javascript
+const fileName = "index.html";
+
+console.log(fileName.endsWith(".html"));
+console.log(fileName.endsWith(".js"));
+```
+
+**Output:**
+```text
+true
+false
+```
+
+#### Real-Life Use Case
+```javascript
+const file = "app.js";
+
+if (file.endsWith(".js")) {
+  console.log("JavaScript File");
+}
+```
+
+**Output:**
+```text
+JavaScript File
+```
+
+---
+
+## 04. Extraction Methods
+
+### 16. `slice()`
+
+`slice()` String-এর নির্দিষ্ট অংশ extract করে নতুন String return করে।
+
+**Syntax:**
+```javascript
+string.slice(start, end);
+```
+- `start` = যে Index থেকে শুরু হবে
+- `end` = যে Index-এর আগে শেষ হবে (`end` index include হয় না)
+
+#### Example 1
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(0, 4));
+```
+
+**Output:**
+```text
+Java
+```
+
+#### Example 2
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(4));
+```
+
+**Output:**
+```text
+Script
+```
+
+#### Example 3 — Negative Index
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(-6));
+```
+
+**Output:**
+```text
+Script
+```
+
+#### Example 4
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(-6, -3));
+```
+
+**Output:**
+```text
+Scr
+```
+
+---
