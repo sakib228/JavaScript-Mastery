@@ -1410,3 +1410,235 @@ console.log(details);
 ```
 
 ---
+### 34. Tagged Templates
+
+Tagged Template হলো এমন একটি Template Literal, যা Function-এর মাধ্যমে process করা হয়।
+
+**Example:**
+```javascript
+function myTag(strings, value) {
+  return strings[0] + value.toUpperCase() + strings[1];
+}
+
+const name = "sakib";
+
+const result = myTag`Hello ${name}!`;
+
+console.log(result);
+```
+
+**Output:**
+```text
+Hello SAKIB!
+```
+
+> এটি Advanced JavaScript concept। কিছু Library এবং Framework-এ Tagged Templates ব্যবহার করা হয়।
+
+---
+
+## 10. Advanced Concepts
+
+### 35. String Immutability
+
+**English Explanation:**  
+JavaScript Strings are immutable. This means the original String cannot be modified after creation. String methods return a new String instead of changing the original value.
+
+**সহজ বাংলা Explanation:**  
+String তৈরি হওয়ার পর এর Character সরাসরি পরিবর্তন করা যায় না। কোনো String পরিবর্তন করতে চাইলে নতুন String তৈরি করতে হয়।
+
+#### Example 1
+```javascript
+let text = "hello";
+
+text[0] = "H";
+
+console.log(text);
+```
+
+**Output:**
+```text
+hello
+```
+
+> Original String পরিবর্তন হয়নি।
+
+#### Example 2
+```javascript
+let text = "hello";
+
+const result = text.toUpperCase();
+
+console.log(text);
+console.log(result);
+```
+
+**Output:**
+```text
+hello
+HELLO
+```
+
+#### Example 3 — Reassignment
+```javascript
+let text = "hello";
+
+text = text.toUpperCase();
+
+console.log(text);
+```
+
+**Output:**
+```text
+HELLO
+```
+
+> এখানে পুরোনো String mutate হয়নি; variable-এ নতুন String assign হয়েছে।
+
+#### Important Difference
+
+| Immutability | `const` |
+| :--- | :--- |
+| Value পরিবর্তন না হওয়ার বৈশিষ্ট্য | Variable reassignment আটকায় |
+| String immutable | `const` variable reassign করা যায় না |
+| `let` দিয়েও String immutable থাকে | `let` variable reassign করা যায় |
+
+---
+
+### 36. String Comparison
+
+দুইটি String compare করার জন্য বিভিন্ন Operator এবং Method রয়েছে।
+
+#### 1. Strict Equality (`===`)
+```javascript
+console.log("JavaScript" === "JavaScript");
+console.log("JavaScript" === "javascript");
+```
+
+**Output:**
+```text
+true
+false
+```
+
+#### 2. Case-Insensitive Comparison
+```javascript
+const a = "JavaScript";
+const b = "javascript";
+
+console.log(a.toLowerCase() === b.toLowerCase());
+```
+
+**Output:**
+```text
+true
+```
+
+#### 3. Relational Comparison
+```javascript
+console.log("apple" < "banana");
+console.log("cat" > "apple");
+```
+
+**Output:**
+```text
+true
+true
+```
+
+> String relational comparison সাধারণত UTF-16 code unit-এর ক্রম অনুযায়ী হয়।
+
+#### 4. `localeCompare()`
+Locale-aware String comparison-এর জন্য ব্যবহার হয়।
+
+```javascript
+console.log("apple".localeCompare("banana"));
+```
+
+**Result:** Negative number (`less than 0`)
+
+সাধারণভাবে:
+- Negative → প্রথম String আগে শুরু হবে
+- Zero → সমান
+- Positive → প্রথম String পরে
+
+#### Sorting Example
+```javascript
+const names = ["Zara", "apple", "Mina"];
+
+names.sort((a, b) => a.localeCompare(b));
+
+console.log(names);
+```
+
+**Output:**
+```text
+[ 'apple', 'Mina', 'Zara' ]
+```
+
+---
+
+### 37. Regular Expressions
+
+Regular Expression বা Regex হলো Text Pattern খুঁজে বের করার একটি Powerful Technique।
+
+<Image alt="Regular expression pattern matching diagram for filename and extension validation" caption="Regex pattern matching structure" src="image_agent_tag_6317575027755153192"/>
+
+**Syntax:**
+```javascript
+const pattern = /pattern/flags;
+```
+
+#### Common Regex Symbols
+
+| Symbol | Meaning |
+| :--- | :--- |
+| `\d` | Digit |
+| `\w` | Word character |
+| `\s` | Whitespace |
+| `.` | Any character except line terminators by default |
+| `^` | Start |
+| `$` | End |
+| `+` | One or more |
+| `*` | Zero or more |
+| `?` | Zero or one |
+| `{n}` | Exactly `n` times |
+| `[abc]` | `a`, `b`, or `c` |
+| `()` | Group |
+| `\|` | OR |
+
+#### Common Flags
+
+| Flag | Meaning |
+| :--- | :--- |
+| `g` | Global |
+| `i` | Case-insensitive |
+| `m` | Multiline |
+| `s` | DotAll |
+| `u` | Unicode-aware |
+| `y` | Sticky |
+| `d` | Match indices |
+| `v` | Unicode sets mode |
+
+#### Example 1 — Find Digits
+```javascript
+const text = "My age is 22";
+
+console.log(text.match(/\d+/g));
+```
+
+**Output:**
+```text
+[ '22' ]
+```
+
+#### Example 2 — Check Digits
+```javascript
+const number = "12345";
+
+console.log(/^\d+$/.test(number));
+```
+
+**Output:**
+```text
+true
+```
