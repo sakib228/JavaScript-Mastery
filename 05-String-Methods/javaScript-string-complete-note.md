@@ -264,3 +264,130 @@ Escape characters allow us to use special characters inside strings.
 ```javascript
 console.log("Hello\nJavaScript");
 ```
+**Output:**
+```text
+Hello
+JavaScript
+```
+
+### Example 2: Single Quote
+```javascript
+console.log('It\'s JavaScript');
+```
+
+**Output:**
+```text
+It's JavaScript
+```
+
+### Example 3: Tab
+```javascript
+console.log("Name:\tSakib");
+```
+
+**Output:**
+```text
+Name:   Sakib
+```
+
+---
+
+## 8. Real-Life Use Cases
+
+### User Information
+```javascript
+const username = "sakib123";
+
+console.log(`Welcome, ${username}!`);
+```
+
+### Product Information
+```javascript
+const productName = "Laptop";
+const price = 55000;
+
+console.log(`Product: ${productName}, Price: ${price}`);
+```
+
+### Form Input
+```javascript
+const email = "sakib@gmail.com";
+
+console.log(typeof email);
+```
+
+---
+
+## 9. Common Mistakes
+
+### Mistake 1: Confusing String and Number
+```javascript
+console.log("5" + 2);
+```
+
+**Output:**
+```text
+52
+```
+> Because `"5"` is a String, `+` performs string concatenation instead of numeric addition.
+
+### Mistake 2: Using Wrong Quotes
+```javascript
+const message = "Hello JavaScript;
+```
+> This creates a `SyntaxError` because the closing quote is missing.
+
+### Mistake 3: Forgetting Backticks
+```javascript
+const name = "Sakib";
+
+console.log("Hello ${name}");
+```
+
+**Output:**
+```text
+Hello ${name}
+```
+
+**Correct:**
+```javascript
+console.log(`Hello ${name}`); ```  ---  ## 10. Interview Questions  ### Q1. What is a String in JavaScript? A String is a primitive data type used to represent text.  ### Q2. How many ways can we create a string literal? Three common ways: - Single quotes (`'...'`) - Double quotes (`"..."`) - Backticks (`` `...` ``)  ### Q3. What is String Concatenation? Joining two or more strings together.  ### Q4. What is the difference between `"100"` and `100`? `"100"` is a **String**, while `100` is a **Number**.  ### Q5. What does `typeof` return for a string? It returns `"string"`.  ### Q6. What is a template literal? A backtick-based string that supports variable/expression interpolation (`${...}`) and multiline text.
+
+---
+
+## 11. Practice Problems
+
+### Beginner Level
+1. Create a variable containing your full name.
+2. Store your university name in a string.
+3. Create three strings using single quotes, double quotes, and backticks.
+4. Check the data type of `"JavaScript"`.
+5. Convert `2026` into a string.
+
+### Intermediate Level
+1. Join your first name and last name.
+2. Create a sentence using template literals.
+3. Print two lines using `\n`.
+4. Create a message using `+=`.
+5. Convert a boolean value into a string.
+
+### Challenge Level
+1. Create a product description using three variables.
+2. Create a student introduction using template literals.
+3. Compare `"10"` and `10` using `typeof`.
+4. Create a string containing single quotes and double quotes.
+5. Explain why `"5" + 5` produces `"55"`.
+
+---
+
+## 🎯 Final Revision
+- String is a primitive data type.
+- Strings represent text.
+- Three common string literal styles exist.
+- `typeof` checks the data type.
+- `+` joins strings.
+- `String()` converts values into strings.
+- Template literals use backticks.
+- Escape characters represent special characters.
+
+[⬅ Back to String Methods README](./README.md)
