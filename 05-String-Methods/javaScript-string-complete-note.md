@@ -1642,3 +1642,450 @@ console.log(/^\d+$/.test(number));
 ```text
 true
 ```
+#### Example 3 — Remove Spaces
+```javascript
+const text = "JavaScript is awesome";
+
+console.log(text.replace(/\s/g, ""));
+```
+
+**Output:**
+```text
+JavaScriptisawesome
+```
+
+#### Example 4 — Case-Insensitive Search
+```javascript
+const text = "JavaScript";
+
+console.log(/javascript/i.test(text));
+```
+
+**Output:**
+```text
+true
+```
+
+#### Example 5 — Find All Matches
+```javascript
+const text = "I have 10 books and 20 pens";
+
+console.log(text.match(/\d+/g));
+```
+
+**Output:**
+```text
+[ '10', '20' ]
+```
+
+#### Important Regex Methods
+```javascript
+text.match(regex);
+text.matchAll(regex);
+text.search(regex);
+text.replace(regex, replacement);
+text.split(regex);
+regex.test(text);
+regex.exec(text);
+```
+
+> **Important:** Regex দিয়ে basic email বা phone format check করা যায়, কিন্তু complete real-world validation-এর জন্য আরও robust rules প্রয়োজন।
+
+---
+
+### 38. Advanced String Methods
+
+#### 1. `repeat()`
+একটি String নির্দিষ্ট সংখ্যক বার repeat করে।
+```javascript
+console.log("JS ".repeat(3));
+```
+
+**Output:**
+```text
+JS JS JS
+```
+
+#### 2. `normalize()`
+Unicode text-এর equivalent representation normalize করতে ব্যবহার হয়।
+```javascript
+const a = "\u00F1";
+const b = "n\u0303";
+
+console.log(a === b);
+
+console.log(
+  a.normalize("NFC") === b.normalize("NFC")
+);
+```
+
+**Output:**
+```text
+false
+true
+```
+
+#### 3. `String.raw()`
+Template Literal-এর raw content return করে।
+```javascript
+console.log(String.raw`Hello\nWorld`);
+```
+
+**Output:**
+```text
+Hello\nWorld
+```
+
+#### 4. `isWellFormed()`
+String-এ unpaired surrogate আছে কি না check করে।
+```javascript
+const text = "Hello";
+
+if (typeof text.isWellFormed === "function") {
+  console.log(text.isWellFormed());
+}
+```
+
+**Output:**
+```text
+true
+```
+
+#### 5. `toWellFormed()`
+Unpaired surrogate থাকলে replacement character দিয়ে well-formed String তৈরি করে।
+```javascript
+const text = "Hello";
+
+if (typeof text.toWellFormed === "function") {
+  console.log(text.toWellFormed());
+}
+```
+
+**Output:**
+```text
+Hello
+```
+
+#### 6. `Intl.Segmenter`
+Language-aware ভাবে Text-কে Word, Sentence বা Grapheme-এ ভাগ করতে পারে।
+```javascript
+const segmenter = new Intl.Segmenter("en", {
+  granularity: "word"
+});
+
+const text = "Hello JavaScript World";
+
+const words = [...segmenter.segment(text)];
+
+console.log(words.map(item => item.segment));
+```
+
+**Output:**
+```text
+[ 'Hello', ' ', 'JavaScript', ' ', 'World' ]
+```
+
+> **Note:** Modern API ব্যবহার করার আগে target browser ও Node.js version support check করবে।
+
+---
+
+### 39. Unicode & Emoji
+
+JavaScript String UTF-16 encoding ব্যবহার করে। এ কারণে সব visible character-এর length এক হয় না।
+
+**Example:**
+```javascript
+console.log("A".length);
+console.log("😊".length);
+```
+
+**Output:**
+```text
+1
+2
+```
+
+#### Spread Operator
+```javascript
+const emoji = "😊";
+
+console.log([...emoji].length);
+```
+
+**Output:**
+```text
+1
+```
+
+#### Difference
+
+| Technique | কী গণনা করে |
+| :--- | :--- |
+| `text.length` | UTF-16 code units |
+| `[...text].length` | Unicode code points |
+| `Intl.Segmenter` | Grapheme clusters, অর্থাৎ ব্যবহারকারীর চোখে দেখা character-এর কাছাকাছি unit |
+
+> **Important:** `[...text]` সাধারণ emoji-এর ক্ষেত্রে সাহায্য করে, কিন্তু সব complex emoji sequence বা combined character-এর জন্য যথেষ্ট নয়। সেখানে `Intl.Segmenter` ব্যবহার করা ভালো।
+
+---
+
+## 11. Problem Solving
+
+### 40. 20 String Coding Problems
+
+নিচের Problem-গুলো নিজে solve করার চেষ্টা করবে। তারপর Solution দেখবে।
+
+#### Problem 01 — Reverse a String
+**Question:** একটি String reverse করো।
+```javascript
+function reverseString(text) {
+  return [...text].reverse().join("");
+}
+
+console.log(reverseString("hello"));
+```
+**Output:** `olleh`
+
+#### Problem 02 — Check Palindrome
+**Question:** String সামনে ও পেছন থেকে একই কি না check করো।
+```javascript
+function isPalindrome(text) {
+  const clean = text.toLowerCase();
+
+  return clean === [...clean].reverse().join("");
+}
+
+console.log(isPalindrome("madam"));
+console.log(isPalindrome("hello"));
+```
+**Output:** `true`, `false`
+
+#### Problem 03 — Count Vowels
+**Question:** String-এ কতগুলো Vowel আছে?
+```javascript
+function countVowels(text) {
+  const matches = text.match(/[aeiou]/gi);
+
+  return matches ? matches.length : 0;
+}
+
+console.log(countVowels("JavaScript"));
+```
+**Output:** `3`
+
+#### Problem 04 — Count Characters
+```javascript
+function countCharacters(text) {
+  return [...text].length;
+}
+
+console.log(countCharacters("JavaScript"));
+```
+**Output:** `10`
+
+#### Problem 05 — Capitalize First Letter
+```javascript
+function capitalize(text) {
+  if (!text) return text;
+
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+console.log(capitalize("javascript"));
+```
+**Output:** `Javascript`
+
+#### Problem 06 — Capitalize Every Word
+```javascript
+function titleCase(text) {
+  return text
+    .toLowerCase()
+    .replace(/\b[a-z]/g, char => char.toUpperCase());
+}
+
+console.log(titleCase("learn javascript daily"));
+```
+**Output:** `Learn Javascript Daily`
+
+#### Problem 07 — Remove All Spaces
+```javascript
+function removeSpaces(text) {
+  return text.replace(/\s+/g, "");
+}
+
+console.log(removeSpaces("JavaScript is awesome"));
+```
+**Output:** `JavaScriptisawesome`
+
+#### Problem 08 — Count Words
+```javascript
+function countWords(text) {
+  const clean = text.trim();
+
+  if (!clean) return 0;
+
+  return clean.split(/\s+/).length;
+}
+
+console.log(countWords("I love JavaScript"));
+```
+**Output:** `3`
+
+#### Problem 09 — Find Longest Word
+```javascript
+function longestWord(sentence) {
+  const words = sentence.trim().split(/\s+/);
+
+  return words.reduce((longest, word) => {
+    return word.length > longest.length ? word : longest;
+  }, "");
+}
+
+console.log(longestWord("I love JavaScript programming"));
+```
+**Output:** `programming`
+
+#### Problem 10 — Remove Duplicate Characters
+```javascript
+function removeDuplicates(text) {
+  return [...new Set(text)].join("");
+}
+
+console.log(removeDuplicates("banana"));
+```
+**Output:** `ban`
+
+#### Problem 11 — Character Frequency
+```javascript
+function characterFrequency(text) {
+  const result = {};
+
+  for (const char of text) {
+    result[char] = (result[char] || 0) + 1;
+  }
+
+  return result;
+}
+
+console.log(characterFrequency("hello"));
+```
+**Output:** `{ h: 1, e: 1, l: 2, o: 1 }`
+
+#### Problem 12 — Check Anagram
+**Question:** দুটি String-এর Character একই সংখ্যায় আছে কি না check করো।
+```javascript
+function isAnagram(a, b) {
+  const normalize = text =>
+    text.toLowerCase()
+      .replace(/\s/g, "")
+      .split("")
+      .sort()
+      .join("");
+
+  return normalize(a) === normalize(b);
+}
+
+console.log(isAnagram("listen", "silent"));
+```
+**Output:** `true`
+
+#### Problem 13 — First Non-Repeating Character
+```javascript
+function firstUniqueCharacter(text) {
+  const frequency = new Map();
+
+  for (const char of text) {
+    frequency.set(
+      char,
+      (frequency.get(char) || 0) + 1
+    );
+  }
+
+  for (const char of text) {
+    if (frequency.get(char) === 1) {
+      return char;
+    }
+  }
+
+  return null;
+}
+
+console.log(firstUniqueCharacter("aabbcdd"));
+```
+**Output:** `c`
+
+#### Problem 14 — Count Specific Character
+```javascript
+function countCharacter(text, target) {
+  let count = 0;
+
+  for (const char of text) {
+    if (char === target) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+console.log(countCharacter("banana", "a"));
+```
+**Output:** `3`
+
+#### Problem 15 — Replace Vowels
+```javascript
+function replaceVowels(text) {
+  return text.replace(/[aeiou]/gi, "*");
+}
+
+console.log(replaceVowels("javascript"));
+```
+**Output:** `j*v*scr*pt`
+
+#### Problem 16 — Check URL Prefix
+```javascript
+function isSecureURL(url) {
+  return url.startsWith("https://");
+}
+
+console.log(isSecureURL("[https://example.com](https://example.com)"));
+console.log(isSecureURL("[http://example.com](http://example.com)"));
+```
+**Output:** `true`, `false`
+
+#### Problem 17 — Extract Numbers
+```javascript
+function extractNumbers(text) {
+  return text.match(/\d+/g) || [];
+}
+
+console.log(extractNumbers("A12 B7 C300"));
+```
+**Output:** `[ '12', '7', '300' ]`
+
+#### Problem 18 — Convert to Kebab Case
+```javascript
+function kebabCase(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+}
+
+console.log(kebabCase("JavaScript String Methods"));
+```
+**Output:** `javascript-string-methods`
+
+#### Problem 19 — Check String Rotation
+```javascript
+function isRotation(a, b) {
+  return (
+    a.length === b.length &&
+    (a + a).includes(b)
+  );
+}
+
+console.log(isRotation("abcd", "cdab"));
+console.log(isRotation("abcd", "acbd"));
+```
+**Output:** `true`, `false`
