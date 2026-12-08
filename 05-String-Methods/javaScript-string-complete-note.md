@@ -1036,3 +1036,377 @@ console.log(text.toLocaleUpperCase("tr"));
 > Turkish ভাষার casing rules-এর কারণে এখানে সাধারণ `I`-এর পরিবর্তে dotted `İ` এসেছে।
 
 ---
+## 07. Splitting & Joining
+
+### 25. `split()`
+
+`split()` String-কে ভাগ করে Array তৈরি করে।
+
+**Syntax:**
+```javascript
+string.split(separator);
+```
+
+#### Example 1 — Space
+```javascript
+const text = "I love JavaScript";
+
+const result = text.split(" ");
+
+console.log(result);
+```
+
+**Output:**
+```text
+[ 'I', 'love', 'JavaScript' ]
+```
+
+#### Example 2 — Comma
+```javascript
+const fruits = "Apple,Banana,Mango";
+
+console.log(fruits.split(","));
+```
+
+**Output:**
+```text
+[ 'Apple', 'Banana', 'Mango' ]
+```
+
+#### Example 3 — Character
+```javascript
+const text = "HELLO";
+
+console.log(text.split(""));
+```
+
+**Output:**
+```text
+[ 'H', 'E', 'L', 'L', 'O' ]
+```
+
+> **Unicode Note:** Emoji বা complex Unicode text-এর ক্ষেত্রে `split("")` সবসময় visible character অনুযায়ী ভাগ করে না। প্রয়োজনে `[...text]` অথবা `Intl.Segmenter` ব্যবহার করো।
+
+#### Example 4 — Limit
+```javascript
+const text = "HTML CSS JavaScript React";
+
+console.log(text.split(" ", 2));
+```
+
+**Output:**
+```text
+[ 'HTML', 'CSS' ]
+```
+
+---
+
+### 26. `join()`
+
+`join()` Array-এর সব Element-কে যুক্ত করে String তৈরি করে।
+
+**Syntax:**
+```javascript
+array.join(separator);
+```
+
+**Example:**
+```javascript
+const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.join(" "));
+console.log(fruits.join(", "));
+console.log(fruits.join("-"));
+```
+
+**Output:**
+```text
+Apple Banana Mango
+Apple, Banana, Mango
+Apple-Banana-Mango
+```
+
+---
+
+### 27. `split()` vs `join()`
+
+| `split()` | `join()` |
+| :--- | :--- |
+| String method | Array method |
+| String → Array | Array → String |
+| Separator দিয়ে ভাগ করে | Separator দিয়ে যুক্ত করে |
+
+#### Complete Example
+```javascript
+const text = "Learn JavaScript Daily";
+
+// String to Array
+const words = text.split(" ");
+
+console.log(words);
+
+// Array to String
+const result = words.join("-");
+
+console.log(result);
+```
+
+**Output:**
+```text
+[ 'Learn', 'JavaScript', 'Daily' ]
+
+Learn-JavaScript-Daily
+```
+
+#### Real-Life Use Case
+```javascript
+const names = "Sakib,Maruf,Tamim";
+
+const nameArray = names.split(",");
+
+console.log(nameArray);
+
+const result = nameArray.join(" | ");
+
+console.log(result);
+```
+
+**Output:**
+```text
+[ 'Sakib', 'Maruf', 'Tamim' ]
+
+Sakib | Maruf | Tamim
+```
+
+---
+
+## 08. Trimming & Padding
+
+### 28. `trim()`
+
+`trim()` String-এর শুরু এবং শেষের Extra Whitespace remove করে।
+
+**Example:**
+```javascript
+const text = "   JavaScript   ";
+
+console.log(text.trim());
+```
+
+**Output:**
+```text
+JavaScript
+```
+
+#### Real-Life Example
+```javascript
+const userName = "   Sakib   ";
+
+const cleanName = userName.trim();
+
+console.log(cleanName);
+```
+
+**Output:**
+```text
+Sakib
+```
+
+---
+
+### 29. `trimStart()` & `trimEnd()`
+
+#### `trimStart()`
+শুধু শুরু থেকে Whitespace remove করে।
+```javascript
+const text = "   JavaScript";
+
+console.log(text.trimStart());
+```
+
+**Output:**
+```text
+JavaScript
+```
+
+#### `trimEnd()`
+শুধু শেষ থেকে Whitespace remove করে।
+```javascript
+const text = "JavaScript   ";
+
+console.log(text.trimEnd());
+```
+
+**Output:**
+```text
+JavaScript
+```
+
+#### Comparison
+
+| Method | কাজ |
+| :--- | :--- |
+| **`trim()`** | দুই পাশ |
+| **`trimStart()`** | বাম পাশ |
+| **`trimEnd()`** | ডান পাশ |
+
+---
+
+### 30. `padStart()` & `padEnd()`
+
+নির্দিষ্ট Length পূরণ করার জন্য String-এর শুরু বা শেষে Character যোগ করে।
+
+#### `padStart()`
+```javascript
+const number = "7";
+
+console.log(number.padStart(3, "0"));
+```
+
+**Output:**
+```text
+007
+```
+
+#### `padEnd()`
+```javascript
+const text = "JS";
+
+console.log(text.padEnd(5, "*"));
+```
+
+**Output:**
+```text
+JS***
+```
+
+#### Real-Life Example — Invoice Number
+```javascript
+const invoiceNumber = "25";
+
+const formatted = invoiceNumber.padStart(5, "0");
+
+console.log(formatted);
+```
+
+**Output:**
+```text
+00025
+```
+
+---
+
+## 09. Template Literals
+
+### 31. Template Literals
+
+Template Literals হলো Backtick (`` ` ``) দিয়ে লেখা String।
+
+**Syntax:**
+```javascript
+`Your text ${expression}`
+```
+
+**Example:**
+```javascript
+const name = "Sakib";
+
+const message = `Hello ${name}`;
+
+console.log(message);
+```
+
+**Output:**
+```text
+Hello Sakib
+```
+
+---
+
+### 32. String Interpolation
+
+String-এর মধ্যে সরাসরি Variable বা Expression ব্যবহার করাকে Interpolation বলে।
+
+#### Example 1
+```javascript
+const name = "Sakib";
+const age = 22;
+
+console.log(`My name is ${name} and I am ${age} years old.`);
+```
+
+**Output:**
+```text
+My name is Sakib and I am 22 years old.
+```
+
+#### Example 2 — Expression
+```javascript
+const a = 10;
+const b = 20;
+
+console.log(`Total: ${a + b}`);
+```
+
+**Output:**
+```text
+Total: 30
+```
+
+#### Example 3 — Function
+```javascript
+function greet(name) {
+  return `Welcome ${name}`;
+}
+
+console.log(`${greet("Sakib")} to JavaScript`);
+```
+
+**Output:**
+```text
+Welcome Sakib to JavaScript
+```
+
+---
+
+### 33. Multiline Strings
+
+Template Literals ব্যবহার করে সহজেই Multiline String তৈরি করা যায়।
+
+**Example:**
+```javascript
+const message = `
+Hello Everyone,
+
+Welcome to JavaScript Mastery.
+
+Keep Learning!
+`;
+
+console.log(message);
+```
+
+**Output:**
+```text
+Hello Everyone,
+
+Welcome to JavaScript Mastery.
+
+Keep Learning!
+```
+
+#### Real-Life Use Case
+```javascript
+const product = "Keyboard";
+const price = 3500;
+
+const details = `
+Product: ${product}
+Price: ${price}
+Status: Available
+`;
+
+console.log(details);
+```
+
+---
