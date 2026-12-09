@@ -975,3 +975,399 @@ Sakib
 > **Important Interview Point:** JavaScript is pass-by-value. Object references are also passed by value. JavaScript is not traditionally pass-by-reference.
 
 ---
+### 15. Scope
+
+#### English Explanation
+Scope determines where variables can be accessed in a program.
+
+#### Types of Scope
+1. Global Scope
+2. Function Scope
+3. Block Scope
+
+#### A. Global Scope
+```javascript
+const name = "Sakib";
+
+function showName() {
+    console.log(name);
+}
+
+showName();
+console.log(name);
+```
+
+**Output:**
+```text
+Sakib
+Sakib
+```
+
+#### B. Function Scope
+```javascript
+function test() {
+    var age = 22;
+    console.log(age);
+}
+
+test();
+
+// console.log(age); // ReferenceError
+```
+
+#### C. Block Scope
+```javascript
+if (true) {
+    let city = "Dhaka";
+    const country = "Bangladesh";
+
+    console.log(city);
+}
+
+// console.log(city); // ReferenceError
+```
+
+#### `var` vs `let` Scope
+```javascript
+if (true) {
+    var a = 10;
+    let b = 20;
+}
+
+console.log(a);
+// console.log(b);
+```
+
+**Output:**
+```text
+10
+```
+
+#### Scope Chain
+JavaScript কোনো variable খুঁজে না পেলে বাইরের lexical scope-এ খোঁজে। এভাবে outer scope পর্যন্ত search চলতে পারে।
+
+#### Practice
+1. Global variable তৈরি করো।
+2. Function-এর ভেতরে local variable তৈরি করো।
+3. Block scope পরীক্ষা করো।
+4. Scope chain-এর উদাহরণ তৈরি করো।
+
+---
+
+### 16. Hoisting
+
+#### English Explanation
+Hoisting describes how JavaScript processes declarations before executing code. It does not mean that JavaScript physically moves all code to the top.
+
+#### সহজ বাংলা Explanation
+JavaScript execution-এর আগে declarations process করে। এর কারণে কিছু variable বা function declaration code-এ declaration-এর আগেও access করা যায়।
+
+#### `var` Example
+```javascript
+console.log(a);
+
+var a = 10;
+```
+
+**Output:**
+```text
+undefined
+```
+
+**Conceptually:**
+```javascript
+var a;
+
+console.log(a);
+
+a = 10;
+```
+
+#### `let` Example
+```javascript
+// console.log(age);
+
+let age = 22;
+```
+
+এখানে declaration-এর আগে access করলে `ReferenceError` হবে।
+
+#### Function Declaration
+```javascript
+greet();
+
+function greet() {
+    console.log("Hello JavaScript");
+}
+```
+
+**Output:**
+```text
+Hello JavaScript
+```
+
+#### Function Expression
+```javascript
+// greet(); // TypeError or ReferenceError depending on declaration
+
+const greet = function () {
+    console.log("Hello");
+};
+```
+
+#### Important
+- `var` declaration initialized with `undefined` during its setup.
+- `let` and `const` are initialized when execution reaches their declarations.
+- Function declarations can be called before their source position.
+
+---
+
+### 17. Temporal Dead Zone (TDZ)
+
+#### English Explanation
+The Temporal Dead Zone is the period between entering a scope and the point where a `let` or `const` variable is initialized.
+
+#### সহজ বাংলা Explanation
+`let` বা `const` variable scope-এ প্রবেশ করার পর declaration line execute হওয়ার আগ পর্যন্ত সময়কে TDZ বলে। এই সময় variable access করলে `ReferenceError` হয়।
+
+#### Example
+```javascript
+{
+    // TDZ starts
+
+    // console.log(name); // ReferenceError
+
+    let name = "Sakib";
+
+    // TDZ ends
+    console.log(name);
+}
+```
+
+**Output:**
+```text
+Sakib
+```
+
+> **Important:** TDZ শুধু block scope-এর বিষয় নয়; function এবং module scope-এও হতে পারে।
+
+#### Practice
+1. `let` দিয়ে TDZ পরীক্ষা করো এবং `const` দিয়ে TDZ পরীক্ষা করো।
+2. `var` এবং `let`-এর behavior compare করো।
+
+---
+
+### 18. Closure
+
+#### English Explanation
+A closure is created when a function remembers and can access variables from its outer lexical scope, even after that outer function has finished executing.
+
+#### সহজ বাংলা Explanation
+কোনো inner function তার outer function-এর variable মনে রাখতে পারে, এমনকি outer function execution শেষ হওয়ার পরেও। এটিই closure।
+
+#### Example
+```javascript
+function outer() {
+    let count = 0;
+
+    function inner() {
+        count++;
+        console.log(count);
+    }
+
+    return inner;
+}
+
+const counter = outer();
+
+counter();
+counter();
+counter();
+```
+
+**Output:**
+```text
+1
+2
+3
+```
+
+#### How It Works
+1. `outer()` execute হয় এবং `count` variable তৈরি হয়।
+2. `inner` function return হয়। `outer()` শেষ হলেও `inner` function `count` access করতে পারে।
+3. প্রতিবার call করলে `count` update হয়।
+
+#### Real-Life Use Cases
+- Data privacy
+- Counter functions
+- Function factories
+- Event handlers
+- Maintaining state
+
+#### Practice
+1. Counter function তৈরি করো।
+2. Private balance function তৈরি করো।
+3. Multiplier function তৈরি করো।
+
+---
+
+### 19. Execution Context
+
+#### English Explanation
+An execution context is the environment in which JavaScript code is evaluated and executed.
+
+#### Main Types
+1. Global Execution Context
+2. Function Execution Context
+3. Eval Execution Context (less commonly used)
+
+#### Execution Context Phases
+- **Creation Phase:**
+  - Environment setup
+  - Variable and function declarations processing
+  - Scope and `this` setup
+- **Execution Phase:**
+  - Code executes line by line.
+  - Values are assigned.
+  - Functions are called.
+
+#### Example
+```javascript
+var name = "Sakib";
+
+function greet() {
+    var message = "Hello";
+
+    console.log(message);
+}
+
+greet();
+```
+
+#### Conceptual Flow
+```text
+Global Execution Context
+        |
+        | greet() called
+        v
+Function Execution Context
+        |
+        | function completes
+        v
+Returns to Global Context
+```
+
+> **Important:** Execution context এবং call stack সম্পর্কিত, কিন্তু একই জিনিস নয়। Execution context হলো execution environment; call stack হলো execution contexts-এর tracking mechanism।
+
+---
+
+### 20. Call Stack
+
+#### English Explanation
+The call stack is a Last In, First Out (LIFO) structure used to track function execution.
+
+#### সহজ বাংলা Explanation
+কোন function কখন call হচ্ছে এবং কোন function শেষ হওয়ার পর কোথায় ফিরে যাবে, সেটি track করার জন্য call stack ব্যবহৃত হয়।
+
+#### Example
+```javascript
+function first() {
+    console.log("First");
+
+    second();
+}
+
+function second() {
+    console.log("Second");
+
+    third();
+}
+
+function third() {
+    console.log("Third");
+}
+
+first();
+```
+
+**Output:**
+```text
+First
+Second
+Third
+```
+
+#### Call Stack Flow
+```text
+first()
+  |
+  └── second()
+        |
+        └── third()
+```
+
+`third()` শেষ হলে সেটি stack থেকে বের হয়, তারপর `second()`, এরপর `first()`।
+
+#### Stack Overflow
+```javascript
+function repeat() {
+    repeat();
+}
+
+repeat();
+```
+
+এটি শেষ না হওয়া recursive call তৈরি করে। ফলে call stack overflow হতে পারে।
+
+#### Practice
+1. তিনটি nested function তৈরি করো।
+2. Function call order predict করো এবং recursion দিয়ে stack behavior পরীক্ষা করো।
+
+---
+
+### 21. Lexical Environment
+
+#### English Explanation
+A lexical environment is an internal structure that stores identifier bindings and references to the outer lexical environment.
+
+#### সহজ বাংলা Explanation
+কোন scope-এর মধ্যে কোন variable আছে এবং বাইরের কোন scope থেকে variable access করা যাবে, সেই সম্পর্ক বোঝাতে lexical environment ধারণাটি ব্যবহৃত হয়।
+
+#### Example
+```javascript
+const globalName = "Sakib";
+
+function outer() {
+    const outerName = "Rahim";
+
+    function inner() {
+        const innerName = "Karim";
+
+        console.log(globalName);
+        console.log(outerName);
+        console.log(innerName);
+    }
+
+    inner();
+}
+
+outer();
+```
+
+**Output:**
+```text
+Sakib
+Rahim
+Karim
+```
+
+#### Lexical Environment Chain
+```text
+Global Environment
+       |
+       v
+Outer Function Environment
+       |
+       v
+Inner Function Environment
+```
