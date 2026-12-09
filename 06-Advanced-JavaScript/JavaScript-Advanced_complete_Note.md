@@ -1371,3 +1371,4 @@ Outer Function Environment
        v
 Inner Function Environment
 ```
+> **Important:** JavaScript lexical scoping ব্যবহার করে। Function কোথায় লেখা হয়েছে, সেটি তার outer scope নির্ধারণ করে; কোথা থেকে call হয়েছে, সেটি নয়।
