@@ -2734,3 +2734,324 @@ try {
 Try block
 Finally block
 ```
+#### `throw`
+```javascript
+function checkAge(age) {
+    if (age < 18) {
+        throw new Error("Not eligible");
+    }
+
+    return "Eligible";
+}
+
+try {
+    console.log(checkAge(16));
+} catch (error) {
+    console.log(error.message);
+}
+```
+
+**Output:**
+```text
+Not eligible
+```
+
+#### Custom Error
+```javascript
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+    }
+}
+
+throw new ValidationError("Invalid input");
+```
+
+শেষের example-টি standalone execution-এ uncaught error তৈরি করবে; বাস্তব code-এ উপযুক্ত `try...catch` দিয়ে handle করতে হবে।
+
+---
+
+### 51. Regular Expressions
+
+#### English Explanation
+Regular expressions are patterns used to search, match, and manipulate strings.
+
+#### Example
+```javascript
+const text = "JavaScript is powerful";
+
+const pattern = /JavaScript/;
+
+console.log(pattern.test(text));
+```
+
+**Output:**
+```text
+true
+```
+
+#### Common Patterns
+| Pattern | Meaning |
+| :--- | :--- |
+| `\d` | Digit |
+| `\w` | Word character |
+| `\s` | Whitespace |
+| `+` | One or more |
+| `*` | Zero or more |
+| `^` | Start of string |
+| `$` | End of string |
+| `.` | Any character except line terminators by default |
+
+#### Example: Find Numbers
+```javascript
+const text = "My age is 22";
+
+console.log(text.match(/\d+/));
+```
+
+**Output:**
+```text
+["22"]
+```
+
+#### Example: Replace
+```javascript
+const text = "Hello World";
+
+console.log(text.replace(/World/, "JavaScript"));
+```
+
+**Output:**
+```text
+Hello JavaScript
+```
+
+---
+
+### 52. Symbols
+
+#### English Explanation
+`Symbol` is a primitive data type used to create unique values, often used as object property keys.
+
+#### Example
+```javascript
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+
+console.log(id1 === id2);
+```
+
+**Output:**
+```text
+false
+```
+
+#### Symbol as Object Key
+```javascript
+const id = Symbol("userId");
+
+const user = {
+    name: "Sakib",
+    [id]: 101
+};
+
+console.log(user[id]);
+```
+
+**Output:**
+```text
+101
+```
+
+> **Important:** একই description দিয়ে `Symbol` তৈরি করলেও প্রতিটি `Symbol` unique হয়।
+
+---
+
+### 53. BigInt
+
+#### English Explanation
+`BigInt` represents integers larger than the maximum safe integer supported by the `Number` type.
+
+#### Example
+```javascript
+const bigNumber = 9007199254740993n;
+
+console.log(bigNumber);
+console.log(typeof bigNumber);
+```
+
+**Output:**
+```text
+9007199254740993n
+bigint
+```
+
+#### Calculation
+```javascript
+const a = 100n;
+const b = 200n;
+
+console.log(a + b);
+```
+
+**Output:**
+```text
+300n
+```
+
+> **Important:** `BigInt` এবং `Number` সরাসরি arithmetic operation-এ mix করা যায় না।
+
+```javascript
+// 10n + 5; // TypeError
+
+console.log(10n + BigInt(5));
+```
+
+**Output:**
+```text
+15n
+```
+
+---
+
+### 54. Object Property Descriptors
+
+#### English Explanation
+Property descriptors define the behavior of object properties.
+
+#### Example
+```javascript
+const user = {
+    name: "Sakib"
+};
+
+console.log(Object.getOwnPropertyDescriptor(user, "name"));
+```
+
+A normal object property created using an object literal typically has:
+- `writable`: `true`
+- `enumerable`: `true`
+- `configurable`: `true`
+
+#### Define Property
+```javascript
+const user = {};
+
+Object.defineProperty(user, "name", {
+    value: "Sakib",
+    writable: false,
+    enumerable: true,
+    configurable: false
+});
+
+console.log(user.name);
+```
+
+**Output:**
+```text
+Sakib
+```
+
+#### Important
+- `writable`: value change করা যাবে কি না।
+- `enumerable`: সাধারণ enumeration-এ property দেখা যাবে কি না।
+- `configurable`: property delete বা descriptor change করা যাবে কি না।
+
+---
+
+### 55. Object.freeze() & Object.seal()
+
+#### `Object.freeze()`
+Object-এর existing properties-এর value পরিবর্তন, property add বা delete করা যায় না।
+
+```javascript
+const user = {
+    name: "Sakib"
+};
+
+Object.freeze(user);
+
+user.name = "Rahim";
+
+console.log(user.name);
+```
+
+**Output:**
+```text
+Sakib
+```
+
+#### `Object.seal()`
+Existing properties-এর value পরিবর্তন করা যায়, কিন্তু property add বা delete করা যায় না।
+
+```javascript
+const user = {
+    name: "Sakib"
+};
+
+Object.seal(user);
+
+user.name = "Rahim";
+
+console.log(user.name);
+```
+
+**Output:**
+```text
+Rahim
+```
+
+#### Comparison
+| `freeze()` | `seal()` |
+| :--- | :--- |
+| Cannot add properties | Cannot add properties |
+| Cannot delete properties | Cannot delete properties |
+| Cannot modify existing values | Can modify writable existing values |
+| Prevents extensions | Prevents extensions |
+
+> **Important:** দুটিই shallow operation। Nested objects automatically frozen বা sealed হয় না।
+
+---
+
+### 56. JSON Serialization
+
+#### English Explanation
+JSON (JavaScript Object Notation) is a text format used to exchange structured data.
+
+#### `JSON.stringify()`
+JavaScript value-কে JSON string-এ convert করে।
+
+```javascript
+const user = {
+    name: "Sakib",
+    age: 22
+};
+
+const jsonData = JSON.stringify(user);
+
+console.log(jsonData);
+```
+
+**Output:**
+```text
+{"name":"Sakib","age":22}
+```
+
+#### `JSON.parse()`
+JSON string-কে JavaScript value-তে convert করে।
+
+```javascript
+const jsonData = '{"name":"Sakib","age":22}';
+
+const user = JSON.parse(jsonData);
+
+console.log(user.name);
+```
+
+**Output:**
+```text
+Sakib
+```
+
+> **Important:** JSON-এ JavaScript-এর সব value সরাসরি represent করা যায় না। যেমন `function`, `Symbol`, এবং `undefined` JSON format-এর supported values নয়।
