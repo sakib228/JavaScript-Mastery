@@ -1372,3 +1372,470 @@ Outer Function Environment
 Inner Function Environment
 ```
 > **Important:** JavaScript lexical scoping ব্যবহার করে। Function কোথায় লেখা হয়েছে, সেটি তার outer scope নির্ধারণ করে; কোথা থেকে call হয়েছে, সেটি নয়।
+### 22. this Keyword
+
+#### English Explanation
+`this` refers to a value determined by how a function is called, except for arrow functions, which inherit `this` lexically.
+
+#### সহজ বাংলা Explanation
+`this` keyword-এর value function কীভাবে call হচ্ছে তার ওপর নির্ভর করে।
+
+#### A. Object Method
+```javascript
+const user = {
+    name: "Sakib",
+
+    showName() {
+        console.log(this.name);
+    }
+};
+
+user.showName();
+```
+
+**Output:**
+```text
+Sakib
+```
+
+#### B. Regular Function
+```javascript
+function show() {
+    console.log(this);
+}
+
+show();
+```
+
+Strict mode-এ `this` হবে `undefined`; non-strict browser script-এ global object হতে পারে।
+
+#### C. Arrow Function
+```javascript
+const user = {
+    name: "Sakib",
+
+    show: () => {
+        console.log(this.name);
+    }
+};
+
+user.show();
+```
+
+Arrow function নিজের `this` তৈরি করে না। Surrounding lexical scope-এর `this` ব্যবহার করে।
+
+#### D. Constructor
+```javascript
+function Student(name) {
+    this.name = name;
+}
+
+const student = new Student("Sakib");
+
+console.log(student.name);
+```
+
+**Output:**
+```text
+Sakib
+```
+
+> **Important:** `this`-এর behavior নির্ভর করে call site এবং function type-এর ওপর।
+
+---
+
+### 23. Prototype
+
+#### English Explanation
+A prototype is an object from which another object can inherit properties and methods.
+
+#### সহজ বাংলা Explanation
+JavaScript object অন্য object থেকে property এবং method access করতে পারে। এই inheritance system-এর মূল ভিত্তি হলো prototype।
+
+#### Example
+```javascript
+const user = {
+    name: "Sakib"
+};
+
+console.log(Object.getPrototypeOf(user));
+```
+
+**Output:**
+`user` object-এর prototype object দেখাবে।
+
+#### Prototype Method
+```javascript
+function Person(name) {
+    this.name = name;
+}
+
+Person.prototype.greet = function () {
+    return `Hello ${this.name}`;
+};
+
+const person = new Person("Sakib");
+
+console.log(person.greet());
+```
+
+**Output:**
+```text
+Hello Sakib
+```
+
+#### Important Difference
+- `Person.prototype`: constructor function-এর prototype object, যা `new` দিয়ে তৈরি instance-গুলোর prototype হিসেবে ব্যবহৃত হয়।
+- `person`-এর internal prototype: `Person.prototype`-এর দিকে reference করে।
+
+#### Practice
+1. Constructor function তৈরি করো।
+2. Prototype-এ method যোগ করো।
+3. Instance থেকে method access করো।
+
+---
+
+### 24. Prototypal Inheritance
+
+#### English Explanation
+Prototypal inheritance allows an object to access properties and methods from another object through the prototype chain.
+
+#### Example
+```javascript
+const parent = {
+    greet() {
+        console.log("Hello from parent");
+    }
+};
+
+const child = Object.create(parent);
+
+child.name = "Sakib";
+
+child.greet();
+
+console.log(child.name);
+```
+
+**Output:**
+```text
+Hello from parent
+Sakib
+```
+
+#### Prototype Chain
+```text
+child
+  |
+  v
+parent
+  |
+  v
+Object.prototype
+  |
+  v
+null
+```
+
+#### Class Inheritance
+```javascript
+class Animal {
+    eat() {
+        console.log("Eating...");
+    }
+}
+
+class Dog extends Animal {
+    bark() {
+        console.log("Barking...");
+    }
+}
+
+const dog = new Dog();
+
+dog.eat();
+dog.bark();
+```
+
+**Output:**
+```text
+Eating...
+Barking...
+```
+
+> **Important:** JavaScript class syntax-এর inheritance-ও prototype-based inheritance-এর ওপর নির্ভর করে।
+
+---
+
+### 25. Event Loop
+
+#### English Explanation
+The event loop coordinates execution between the call stack and asynchronous task queues.
+
+#### সহজ বাংলা Explanation
+JavaScript-এর main thread-এ call stack থাকে। Asynchronous কাজ complete হলে তার callback queue-তে অপেক্ষা করতে পারে। Event loop দেখে call stack খালি হলে কোন queued task execute করা যাবে।
+
+#### Example
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timer");
+}, 0);
+
+console.log("End");
+```
+
+**Output:**
+```text
+Start
+End
+Timer
+```
+
+#### Why?
+1. `Start` synchronous code।
+2. `setTimeout` timer registration করে।
+3. `End` synchronous code execute হয়।
+4. Timer callback ready হলে task queue-তে অপেক্ষা করে এবং call stack খালি হলে callback execute হয়।
+
+#### Simplified Flow
+```text
+Call Stack
+    |
+    v
+Web APIs / Runtime APIs
+    |
+    v
+Task Queues
+    |
+    v
+Event Loop
+    |
+    v
+Call Stack
+```
+
+> **Important:** Browser এবং Node.js-এর runtime details আলাদা হতে পারে। Event loop-এর exact scheduling rules বুঝতে microtask এবং task queue-ও শিখতে হবে।
+
+---
+
+### 26. Synchronous vs Asynchronous
+
+#### Synchronous
+Code একটার পর একটা execute হয়। আগের কাজ শেষ না হলে পরের কাজ শুরু হয় না।
+
+```javascript
+console.log("One");
+console.log("Two");
+console.log("Three");
+```
+
+**Output:**
+```text
+One
+Two
+Three
+```
+
+#### Asynchronous
+কিছু কাজ later completion-এর জন্য schedule করা যায়, যাতে অন্য code execution চলতে পারে।
+
+```javascript
+console.log("One");
+
+setTimeout(() => {
+    console.log("Two");
+}, 1000);
+
+console.log("Three");
+```
+
+**Output:**
+```text
+One
+Three
+Two
+```
+
+#### Comparison
+| Synchronous | Asynchronous |
+| :--- | :--- |
+| Sequential execution | Later completion possible |
+| Can block following work | Allows other work to continue |
+| Simple flow | Requires scheduling/handling |
+| Example: normal calculation | Example: timer, network request |
+
+#### Practice
+1. Synchronous code লিখো।
+2. `setTimeout()` ব্যবহার করো।
+3. Output order predict করো।
+
+---
+
+### 27. Garbage Collection
+
+#### English Explanation
+Garbage collection is the automatic process of identifying and reclaiming memory that is no longer reachable.
+
+#### সহজ বাংলা Explanation
+যে object বা data আর program থেকে access করা সম্ভব নয়, JavaScript engine তার memory পরে automatically clean করতে পারে।
+
+#### Example
+```javascript
+let user = {
+    name: "Sakib"
+};
+
+user = null;
+```
+
+এখানে object-এর অন্য কোনো reference না থাকলে সেটি garbage collection-এর জন্য eligible হতে পারে।
+
+#### Mark-and-Sweep Concept
+1. Garbage collector reachable objects চিহ্নিত করে।
+2. Unreachable objects শনাক্ত করে।
+3. Unreachable memory reclaim করতে পারে।
+
+#### Memory Leak Causes
+- Unnecessary global variables
+- Unremoved event listeners
+- Unreleased timers
+- Unintended retained references
+- Closures holding large unused data
+
+> **Important:** Garbage collection কখন হবে, তা programmer সাধারণত সরাসরি control করতে পারে না।
+
+---
+
+### 28. == vs ===
+
+#### English Explanation
+`==` compares values after type coercion when necessary.
+`===` compares values without type coercion and checks both type and value.
+
+#### Example
+```javascript
+console.log(5 == "5");
+console.log(5 === "5");
+```
+
+**Output:**
+```text
+true
+false
+```
+
+#### More Examples
+```javascript
+console.log(0 == false);
+console.log(0 === false);
+
+console.log(null == undefined);
+console.log(null === undefined);
+```
+
+**Output:**
+```text
+true
+false
+true
+false
+```
+
+#### Comparison
+| `==` | `===` |
+| :--- | :--- |
+| Loose equality | Strict equality |
+| May perform type coercion | No type coercion |
+| Can produce surprising results | More predictable |
+
+> **Recommendation:** সাধারণত `===` ব্যবহার করো, যদি বিশেষভাবে loose equality দরকার না হয়।
+
+---
+
+### 29. null vs undefined
+
+#### `undefined`
+কোনো variable declare করা হয়েছে কিন্তু value assign করা হয়নি, অথবা কোনো property নেই — এমন ক্ষেত্রে `undefined` পাওয়া যেতে পারে।
+
+#### `null`
+`null` হলো intentional absence of value বোঝানোর জন্য ব্যবহৃত value।
+
+#### Example
+```javascript
+let name;
+
+const user = {
+    age: 22
+};
+
+const selectedUser = null;
+
+console.log(name);
+console.log(user.email);
+console.log(selectedUser);
+```
+
+**Output:**
+```text
+undefined
+undefined
+null
+```
+
+#### Comparison
+| `undefined` | `null` |
+| :--- | :--- |
+| Missing/uninitialized value | Intentional absence of value |
+| `typeof` returns `"undefined"` | `typeof` returns `"object"` |
+| Often assigned by JavaScript | Usually assigned intentionally |
+
+> **Important:** `typeof null === "object"` একটি historical JavaScript behavior।
+
+---
+
+### 30. NaN
+
+#### English Explanation
+`NaN` stands for Not-a-Number. It represents an invalid numeric result.
+
+#### Example
+```javascript
+const result = "hello" / 2;
+
+console.log(result);
+console.log(Number.isNaN(result));
+```
+
+**Output:**
+```text
+NaN
+true
+```
+
+#### Important Behavior
+```javascript
+console.log(NaN === NaN);
+console.log(Number.isNaN(NaN));
+```
+
+**Output:**
+```text
+false
+true
+```
+
+#### How to Check `NaN`
+Prefer:
+```javascript
+Number.isNaN(value);
+```
+
+`isNaN()` global function আগে type conversion করতে পারে, কিন্তু `Number.isNaN()` সেই conversion করে না।
+
+#### Practice
+1. Invalid number calculation তৈরি করো।
+2. `Number.isNaN()` দিয়ে check করো এবং `isNaN()` ও `Number.isNaN()` compare করো।
+
+---
