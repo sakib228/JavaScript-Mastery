@@ -3055,3 +3055,38 @@ Sakib
 ```
 
 > **Important:** JSON-এ JavaScript-এর সব value সরাসরি represent করা যায় না। যেমন `function`, `Symbol`, এবং `undefined` JSON format-এর supported values নয়।
+---
+
+### 57. Memory Management
+
+#### English Explanation
+Memory management is the process of allocating, using, and releasing memory during program execution.
+
+#### Main Stages
+1. Allocate memory.
+2. Use allocated memory.
+3. Release memory when no longer needed.
+
+#### Example
+```javascript
+let user = {
+    name: "Sakib",
+    age: 22
+};
+
+user = null;
+```
+
+যদি object-এর আর কোনো reachable reference না থাকে, garbage collector ভবিষ্যতে memory reclaim করতে পারে।
+
+#### Common Memory Leak Sources
+- Unnecessary global references
+- Event listeners not removed when no longer needed
+- Timers left running
+- Unintentionally retained DOM elements
+- Large objects retained by closures
+
+#### Best Practices
+- Unused references clear করো।
+- প্রয়োজন না হলে timers বন্ধ করো এবং event listeners cleanup করো।
+- অপ্রয়োজনীয় global variables এড়িয়ে চলো এবং বড় data structure ব্যবহারের পর প্রয়োজনীয় cleanup করো।
