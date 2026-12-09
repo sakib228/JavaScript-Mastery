@@ -1839,3 +1839,712 @@ Number.isNaN(value);
 2. `Number.isNaN()` দিয়ে check করো এবং `isNaN()` ও `Number.isNaN()` compare করো।
 
 ---
+### 31. Truthy vs Falsy
+
+#### English Explanation
+JavaScript values are converted to Boolean in Boolean contexts. Falsy values behave like `false`; other values are truthy.
+
+#### Falsy Values
+- `false`
+- `0`
+- `-0`
+- `0n`
+- `""`
+- `null`
+- `undefined`
+- `NaN`
+
+#### Example
+```javascript
+console.log(Boolean(0));
+console.log(Boolean(""));
+console.log(Boolean("Hello"));
+console.log(Boolean([]));
+console.log(Boolean({}));
+```
+
+**Output:**
+```text
+false
+false
+true
+true
+true
+```
+
+> **Important:** Empty array `[]` এবং empty object `{}` truthy।
+
+#### Practical Example
+```javascript
+const username = "";
+
+if (username) {
+    console.log("Username exists");
+} else {
+    console.log("Username is empty");
+}
+```
+
+**Output:**
+```text
+Username is empty
+```
+
+#### Practice
+নিচের প্রতিটি value-এর Boolean conversion predict করো:
+```javascript
+Boolean("0");
+Boolean("false");
+Boolean([]);
+Boolean({});
+Boolean(null);
+Boolean(undefined);
+Boolean(" ");
+```
+
+---
+
+### 32. Shallow Copy vs Deep Copy
+
+#### Shallow Copy
+Shallow copy creates a new outer object, but nested objects may still share references.
+
+#### Deep Copy
+Deep copy creates an independent copy of nested data as well.
+
+#### Shallow Copy Example
+```javascript
+const original = {
+    name: "Sakib",
+    address: {
+        city: "Dhaka"
+    }
+};
+
+const copy = { ...original };
+
+copy.name = "Rahim";
+copy.address.city = "Chittagong";
+
+console.log(original.name);
+console.log(original.address.city);
+```
+
+**Output:**
+```text
+Sakib
+Chittagong
+```
+
+কারণ nested `address` object-এর reference share হয়েছে।
+
+#### Deep Copy with `structuredClone()`
+```javascript
+const original = {
+    name: "Sakib",
+    address: {
+        city: "Dhaka"
+    }
+};
+
+const copy = structuredClone(original);
+
+copy.address.city = "Chittagong";
+
+console.log(original.address.city);
+console.log(copy.address.city);
+```
+
+**Output:**
+```text
+Dhaka
+Chittagong
+```
+
+#### Comparison
+| Shallow Copy | Deep Copy |
+| :--- | :--- |
+| Copies outer level | Copies nested structures |
+| Nested references may be shared | Nested data is independently copied |
+| Usually faster and simpler | May require more memory and processing |
+| Spread, `Object.assign` | `structuredClone` for supported values |
+
+> **Important:** `JSON.parse(JSON.stringify(value))` কিছু simple data-এর জন্য copy তৈরি করতে পারে, কিন্তু এটি সব JavaScript value preserve করে না। যেমন `undefined`, functions, symbols, special object types ইত্যাদির ক্ষেত্রে সমস্যা হতে পারে। `structuredClone()` ব্যবহার করার আগে মনে রাখতে হবে এটি functions এবং কিছু বিশেষ value clone করতে পারে না।
+
+---
+
+## 04. Additional Advanced JavaScript Topics
+
+এই অংশের topic-গুলো ES6+ এবং Core Concepts-এর বাইরে আরও গভীর JavaScript knowledge তৈরি করবে।
+
+---
+
+### 33. Higher-Order Functions
+
+#### English Explanation
+A higher-order function is a function that accepts another function as an argument, returns a function, or both.
+
+#### Example
+```javascript
+function calculate(a, b, operation) {
+    return operation(a, b);
+}
+
+function add(x, y) {
+    return x + y;
+}
+
+console.log(calculate(10, 20, add));
+```
+
+**Output:**
+```text
+30
+```
+
+#### Real-Life Use Cases
+- `map()`
+- `filter()`
+- `reduce()`
+- Event listeners
+- Reusable utility functions
+
+---
+
+### 34. Callback Functions
+
+#### English Explanation
+A callback is a function passed to another function and invoked by that function.
+
+#### Example
+```javascript
+function greet(name, callback) {
+    console.log(`Hello ${name}`);
+
+    callback();
+}
+
+function sayBye() {
+    console.log("Goodbye!");
+}
+
+greet("Sakib", sayBye);
+```
+
+**Output:**
+```text
+Hello Sakib
+Goodbye!
+```
+
+#### Asynchronous Callback
+```javascript
+setTimeout(() => {
+    console.log("Task completed");
+}, 1000);
+```
+
+> **Important:** Callback নিজে asynchronous নয়। Callback synchronous বা asynchronous — দুইভাবেই ব্যবহার হতে পারে।
+
+---
+
+### 35. First-Class Functions
+
+#### English Explanation
+JavaScript treats functions as first-class citizens. Functions can be assigned to variables, passed as arguments, and returned from other functions.
+
+#### Example
+```javascript
+const greet = function () {
+    return "Hello JavaScript";
+};
+
+console.log(greet());
+```
+
+**Output:**
+```text
+Hello JavaScript
+```
+
+#### Function as Argument
+```javascript
+function execute(fn) {
+    return fn();
+}
+
+console.log(execute(() => "Learning JS"));
+```
+
+**Output:**
+```text
+Learning JS
+```
+
+---
+
+### 36. Pure Functions & Side Effects
+
+#### Pure Function
+A pure function:
+1. Returns the same output for the same input.
+2. Does not modify external state or produce observable side effects.
+
+#### Example
+```javascript
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 20));
+```
+
+**Output:**
+```text
+30
+```
+
+#### Impure Function
+```javascript
+let total = 0;
+
+function addToTotal(value) {
+    total += value;
+    return total;
+}
+```
+
+এটি বাইরের `total` variable পরিবর্তন করছে।
+
+#### Side Effects
+- Modifying external variables
+- Updating the DOM
+- Writing to files
+- Sending network requests
+- Logging output
+
+---
+
+### 37. Recursion
+
+#### English Explanation
+Recursion occurs when a function calls itself to solve a smaller version of a problem.
+
+#### Example: Factorial
+```javascript
+function factorial(n) {
+    if (n === 0 || n === 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+console.log(factorial(5));
+```
+
+**Output:**
+```text
+120
+```
+
+#### Important Parts
+- Base case
+- Recursive case
+
+Base case না থাকলে infinite recursion এবং stack overflow হতে পারে।
+
+---
+
+### 38. IIFE
+
+#### English Explanation
+IIFE stands for Immediately Invoked Function Expression. It is a function expression that runs immediately after being defined.
+
+#### Example
+```javascript
+(function () {
+    console.log("IIFE executed");
+})();
+```
+
+**Output:**
+```text
+IIFE executed
+```
+
+#### Arrow IIFE
+```javascript
+(() => {
+    console.log("Arrow IIFE");
+})();
+```
+
+**Output:**
+```text
+Arrow IIFE
+```
+
+#### Use Cases
+- Creating a local scope
+- Avoiding global variable pollution
+- Running initialization code
+
+Modern JavaScript modules also provide their own scope.
+
+---
+
+### 39. call(), apply(), bind()
+
+এই তিনটি method দিয়ে regular function-এর `this` value নির্ধারণ করা যায়।
+
+#### `call()`
+Arguments আলাদা আলাদা পাঠানো হয়।
+
+```javascript
+function greet(city) {
+    console.log(`${this.name} lives in ${city}`);
+}
+
+const user = {
+    name: "Sakib"
+};
+
+greet.call(user, "Dhaka");
+```
+
+**Output:**
+```text
+Sakib lives in Dhaka
+```
+
+#### `apply()`
+Arguments array হিসেবে পাঠানো হয়।
+
+```javascript
+greet.apply(user, ["Dhaka"]);
+```
+
+**Output:**
+```text
+Sakib lives in Dhaka
+```
+
+#### `bind()`
+নতুন function return করে, যেখানে `this` binding সেট করা থাকে।
+
+```javascript
+const newGreet = greet.bind(user, "Dhaka");
+
+newGreet();
+```
+
+**Output:**
+```text
+Sakib lives in Dhaka
+```
+
+#### Comparison
+| Method | Behavior |
+| :--- | :--- |
+| `call()` | Immediately invokes function |
+| `apply()` | Immediately invokes with argument list |
+| `bind()` | Returns a new bound function |
+
+---
+
+### 40. Constructor Functions
+
+#### English Explanation
+Constructor functions are regular functions commonly used with `new` to create objects.
+
+#### Example
+```javascript
+function Student(name, department) {
+    this.name = name;
+    this.department = department;
+}
+
+const student1 = new Student("Sakib", "CSE");
+
+console.log(student1.name);
+console.log(student1.department);
+```
+
+**Output:**
+```text
+Sakib
+CSE
+```
+
+> **Important:** `new` ব্যবহার করলে:
+> 1. একটি নতুন object তৈরি হয়।
+> 2. নতুন object-এর prototype constructor-এর `prototype` property-এর সঙ্গে যুক্ত হয়।
+> 3. Constructor function নতুন object-কে `this` হিসেবে পায়।
+> 4. নতুন object return হয়, যদি constructor অন্য কোনো object explicitly return না করে।
+
+---
+
+### 41. Classes & Constructors
+
+#### English Explanation
+Classes provide a cleaner syntax for creating objects and implementing inheritance in JavaScript.
+
+#### Example
+```javascript
+class Student {
+    constructor(name, department) {
+        this.name = name;
+        this.department = department;
+    }
+
+    introduce() {
+        return `I am ${this.name}, studying ${this.department}`;
+    }
+}
+
+const student = new Student("Sakib", "CSE");
+
+console.log(student.introduce());
+```
+
+**Output:**
+```text
+I am Sakib, studying CSE
+```
+
+#### Inheritance
+```javascript
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+    greet() {
+        console.log(`Hello ${this.name}`);
+    }
+}
+
+class Student extends Person {
+    study() {
+        console.log("Studying JavaScript");
+    }
+}
+
+const student = new Student("Sakib");
+
+student.greet();
+student.study();
+```
+
+**Output:**
+```text
+Hello Sakib
+Studying JavaScript
+```
+
+---
+
+### 42. Static Methods
+
+#### English Explanation
+Static methods belong to the class itself rather than its instances.
+
+#### Example
+```javascript
+class MathHelper {
+    static add(a, b) {
+        return a + b;
+    }
+}
+
+console.log(MathHelper.add(10, 20));
+```
+
+**Output:**
+```text
+30
+```
+
+> **Important:** সাধারণভাবে static method class-এর মাধ্যমে call করা হয়, instance-এর মাধ্যমে নয়।
+
+---
+
+### 43. Getters & Setters
+
+#### English Explanation
+Getters and setters allow controlled access to object properties.
+
+#### Example
+```javascript
+class User {
+    constructor(name) {
+        this._name = name;
+    }
+
+    get name() {
+        return this._name;
+    }
+
+    set name(value) {
+        this._name = value;
+    }
+}
+
+const user = new User("Sakib");
+
+console.log(user.name);
+
+user.name = "Rahim";
+
+console.log(user.name);
+```
+
+**Output:**
+```text
+Sakib
+Rahim
+```
+
+#### Use Cases
+- Data validation
+- Controlled property access
+- Computed properties
+
+---
+
+### 44. Iterators & Iterables
+
+#### English Explanation
+An iterable is an object that provides an iterator through `Symbol.iterator`. An iterator is an object that produces values through a `next()` method.
+
+#### Example
+```javascript
+const numbers = [10, 20, 30];
+
+const iterator = numbers[Symbol.iterator]();
+
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+```
+
+**Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+#### Common Iterables
+- Array
+- String
+- Map
+- Set
+
+---
+
+### 45. Generators
+
+#### English Explanation
+Generators are special functions that can pause and resume execution using `yield`.
+
+#### Example
+```javascript
+function* generateNumbers() {
+    yield 10;
+    yield 20;
+    yield 30;
+}
+
+const generator = generateNumbers();
+
+console.log(generator.next());
+console.log(generator.next());
+console.log(generator.next());
+console.log(generator.next());
+```
+
+**Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+> **Important:** Generator function call করলে সরাসরি final value পাওয়া যায় না; একটি generator object পাওয়া যায়।
+
+---
+
+### 46. Map & Set
+
+#### `Map`
+`Map` stores key-value pairs. Keys can be values of any type.
+
+```javascript
+const userRoles = new Map();
+
+userRoles.set("Sakib", "Admin");
+userRoles.set("Rahim", "Editor");
+
+console.log(userRoles.get("Sakib"));
+console.log(userRoles.size);
+```
+
+**Output:**
+```text
+Admin
+2
+```
+
+#### `Set`
+`Set` stores unique values.
+
+```javascript
+const numbers = new Set([10, 20, 20, 30]);
+
+console.log(numbers);
+console.log(numbers.size);
+```
+
+**Output:**
+```text
+Set(3) { 10, 20, 30 }
+3
+```
+
+#### Comparison
+| `Map` | `Set` |
+| :--- | :--- |
+| Stores key-value pairs | Stores unique values |
+| Keys can be any type | No separate keys |
+| `set()` adds/updates entries | `add()` adds values |
+| `get()` retrieves values | `has()` checks values |
+
+---
+
+### 47. WeakMap & WeakSet
+
+#### `WeakMap`
+`WeakMap` stores key-value pairs where keys must be objects or non-registered symbols supported by the language specification. Object keys are weakly held.
+
+#### Example
+```javascript
+const weakMap = new WeakMap();
+
+const user = {};
+
+weakMap.set(user, {
+    role: "Admin"
+});
+
+console.log(weakMap.get(user));
+```
+
+**Output:**
+```text
+{ role: "Admin" }
+```
