@@ -1,272 +1,1532 @@
-# 🚀 Advanced JavaScript — Complete Learning Notes
+# 🔤 JavaScript String — Complete Mastery Notes
 
-A complete guide to ES6+ Features, JavaScript Core Concepts, and Additional Advanced Topics.
+> **JavaScript Mastery | Phase 05 — String Methods**  
+> Beginner to Advanced | English + বাংলা | Examples | Practice | Interview
 
-- **Level:** Intermediate to Advanced
-- **Language:** English + সহজ বাংলা
-- **Purpose:** Learning, Practice, Interview Preparation & GitHub Documentation
 ---
+
 # 📚 Table of Contents
 
-- [01. Introduction to Advanced JavaScript](#01-introduction-to-advanced-javascript)
+## 01. String Fundamentals
+1. [What is a String?](#1-what-is-a-string)
+2. [Why Do We Use Strings?](#2-why-do-we-use-strings)
+3. [Creating Strings](#3-creating-strings)
+4. [String Data Type](#4-string-data-type)
+5. [Escape Characters](#5-escape-characters)
+6. [String Conversion](#6-string-conversion)
 
-- [02. ES6+ Features](#02-es6-features)
-  - [02.01 Modern Variables (let, const)](#0201-modern-variables-let-const)
-  - [02.02 Arrow Functions](#0202-arrow-functions)
-  - [02.03 Template Literals](#0203-template-literals)
-  - [02.04 Destructuring](#0204-destructuring)
-  - [02.05 Spread Operator](#0205-spread-operator)
-  - [02.06 Rest Operator](#0206-rest-operator)
-  - [02.07 Enhanced Object Literals](#0207-enhanced-object-literals)
-  - [02.08 Default Parameters](#0208-default-parameters)
-  - [02.09 Optional Chaining](#0209-optional-chaining)
-  - [02.10 Nullish Coalescing](#0210-nullish-coalescing)
-  - [02.11 Modules (Import & Export)](#0211-modules-import--export)
-  - [02.12 Array & Object Modern Methods](#0212-array--object-modern-methods)
+## 02. String Length & Character Access
+7. [String Length](#7-string-length)
+8. [Accessing Characters](#8-accessing-characters)
+9. [at() Method](#9-at-method)
+10. [Character Methods](#10-character-methods)
 
-- [03. JavaScript Core Concepts](#03-javascript-core-concepts)
-  - [03.01 Data Types](#0301-data-types)
-  - [03.02 Primitive vs Non-Primitive](#0302-primitive-vs-non-primitive)
-  - [03.03 Pass by Value vs Reference](#0303-pass-by-value-vs-reference)
-  - [03.04 Scope](#0304-scope)
-  - [03.05 Hoisting](#0305-hoisting)
-  - [03.06 Temporal Dead Zone (TDZ)](#0306-temporal-dead-zone-tdz)
-  - [03.07 Closure](#0307-closure)
-  - [03.08 Execution Context](#0308-execution-context)
-  - [03.09 Call Stack](#0309-call-stack)
-  - [03.10 Lexical Environment](#0310-lexical-environment)
-  - [03.11 this Keyword](#0311-this-keyword)
-  - [03.12 Prototype](#0312-prototype)
-  - [03.13 Prototypal Inheritance](#0313-prototypal-inheritance)
-  - [03.14 Event Loop](#0314-event-loop)
-  - [03.15 Microtask & Macrotask Queue](#0315-microtask--macrotask-queue)
-  - [03.16 Synchronous vs Asynchronous](#0316-synchronous-vs-asynchronous)
-  - [03.17 Equality (== vs ===)](#0317-equality--vs-)
-  - [03.18 null vs undefined](#0318-null-vs-undefined)
-  - [03.19 NaN](#0319-nan)
-  - [03.20 Truthy vs Falsy](#0320-truthy-vs-falsy)
-  - [03.21 Shallow Copy vs Deep Copy](#0321-shallow-copy-vs-deep-copy)
+## 03. Searching Methods
+11. [includes()](#11-includes)
+12. [indexOf()](#12-indexof)
+13. [lastIndexOf()](#13-lastindexof)
+14. [startsWith()](#14-startswith)
+15. [endsWith()](#15-endswith)
 
-- [04. Additional Advanced Topics](#04-additional-advanced-topics)
-  - [04.01 Higher-Order Functions](#0401-higher-order-functions)
-  - [04.02 Callback Functions](#0402-callback-functions)
-  - [04.03 First-Class Functions](#0403-first-class-functions)
-  - [04.04 Pure Functions](#0404-pure-functions)
-  - [04.05 Recursion](#0405-recursion)
-  - [04.06 IIFE](#0406-iife)
-  - [04.07 call(), apply() & bind()](#0407-call-apply--bind)
-  - [04.08 Constructor Functions](#0408-constructor-functions)
-  - [04.09 Classes](#0409-classes)
-  - [04.10 Static Methods](#0410-static-methods)
-  - [04.11 Getters & Setters](#0411-getters--setters)
-  - [04.12 Iterators](#0412-iterators)
-  - [04.13 Generators](#0413-generators)
-  - [04.14 Map & Set](#0414-map--set)
-  - [04.15 WeakMap & WeakSet](#0415-weakmap--weakset)
-  - [04.16 Promise Methods](#0416-promise-methods)
-  - [04.17 Microtask & Macrotask Queues](#0417-microtask--macrotask-queues)
-  - [04.18 Error Handling](#0418-error-handling)
-  - [04.19 Regular Expressions (RegExp)](#0419-regular-expressions-regexp)
-  - [04.20 Symbols](#0420-symbols)
-  - [04.21 BigInt](#0421-bigint)
-  - [04.22 Property Descriptors](#0422-property-descriptors)
-  - [04.23 Object.freeze() & Object.seal()](#0423-objectfreeze--objectseal)
-  - [04.24 JSON Serialization](#0424-json-serialization)
-  - [04.25 Memory Management & Garbage Collection](#0425-memory-management--garbage-collection)
+## 04. Extraction Methods
+16. [slice()](#16-slice)
+17. [substring()](#17-substring)
+18. [slice() vs substring()](#18-slice-vs-substring)
 
-- [05. Practice Problems](#05-practice-problems)
-- [06. Interview Questions](#06-interview-questions)
-- [07. Common Mistakes](#07-common-mistakes)
-- [08. Revision Checklist](#08-revision-checklist)
-- [09. Learning Resources](#09-learning-resources)
-- [10. Conclusion](#10-conclusion)
----
+## 05. Modification Methods
+19. [replace()](#19-replace)
+20. [replaceAll()](#20-replaceall)
+21. [concat()](#21-concat)
 
-## 02. ES6+ Features
+## 06. Case Conversion
+22. [toUpperCase()](#22-touppercase)
+23. [toLowerCase()](#23-tolowercase)
+24. [Locale Case Conversion](#24-locale-case-conversion)
 
-ES6 (ECMAScript 2015) introduced important JavaScript features. These features make code cleaner, more readable, and easier to maintain.
+## 07. Splitting & Joining
+25. [split()](#25-split)
+26. [join()](#26-join)
+27. [split() vs join()](#27-split-vs-join)
+
+## 08. Trimming & Padding
+28. [trim()](#28-trim)
+29. [trimStart() & trimEnd()](#29-trimstart--trimend)
+30. [padStart() & padEnd()](#30-padstart--padend)
+
+## 09. Template Literals
+31. [Template Literals](#31-template-literals)
+32. [String Interpolation](#32-string-interpolation)
+33. [Multiline Strings](#33-multiline-strings)
+34. [Tagged Templates](#34-tagged-templates)
+
+## 10. Advanced Concepts
+35. [String Immutability](#35-string-immutability)
+36. [String Comparison](#36-string-comparison)
+37. [Regular Expressions](#37-regular-expressions)
+38. [Advanced String Methods](#38-advanced-string-methods)
+39. [Unicode & Emoji](#39-unicode--emoji)
+
+## 11. Problem Solving
+40. [20 String Coding Problems](#40-20-string-coding-problems)
+
+## 12. Interview Preparation
+41. [Important Interview Questions](#41-important-interview-questions)
+42. [Common Mistakes](#42-common-mistakes)
+43. [Final Revision Checklist](#43-final-revision-checklist)
 
 ---
 
-### 1. let & const
+# 01. STRING FUNDAMENTALS
 
-#### English Explanation
-`let` and `const` are modern ways to declare variables in JavaScript.
-- `let`: Used when a variable's value needs to change.
-- `const`: Used when a variable should not be reassigned.
+## 1. What is a String?
 
-Both are block-scoped.
+### English Explanation
 
-#### সহজ বাংলা Explanation
-আগে JavaScript-এ variable declare করার জন্য `var` ব্যবহার করা হতো। ES6 থেকে `let` এবং `const` এসেছে।
-- `let` ব্যবহার করবো যখন variable-এর value পরিবর্তন হতে পারে।
-- `const` ব্যবহার করবো যখন variable-টিকে নতুন value assign করতে চাই না।
+A String is a primitive data type in JavaScript used to represent text.
 
-#### Syntax
+A string can contain:
+
+- Letters
+- Numbers
+- Symbols
+- Spaces
+- Special characters
+
+### সহজ বাংলা Explanation
+
+JavaScript-এ String ব্যবহার করা হয় যেকোনো ধরনের Text সংরক্ষণ করার জন্য।
+
+যেমন:
+
+- নিজের নাম
+- Email address
+- Mobile number
+- Message
+- Product name
+- Website URL
+
+### Example
+
 ```javascript
-let variableName = value;
-const variableName = value;
+const name = "Sakib";
+const university = "BUBT";
+const message = "I am learning JavaScript";
+
+console.log(name);
+console.log(university);
+console.log(message);
 ```
 
-#### Example
-```javascript
-let age = 20;
-age = 25;
+### Expected Output
 
-const country = "Bangladesh";
-
-console.log(age);
-console.log(country);
-```
-
-**Expected Output:**
 ```text
-25
-Bangladesh
+Sakib
+BUBT
+I am learning JavaScript
 ```
-
-#### Important Difference
-| Feature | `var` | `let` | `const` |
-| :--- | :--- | :--- | :--- |
-| **Scope** | Function | Block | Block |
-| **Reassign** | Yes | Yes | No |
-| **Redeclare in same scope** | Yes | No | No |
-| **Hoisted** | Yes | Yes | Yes |
-| **Before declaration** | `undefined` | TDZ error | TDZ error |
-
-> **Important:** `const` object বা array-এর property পরিবর্তন করা যায়, কিন্তু variable-টিকে নতুন object বা array দিয়ে reassign করা যায় না।
-
-```javascript
-const user = {
-    name: "Sakib"
-};
-
-user.name = "Rahim";
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Rahim
-```
-
-#### Common Mistakes
-- `const` declare করার সময় initial value না দেওয়া।
-- `let` এবং `const`-কে function-scoped মনে করা।
-- `const` object-এর property পরিবর্তন করা যাবে না মনে করা।
-
-#### Practice
-1. `let` দিয়ে একটি `score` variable তৈরি করো এবং update করো। `const` দিয়ে একটি `student` object তৈরি করো।
-2. `var`, `let`, `const`-এর scope পরীক্ষা করো।
 
 ---
 
-### 2. Arrow Functions
+## 2. Why Do We Use Strings?
 
-#### English Explanation
-Arrow functions provide a shorter syntax for writing functions. They also have lexical `this`, meaning they do not create their own `this` binding.
+String ব্যবহার করি কারণ JavaScript application-এ অনেক Text নিয়ে কাজ করতে হয়।
 
-#### সহজ বাংলা Explanation
-Arrow function হলো function লেখার একটি short syntax। এটি বিশেষভাবে callback এবং array methods-এর ক্ষেত্রে অনেক ব্যবহার হয়।
+### Real-Life Examples
 
-#### Syntax
-```javascript
-const functionName = (parameters) => {
-    // code
-};
-```
+| Situation | Example |
+|---|---|
+| User Name | "Sakib" |
+| Email | "sakib@gmail.com" |
+| Password | "abc123" |
+| Product Name | "Mechanical Keyboard" |
+| Search Input | "JavaScript Tutorial" |
+| Website URL | "https://example.com" |
 
-#### Example
-```javascript
-const add = (a, b) => {
-    return a + b;
-};
-
-console.log(add(10, 20));
-```
-
-**Output:**
-```text
-30
-```
-
-#### Short Syntax
-```javascript
-const square = number => number * number;
-
-console.log(square(5));
-```
-
-**Output:**
-```text
-25
-```
-
-#### Arrow Function vs Regular Function
-| Regular Function | Arrow Function |
-| :--- | :--- |
-| Own `this` binding | Lexical `this` |
-| Can be used as constructor | Cannot be used with `new` |
-| Has `arguments` object | No own `arguments` |
-| Traditional syntax | Short syntax |
-
-> **Important:** Arrow functions-এর নিজস্ব `this` নেই। তাই object method হিসেবে ব্যবহার করার সময় সতর্ক থাকতে হবে।
+### Example
 
 ```javascript
 const user = {
     name: "Sakib",
-
-    regularFunction() {
-        console.log(this.name);
-    },
-
-    arrowFunction: () => {
-        console.log(this.name);
-    }
+    email: "sakib@gmail.com",
+    role: "Frontend Developer"
 };
 
-user.regularFunction();
-user.arrowFunction();
+console.log(user.name);
+console.log(user.email);
+console.log(user.role);
 ```
 
-প্রথমটি `Sakib` print করবে। দ্বিতীয়টির `this` surrounding lexical scope থেকে আসবে, তাই সাধারণ browser script-এ `undefined` হতে পারে।
+### Output
 
-#### Practice
-1. Arrow function দিয়ে দুইটি সংখ্যার যোগফল বের করো এবং একটি number-এর square বের করো।
-2. Arrow function দিয়ে array-এর প্রতিটি element double করো।
+```text
+Sakib
+sakib@gmail.com
+Frontend Developer
+```
 
 ---
 
-### 3. Template Literals
+## 3. Creating Strings
 
-#### English Explanation
-Template literals allow us to create strings using backticks (`` ` ``) and insert expressions using `${}`.
+JavaScript-এ তিনভাবে String তৈরি করা যায়।
 
-#### সহজ বাংলা Explanation
-আগে string-এর মধ্যে variable বসাতে `+` ব্যবহার করতে হতো। Template literals ব্যবহার করলে সহজেই variable এবং expression বসানো যায়।
+### 1. Single Quotes
 
-#### Syntax
 ```javascript
-`Text ${expression}`
+const firstName = 'Sakib';
 ```
 
-#### Example
+### 2. Double Quotes
+
+```javascript
+const lastName = "Hossain";
+```
+
+### 3. Backticks
+
+```javascript
+const university = `BUBT`;
+```
+
+### Complete Example
+
+```javascript
+const a = 'JavaScript';
+const b = "JavaScript";
+const c = `JavaScript`;
+
+console.log(a);
+console.log(b);
+console.log(c);
+```
+
+### Output
+
+```text
+JavaScript
+JavaScript
+JavaScript
+```
+
+**Important:** Backticks বিশেষভাবে গুরুত্বপূর্ণ, কারণ এগুলো দিয়ে Template Literals ব্যবহার করা যায়।
+
+---
+
+## 4. String Data Type
+
+JavaScript-এ String একটি Primitive Data Type।
+
+### Example
+
 ```javascript
 const name = "Sakib";
-const age = 22;
 
-const message = `My name is ${name} and I am ${age} years old.`;
+console.log(typeof name);
+```
+
+### Output
+
+```text
+string
+```
+
+### String vs Number
+
+```javascript
+const a = "100";
+const b = 100;
+
+console.log(typeof a);
+console.log(typeof b);
+```
+
+### Output
+
+```text
+string
+number
+```
+
+দুটো দেখতে একই রকম হলেও Data Type আলাদা।
+
+---
+
+## 5. Escape Characters
+
+Escape Characters ব্যবহার করা হয় String-এর মধ্যে বিশেষ কিছু character দেখানোর জন্য।
+
+| Escape Character | Meaning |
+|---|---|
+| `\n` | New Line |
+| `\t` | Tab |
+| `\'` | Single Quote |
+| `\"` | Double Quote |
+| `\\` | Backslash |
+
+### Example
+
+```javascript
+console.log("Hello\nJavaScript");
+
+console.log("Hello\tJavaScript");
+
+console.log("It's JavaScript");
+
+console.log("I am \"Sakib\"");
+```
+
+### Output
+
+```text
+Hello
+JavaScript
+
+Hello    JavaScript
+
+It's JavaScript
+
+I am "Sakib"
+```
+
+---
+
+## 6. String Conversion
+
+অন্যান্য Data Type-কে String-এ Convert করা যায়।
+
+### String()
+
+```javascript
+const number = 100;
+
+const result = String(number);
+
+console.log(result);
+console.log(typeof result);
+```
+
+### Output
+
+```text
+100
+string
+```
+
+### toString()
+
+```javascript
+const number = 500;
+
+const result = number.toString();
+
+console.log(result);
+console.log(typeof result);
+```
+
+### Output
+
+```text
+500
+string
+```
+
+### Difference
+
+| String() | toString() |
+|---|---|
+| General conversion function | Value-এর method |
+| null convert করতে পারে | null-এর উপর call করা যায় না |
+| undefined convert করতে পারে | undefined-এর উপর call করা যায় না |
+
+Example:
+
+```javascript
+console.log(String(null));      // "null"
+console.log(String(undefined)); // "undefined"
+```
+
+---
+
+# 02. STRING LENGTH & CHARACTER ACCESS
+
+## 7. String Length
+
+`length` property দিয়ে String-এর length জানা যায়।
+
+### Syntax
+
+```javascript
+string.length
+```
+
+### Example
+
+```javascript
+const language = "JavaScript";
+
+console.log(language.length);
+```
+
+### Output
+
+```text
+10
+```
+
+### সহজ বাংলা Explanation
+
+String-এর মধ্যে কতগুলো UTF-16 code unit আছে, তা `length` property দিয়ে জানা যায়।
+
+### Real-Life Example
+
+```javascript
+const password = "abc123";
+
+if (password.length >= 6) {
+    console.log("Password length valid");
+} else {
+    console.log("Password too short");
+}
+```
+
+### Output
+
+```text
+Password length valid
+```
+
+**Important:** `length` একটি property, method নয়।
+
+ভুল:
+
+```javascript
+language.length();
+```
+
+সঠিক:
+
+```javascript
+language.length;
+```
+
+---
+
+## 8. Accessing Characters
+
+String-এর প্রতিটি Character-এর একটি Index থাকে।
+
+Index শুরু হয় `0` থেকে।
+
+### Example
+
+```javascript
+const text = "JavaScript";
+
+console.log(text[0]);
+console.log(text[1]);
+console.log(text[2]);
+console.log(text[3]);
+```
+
+### Output
+
+```text
+J
+a
+v
+a
+```
+
+### Index Diagram
+
+```text
+String:  J  a  v  a  S  c  r  i  p  t
+Index:   0  1  2  3  4  5  6  7  8  9
+```
+
+### Last Character
+
+```javascript
+const text = "JavaScript";
+
+console.log(text[text.length - 1]);
+```
+
+Output:
+
+```text
+t
+```
+
+### Out of Range
+
+```javascript
+const text = "Hello";
+
+console.log(text[10]);
+```
+
+Output:
+
+```text
+undefined
+```
+
+---
+
+## 9. at() Method
+
+`at()` method দিয়ে Index ব্যবহার করে Character access করা যায়।
+
+এটির বিশেষ সুবিধা হলো Negative Index ব্যবহার করা যায়।
+
+### Syntax
+
+```javascript
+string.at(index)
+```
+
+### Example
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.at(0));
+console.log(text.at(4));
+console.log(text.at(-1));
+console.log(text.at(-2));
+```
+
+### Output
+
+```text
+J
+S
+t
+p
+```
+
+### at() vs Bracket Notation
+
+| Feature | at() | [] |
+|---|---|---|
+| Positive Index | Yes | Yes |
+| Negative Index | Yes | No |
+| Out of Range | undefined | undefined |
+
+### Real-Life Example
+
+```javascript
+const username = "sakib";
+
+const lastCharacter = username.at(-1);
+
+console.log(lastCharacter);
+```
+
+Output:
+
+```text
+b
+```
+
+---
+
+## 10. Character Methods
+
+JavaScript-এ Character নিয়ে কাজ করার জন্য কিছু গুরুত্বপূর্ণ method রয়েছে।
+
+### 1. charAt()
+
+নির্দিষ্ট Index-এর Character return করে।
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.charAt(0));
+console.log(text.charAt(4));
+```
+
+Output:
+
+```text
+J
+S
+```
+
+### 2. charCodeAt()
+
+নির্দিষ্ট Index-এর UTF-16 code unit return করে।
+
+```javascript
+const text = "ABC";
+
+console.log(text.charCodeAt(0));
+console.log(text.charCodeAt(1));
+console.log(text.charCodeAt(2));
+```
+
+Output:
+
+```text
+65
+66
+67
+```
+
+### 3. codePointAt()
+
+Unicode code point return করে।
+
+```javascript
+const text = "😊";
+
+console.log(text.codePointAt(0));
+```
+
+Output:
+
+```text
+128522
+```
+
+### Difference
+
+| Method | Return |
+|---|---|
+| charAt() | Character |
+| charCodeAt() | UTF-16 code unit |
+| codePointAt() | Unicode code point |
+| at() | Character |
+
+---
+
+# 03. STRING SEARCHING METHODS
+
+## 11. includes()
+
+`includes()` check করে কোনো নির্দিষ্ট Text String-এর মধ্যে আছে কি না।
+
+### Syntax
+
+```javascript
+string.includes(searchValue);
+```
+
+### Example
+
+```javascript
+const text = "I love JavaScript";
+
+console.log(text.includes("JavaScript"));
+console.log(text.includes("Python"));
+```
+
+### Output
+
+```text
+true
+false
+```
+
+### Real-Life Example
+
+```javascript
+const email = "sakib@gmail.com";
+
+if (email.includes("@")) {
+    console.log("Email contains @");
+} else {
+    console.log("Invalid email");
+}
+```
+
+Output:
+
+```text
+Email contains @
+```
+
+**Note:** এটি শুধু basic example, সম্পূর্ণ email validation নয়।
+
+---
+
+## 12. indexOf()
+
+`indexOf()` কোনো Text প্রথম কোথায় পাওয়া গেছে তার Index return করে।
+
+### Syntax
+
+```javascript
+string.indexOf(searchValue);
+```
+
+### Example
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.indexOf("a"));
+console.log(text.indexOf("S"));
+console.log(text.indexOf("z"));
+```
+
+### Output
+
+```text
+1
+4
+-1
+```
+
+কোনো Text পাওয়া না গেলে `-1` return করে।
+
+### Starting Position
+
+```javascript
+const text = "banana";
+
+console.log(text.indexOf("a", 2));
+```
+
+Output:
+
+```text
+3
+```
+
+---
+
+## 13. lastIndexOf()
+
+`lastIndexOf()` কোনো Text-এর শেষ occurrence-এর Index return করে।
+
+### Example
+
+```javascript
+const text = "banana";
+
+console.log(text.indexOf("a"));
+console.log(text.lastIndexOf("a"));
+```
+
+### Output
+
+```text
+1
+5
+```
+
+### Difference
+
+| Method | কাজ |
+|---|---|
+| indexOf() | প্রথম occurrence |
+| lastIndexOf() | শেষ occurrence |
+
+---
+
+## 14. startsWith()
+
+String কোনো নির্দিষ্ট Text দিয়ে শুরু হয়েছে কি না check করে।
+
+### Syntax
+
+```javascript
+string.startsWith(searchValue);
+```
+
+### Example
+
+```javascript
+const website = "https://example.com";
+
+console.log(website.startsWith("https"));
+console.log(website.startsWith("http"));
+console.log(website.startsWith("www"));
+```
+
+### Output
+
+```text
+true
+true
+false
+```
+
+### Real-Life Use Case
+
+URL-এর prefix check করতে এটি ব্যবহার করা যায়।
+
+---
+
+## 15. endsWith()
+
+String কোনো নির্দিষ্ট Text দিয়ে শেষ হয়েছে কি না check করে।
+
+### Example
+
+```javascript
+const fileName = "index.html";
+
+console.log(fileName.endsWith(".html"));
+console.log(fileName.endsWith(".js"));
+```
+
+### Output
+
+```text
+true
+false
+```
+
+### Real-Life Use Case
+
+File extension check করতে ব্যবহার করা যায়।
+
+```javascript
+const file = "app.js";
+
+if (file.endsWith(".js")) {
+    console.log("JavaScript File");
+}
+```
+
+Output:
+
+```text
+JavaScript File
+```
+
+---
+
+# 04. STRING EXTRACTION METHODS
+
+## 16. slice()
+
+`slice()` String-এর নির্দিষ্ট অংশ extract করে নতুন String return করে।
+
+### Syntax
+
+```javascript
+string.slice(start, end);
+```
+
+- `start` = যে Index থেকে শুরু হবে।
+- `end` = যে Index-এর আগে শেষ হবে।
+- End Index include হয় না।
+
+### Example 1
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(0, 4));
+```
+
+Output:
+
+```text
+Java
+```
+
+### Example 2
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(4));
+```
+
+Output:
+
+```text
+Script
+```
+
+### Example 3 — Negative Index
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(-6));
+```
+
+Output:
+
+```text
+Script
+```
+
+### Example 4
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(-6, -3));
+```
+
+Output:
+
+```text
+Scr
+```
+
+---
+
+## 17. substring()
+
+`substring()` নির্দিষ্ট Index-এর মধ্যবর্তী অংশ return করে।
+
+### Syntax
+
+```javascript
+string.substring(start, end);
+```
+
+### Example
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.substring(0, 4));
+console.log(text.substring(4));
+```
+
+### Output
+
+```text
+Java
+Script
+```
+
+### Negative Index
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.substring(-3, 4));
+```
+
+Output:
+
+```text
+Java
+```
+
+`substring()` negative value-কে `0` হিসেবে বিবেচনা করে।
+
+---
+
+## 18. slice() vs substring()
+
+| Feature | slice() | substring() |
+|---|---|---|
+| Extract Text | Yes | Yes |
+| Negative Index | Supported | Treated as 0 |
+| Start > End | Empty String | Arguments swapped |
+| Original String | Unchanged | Unchanged |
+
+### Example
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.slice(4, 1));
+console.log(text.substring(4, 1));
+```
+
+Output:
+
+```text
+
+ava
+```
+
+### Which One Should You Use?
+
+সাধারণত `slice()` ব্যবহার করাই ভালো, কারণ Negative Index support করে এবং behavior সহজে বোঝা যায়।
+
+**Note:** `substr()` নামে একটি legacy method আছে। নতুন code-এ এটি ব্যবহার না করে `slice()` ব্যবহার করো।
+
+---
+
+# 05. STRING MODIFICATION METHODS
+
+## 19. replace()
+
+`replace()` String-এর নির্দিষ্ট অংশ replace করে নতুন String return করে।
+
+### Syntax
+
+```javascript
+string.replace(searchValue, newValue);
+```
+
+### Example
+
+```javascript
+const text = "I love Java";
+
+const result = text.replace("Java", "JavaScript");
+
+console.log(result);
+```
+
+### Output
+
+```text
+I love JavaScript
+```
+
+### Important Example
+
+```javascript
+const text = "apple apple apple";
+
+console.log(text.replace("apple", "mango"));
+```
+
+Output:
+
+```text
+mango apple apple
+```
+
+সাধারণ String search value ব্যবহার করলে `replace()` প্রথম occurrence replace করে।
+
+---
+
+## 20. replaceAll()
+
+`replaceAll()` সব matching occurrence replace করে।
+
+### Example
+
+```javascript
+const text = "apple apple apple";
+
+const result = text.replaceAll("apple", "mango");
+
+console.log(result);
+```
+
+### Output
+
+```text
+mango mango mango
+```
+
+### replace() vs replaceAll()
+
+| replace() | replaceAll() |
+|---|---|
+| String search value হলে প্রথম match | সব match |
+| Regex ব্যবহার করা যায় | Regex ব্যবহার করা যায় |
+| Original String পরিবর্তন করে না | Original String পরিবর্তন করে না |
+
+### Regex Example
+
+```javascript
+const text = "apple apple apple";
+
+console.log(text.replace(/apple/g, "mango"));
+```
+
+Output:
+
+```text
+mango mango mango
+```
+
+---
+
+## 21. concat()
+
+`concat()` একাধিক String একসাথে যুক্ত করে।
+
+### Syntax
+
+```javascript
+string1.concat(string2, string3);
+```
+
+### Example
+
+```javascript
+const firstName = "Md. Sakib";
+const lastName = "Hossain";
+
+const fullName = firstName.concat(" ", lastName);
+
+console.log(fullName);
+```
+
+### Output
+
+```text
+Md. Sakib Hossain
+```
+
+### Alternative Method
+
+```javascript
+const firstName = "Md. Sakib";
+const lastName = "Hossain";
+
+console.log(firstName + " " + lastName);
+```
+
+Output:
+
+```text
+Md. Sakib Hossain
+```
+
+Template Literals দিয়েও করা যায়:
+
+```javascript
+console.log(`${firstName} ${lastName}`);
+```
+
+---
+
+# 06. STRING CASE CONVERSION
+
+## 22. toUpperCase()
+
+String-এর সব Letter Uppercase করে।
+
+### Example
+
+```javascript
+const text = "javascript";
+
+console.log(text.toUpperCase());
+```
+
+Output:
+
+```text
+JAVASCRIPT
+```
+
+---
+
+## 23. toLowerCase()
+
+String-এর সব Letter Lowercase করে।
+
+### Example
+
+```javascript
+const text = "JAVASCRIPT";
+
+console.log(text.toLowerCase());
+```
+
+Output:
+
+```text
+javascript
+```
+
+### Real-Life Example — Case-Insensitive Check
+
+```javascript
+const userInput = "ADMIN";
+
+if (userInput.toLowerCase() === "admin") {
+    console.log("Welcome Admin");
+}
+```
+
+Output:
+
+```text
+Welcome Admin
+```
+
+---
+
+## 24. Locale Case Conversion
+
+কিছু ভাষায় Uppercase/Lowercase conversion-এর বিশেষ নিয়ম থাকে।
+
+তাই JavaScript-এ Locale-aware method রয়েছে।
+
+### Methods
+
+```javascript
+text.toLocaleUpperCase();
+text.toLocaleLowerCase();
+```
+
+### Example
+
+```javascript
+const text = "istanbul";
+
+console.log(text.toLocaleUpperCase("tr"));
+```
+
+Output:
+
+```text
+İSTANBUL
+```
+
+Turkish ভাষার casing rules-এর কারণে এখানে সাধারণ `I`-এর পরিবর্তে dotted `İ` এসেছে।
+
+---
+
+# 07. STRING SPLITTING & JOINING
+
+## 25. split()
+
+`split()` String-কে ভাগ করে Array তৈরি করে।
+
+### Syntax
+
+```javascript
+string.split(separator);
+```
+
+### Example 1 — Space
+
+```javascript
+const text = "I love JavaScript";
+
+const result = text.split(" ");
+
+console.log(result);
+```
+
+Output:
+
+```text
+[ 'I', 'love', 'JavaScript' ]
+```
+
+### Example 2 — Comma
+
+```javascript
+const fruits = "Apple,Banana,Mango";
+
+console.log(fruits.split(","));
+```
+
+Output:
+
+```text
+[ 'Apple', 'Banana', 'Mango' ]
+```
+
+### Example 3 — Character
+
+```javascript
+const text = "HELLO";
+
+console.log(text.split(""));
+```
+
+Output:
+
+```text
+[ 'H', 'E', 'L', 'L', 'O' ]
+```
+
+**Unicode Note:** Emoji বা complex Unicode text-এর ক্ষেত্রে `split("")` সবসময় visible character অনুযায়ী ভাগ করে না। প্রয়োজনে `[...text]` অথবা `Intl.Segmenter` ব্যবহার করো।
+
+### Example 4 — Limit
+
+```javascript
+const text = "HTML CSS JavaScript React";
+
+console.log(text.split(" ", 2));
+```
+
+Output:
+
+```text
+[ 'HTML', 'CSS' ]
+```
+
+---
+
+## 26. join()
+
+`join()` Array-এর সব Element-কে যুক্ত করে String তৈরি করে।
+
+### Syntax
+
+```javascript
+array.join(separator);
+```
+
+### Example
+
+```javascript
+const fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.join(" "));
+console.log(fruits.join(", "));
+console.log(fruits.join("-"));
+```
+
+### Output
+
+```text
+Apple Banana Mango
+Apple, Banana, Mango
+Apple-Banana-Mango
+```
+
+---
+
+## 27. split() vs join()
+
+| split() | join() |
+|---|---|
+| String method | Array method |
+| String → Array | Array → String |
+| Separator দিয়ে ভাগ করে | Separator দিয়ে যুক্ত করে |
+
+### Complete Example
+
+```javascript
+const text = "Learn JavaScript Daily";
+
+// String to Array
+const words = text.split(" ");
+
+console.log(words);
+
+// Array to String
+const result = words.join("-");
+
+console.log(result);
+```
+
+### Output
+
+```text
+[ 'Learn', 'JavaScript', 'Daily' ]
+
+Learn-JavaScript-Daily
+```
+
+### Real-Life Use Case
+
+Comma-separated data process করা:
+
+```javascript
+const names = "Sakib,Maruf,Tamim";
+
+const nameArray = names.split(",");
+
+console.log(nameArray);
+
+const result = nameArray.join(" | ");
+
+console.log(result);
+```
+
+Output:
+
+```text
+[ 'Sakib', 'Maruf', 'Tamim' ]
+
+Sakib | Maruf | Tamim
+```
+
+---
+
+# 08. STRING TRIMMING & PADDING
+
+## 28. trim()
+
+`trim()` String-এর শুরু এবং শেষের Extra Whitespace remove করে।
+
+### Example
+
+```javascript
+const text = "   JavaScript   ";
+
+console.log(text.trim());
+```
+
+Output:
+
+```text
+JavaScript
+```
+
+### Real-Life Example
+
+User Form Input clean করা:
+
+```javascript
+const userName = "   Sakib   ";
+
+const cleanName = userName.trim();
+
+console.log(cleanName);
+```
+
+Output:
+
+```text
+Sakib
+```
+
+---
+
+## 29. trimStart() & trimEnd()
+
+### trimStart()
+
+শুধু শুরু থেকে Whitespace remove করে।
+
+```javascript
+const text = "   JavaScript";
+
+console.log(text.trimStart());
+```
+
+Output:
+
+```text
+JavaScript
+```
+
+### trimEnd()
+
+শুধু শেষ থেকে Whitespace remove করে।
+
+```javascript
+const text = "JavaScript   ";
+
+console.log(text.trimEnd());
+```
+
+Output:
+
+```text
+JavaScript
+```
+
+### Comparison
+
+| Method | কাজ |
+|---|---|
+| trim() | দুই পাশ |
+| trimStart() | বাম পাশ |
+| trimEnd() | ডান পাশ |
+
+---
+
+## 30. padStart() & padEnd()
+
+নির্দিষ্ট Length পূরণ করার জন্য String-এর শুরু বা শেষে Character যোগ করে।
+
+### padStart()
+
+```javascript
+const number = "7";
+
+console.log(number.padStart(3, "0"));
+```
+
+Output:
+
+```text
+007
+```
+
+### padEnd()
+
+```javascript
+const text = "JS";
+
+console.log(text.padEnd(5, "*"));
+```
+
+Output:
+
+```text
+JS***
+```
+
+### Real-Life Example — Invoice Number
+
+```javascript
+const invoiceNumber = "25";
+
+const formatted = invoiceNumber.padStart(5, "0");
+
+console.log(formatted);
+```
+
+Output:
+
+```text
+00025
+```
+
+---
+
+# 09. STRING TEMPLATE LITERALS
+
+## 31. Template Literals
+
+Template Literals হলো Backtick দিয়ে লেখা String।
+
+### Syntax
+
+```javascript
+`Your text ${expression}`
+```
+
+### Example
+
+```javascript
+const name = "Sakib";
+
+const message = `Hello ${name}`;
 
 console.log(message);
 ```
 
-**Output:**
+Output:
+
+```text
+Hello Sakib
+```
+
+---
+
+## 32. String Interpolation
+
+String-এর মধ্যে সরাসরি Variable বা Expression ব্যবহার করাকে Interpolation বলে।
+
+### Example 1
+
+```javascript
+const name = "Sakib";
+const age = 22;
+
+console.log(`My name is ${name} and I am ${age} years old.`);
+```
+
+Output:
+
 ```text
 My name is Sakib and I am 22 years old.
 ```
 
-#### Expression Example
+### Example 2 — Expression
+
 ```javascript
 const a = 10;
 const b = 20;
@@ -274,2863 +1534,1314 @@ const b = 20;
 console.log(`Total: ${a + b}`);
 ```
 
-**Output:**
+Output:
+
 ```text
 Total: 30
 ```
 
-#### Multiline String
+### Example 3 — Function
+
+```javascript
+function greet(name) {
+    return `Welcome ${name}`;
+}
+
+console.log(`${greet("Sakib")} to JavaScript`);
+```
+
+Output:
+
+```text
+Welcome Sakib to JavaScript
+```
+
+---
+
+## 33. Multiline Strings
+
+Template Literals ব্যবহার করে সহজেই Multiline String তৈরি করা যায়।
+
+### Example
+
 ```javascript
 const message = `
-Hello,
-Welcome to JavaScript.
+Hello Everyone,
+
+Welcome to JavaScript Mastery.
+
 Keep Learning!
 `;
 
 console.log(message);
 ```
 
-#### Real-Life Use Cases
-- Dynamic message
-- HTML templates
-- API data display
-- User profile information
+Output:
 
-#### Practice
-1. Name ও age দিয়ে একটি introduction তৈরি করো।
-2. দুইটি সংখ্যার result template literal দিয়ে দেখাও।
-3. একটি product-এর name ও price দিয়ে message তৈরি করো।
+```text
+Hello Everyone,
+
+Welcome to JavaScript Mastery.
+
+Keep Learning!
+```
+
+### Real-Life Use Case
+
+```javascript
+const product = "Keyboard";
+const price = 3500;
+
+const details = `
+Product: ${product}
+Price: ${price}
+Status: Available
+`;
+
+console.log(details);
+```
 
 ---
 
-### 4. Destructuring
+## 34. Tagged Templates
 
-#### English Explanation
-Destructuring allows us to extract values from arrays or properties from objects and assign them to variables.
+Tagged Template হলো এমন একটি Template Literal, যা Function-এর মাধ্যমে process করা হয়।
 
-#### সহজ বাংলা Explanation
-Array বা object থেকে data বের করে সহজে আলাদা variable-এ রাখার পদ্ধতিকে destructuring বলে।
+### Example
 
-#### A. Array Destructuring
 ```javascript
-const colors = ["Red", "Green", "Blue"];
+function myTag(strings, value) {
+    return strings[0] + value.toUpperCase() + strings[1];
+}
 
-const [first, second, third] = colors;
+const name = "sakib";
 
-console.log(first);
-console.log(second);
-console.log(third);
-```
-
-**Output:**
-```text
-Red
-Green
-Blue
-```
-
-#### B. Object Destructuring
-```javascript
-const student = {
-    name: "Sakib",
-    age: 22,
-    department: "CSE"
-};
-
-const { name, age } = student;
-
-console.log(name);
-console.log(age);
-```
-
-**Output:**
-```text
-Sakib
-22
-```
-
-#### C. Renaming Variables
-```javascript
-const user = {
-    name: "Sakib"
-};
-
-const { name: userName } = user;
-
-console.log(userName);
-```
-
-**Output:**
-```text
-Sakib
-```
-
-#### D. Default Value
-```javascript
-const numbers = [10];
-
-const [a, b = 20] = numbers;
-
-console.log(a, b);
-```
-
-**Output:**
-```text
-10 20
-```
-
-#### E. Nested Destructuring
-```javascript
-const student = {
-    name: "Sakib",
-    address: {
-        city: "Dhaka"
-    }
-};
-
-const {
-    address: { city }
-} = student;
-
-console.log(city);
-```
-
-**Output:**
-```text
-Dhaka
-```
-
-#### Practice
-1. Array থেকে প্রথম তিনটি value destructure করো।
-2. Object থেকে `name`, `age` বের করো।
-3. Nested object থেকে `city` বের করো।
-
----
-
-### 5. Spread Operator
-
-#### English Explanation
-The spread operator (`...`) expands iterable elements or object properties into another array, object, or function call.
-
-#### সহজ বাংলা Explanation
-Spread operator কোনো array বা object-এর value-গুলোকে ছড়িয়ে দেয়।
-
-#### Example: Array Copy
-```javascript
-const numbers = [10, 20, 30];
-
-const newNumbers = [...numbers];
-
-console.log(newNumbers);
-```
-
-**Output:**
-```text
-[10, 20, 30]
-```
-
-#### Merge Arrays
-```javascript
-const a = [1, 2];
-const b = [3, 4];
-
-const result = [...a, ...b];
+const result = myTag`Hello ${name}!`;
 
 console.log(result);
 ```
 
-**Output:**
+### Output
+
 ```text
-[1, 2, 3, 4]
+Hello SAKIB!
 ```
 
-#### Object Spread
-```javascript
-const user = {
-    name: "Sakib",
-    age: 22
-};
-
-const updatedUser = {
-    ...user,
-    city: "Dhaka"
-};
-
-console.log(updatedUser);
-```
-
-**Output:**
-```text
-{ name: "Sakib", age: 22, city: "Dhaka" }
-```
-#### Function Argument
-```javascript
-const numbers = [10, 20, 30];
-
-console.log(Math.max(...numbers));
-```
-
-**Output:**
-```text
-30
-```
-
-> **Important:** Spread দিয়ে copy করলে nested object-এর ক্ষেত্রে এটি shallow copy তৈরি করে।
-
-#### Practice
-1. দুইটি array merge করো।
-2. একটি object copy করে নতুন property যোগ করো।
-3. Array-এর maximum value বের করো।
+এটি Advanced JavaScript concept। কিছু Library এবং Framework-এ Tagged Templates ব্যবহার করা হয়।
 
 ---
 
-### 6. Rest Operator
+# 10. ADVANCED STRING CONCEPTS
 
-#### English Explanation
-The rest operator (`...`) collects multiple elements into a single array or object.
+## 35. String Immutability
 
-#### সহজ বাংলা Explanation
-Rest operator একাধিক value-কে এক জায়গায় collect করে।
+### English Explanation
 
-#### Example
+JavaScript Strings are immutable.
+
+This means the original String cannot be modified after creation.
+
+String methods return a new String instead of changing the original value.
+
+### সহজ বাংলা Explanation
+
+String তৈরি হওয়ার পর এর Character সরাসরি পরিবর্তন করা যায় না।
+
+কোনো String পরিবর্তন করতে চাইলে নতুন String তৈরি করতে হয়।
+
+### Example 1
+
 ```javascript
-function add(...numbers) {
-    return numbers.reduce((total, number) => total + number, 0);
-}
+let text = "hello";
 
-console.log(add(10, 20, 30));
+text[0] = "H";
+
+console.log(text);
 ```
 
-**Output:**
+Output:
+
 ```text
-60
+hello
 ```
 
-#### Rest in Destructuring
-```javascript
-const numbers = [10, 20, 30, 40];
+Original String পরিবর্তন হয়নি।
 
-const [first, ...remaining] = numbers;
-
-console.log(first);
-console.log(remaining);
-```
-
-**Output:**
-```text
-10
-[20, 30, 40]
-```
-
-#### Spread vs Rest
-| Spread | Rest |
-| :--- | :--- |
-| Expands values | Collects values |
-| Used in function calls | Used in function parameters |
-| Used in array/object copying | Used in destructuring |
-
-#### Important Rules
-- Rest parameter অবশ্যই শেষ parameter হতে হবে।
-- একটি function-এ একাধিক rest parameter দেওয়া যায় না।
-
-#### Practice
-1. Rest parameter দিয়ে unlimited sum function তৈরি করো।
-2. Array-এর প্রথম element রেখে বাকিগুলো collect করো।
-3. Function-এ একাধিক argument নিয়ে average বের করো।
-
----
-
-### 7. Default Parameters
-
-#### English Explanation
-Default parameters provide default values when an argument is missing or explicitly passed as `undefined`.
-
-#### সহজ বাংলা Explanation
-Function call করার সময় কোনো argument না দিলে default value ব্যবহার করা যায়।
-
-#### Example
-```javascript
-function greet(name = "Guest") {
-    return `Hello, ${name}`;
-}
-
-console.log(greet("Sakib"));
-console.log(greet());
-```
-
-**Output:**
-```text
-Hello, Sakib
-Hello, Guest
-```
-
-> **Important:** `null` দিলে default parameter ব্যবহার হবে না।
+### Example 2
 
 ```javascript
-function show(value = 100) {
-    console.log(value);
-}
+let text = "hello";
 
-show(undefined);
-show(null);
-```
+const result = text.toUpperCase();
 
-**Output:**
-```text
-100
-null
-```
-
-#### Practice
-1. Default country parameter তৈরি করো।
-2. Default discount দিয়ে price calculation করো।
-3. Default value সহ greeting function তৈরি করো।
-
----
-
-### 8. Enhanced Object Literals
-
-#### English Explanation
-Enhanced object literals provide shorter syntax for defining object properties and methods.
-
-#### A. Property Shorthand
-```javascript
-const name = "Sakib";
-const age = 22;
-
-const student = {
-    name,
-    age
-};
-
-console.log(student);
-```
-
-**Output:**
-```text
-{ name: "Sakib", age: 22 }
-```
-
-#### B. Method Shorthand
-```javascript
-const user = {
-    name: "Sakib",
-
-    greet() {
-        return `Hello ${this.name}`;
-    }
-};
-
-console.log(user.greet());
-```
-
-**Output:**
-```text
-Hello Sakib
-```
-
-#### C. Computed Property Names
-```javascript
-const key = "email";
-
-const user = {
-    [key]: "sakib@example.com"
-};
-
-console.log(user);
-```
-
-**Output:**
-```text
-{ email: "sakib@example.com" }
-```
-
-#### Practice
-1. Shorthand property দিয়ে `student` object তৈরি করো এবং object-এর মধ্যে method তৈরি করো।
-2. Dynamic property name ব্যবহার করো।
-
----
-
-### 9. Optional Chaining
-
-#### English Explanation
-Optional chaining (`?.`) safely accesses nested object properties or methods without throwing an error when an intermediate value is `null` or `undefined`.
-
-#### সহজ বাংলা Explanation
-কোনো object-এর nested property না থাকলে সাধারণত error হতে পারে। Optional chaining ব্যবহার করলে error না দিয়ে `undefined` return করে।
-
-#### Example
-```javascript
-const user = {
-    name: "Sakib",
-    address: {
-        city: "Dhaka"
-    }
-};
-
-console.log(user.address?.city);
-console.log(user.contact?.phone);
-```
-
-**Output:**
-```text
-Dhaka
-undefined
-```
-
-#### Optional Method Call
-```javascript
-const user = {};
-
-user.greet?.();
-```
-
-যদি `greet` method না থাকে, তাহলে error হবে না।
-
-#### Practice
-1. Nested object থেকে `city` safely access করো।
-2. Optional chaining দিয়ে missing phone number access করো এবং optional method call পরীক্ষা করো।
-
----
-
-### 10. Nullish Coalescing
-
-#### English Explanation
-The nullish coalescing operator (`??`) returns the right-hand value only when the left-hand value is `null` or `undefined`.
-
-#### সহজ বাংলা Explanation
-কোনো value যদি শুধু `null` বা `undefined` হয়, তখন default value দেওয়ার জন্য `??` ব্যবহার করা হয়।
-
-#### Example
-```javascript
-const username = null;
-
-const result = username ?? "Guest";
-
+console.log(text);
 console.log(result);
 ```
 
-**Output:**
+Output:
+
 ```text
-Guest
+hello
+HELLO
 ```
 
-#### Difference Between `||` and `??`
+### Example 3 — Reassignment
+
 ```javascript
-console.log(0 || 100);
-console.log(0 ?? 100);
+let text = "hello";
 
-console.log("" || "Default");
-console.log("" ?? "Default");
+text = text.toUpperCase();
+
+console.log(text);
 ```
 
-**Output:**
+Output:
+
 ```text
-100
-0
-Default
-
+HELLO
 ```
 
-#### Important
-| Operator | Default কখন নেয়? |
-| :--- | :--- |
-| `\|\|` | যেকোনো falsy value হলে |
-| `??` | শুধু `null` বা `undefined` হলে |
+এখানে পুরোনো String mutate হয়নি; variable-এ নতুন String assign হয়েছে।
 
-#### Practice
-1. Nullish coalescing দিয়ে default username তৈরি করো এবং `0` value নিয়ে `||` এবং `??` compare করো।
-2. Empty string নিয়ে দুই operator-এর behavior পরীক্ষা করো।
+### Important Difference
+
+| Immutability | const |
+|---|---|
+| Value পরিবর্তন না হওয়ার বৈশিষ্ট্য | Variable reassignment আটকায় |
+| String immutable | const variable reassign করা যায় না |
+| let দিয়েও String immutable থাকে | let variable reassign করা যায় |
 
 ---
 
-### 11. Ternary Operator
+## 36. String Comparison
 
-#### English Explanation
-The ternary operator is a short alternative to an `if...else` statement.
+দুইটি String compare করার জন্য বিভিন্ন Operator এবং Method রয়েছে।
 
-#### Syntax
-```javascript
-condition ? expressionIfTrue : expressionIfFalse;
-```
-
-#### Example
-```javascript
-const age = 20;
-
-const result = age >= 18 ? "Adult" : "Minor";
-
-console.log(result);
-```
-
-**Output:**
-```text
-Adult
-```
-
-#### Nested Ternary
-```javascript
-const marks = 85;
-
-const grade =
-    marks >= 80 ? "A+" :
-    marks >= 70 ? "A" :
-    marks >= 60 ? "A-" : "Fail";
-
-console.log(grade);
-```
-
-**Output:**
-```text
-A+
-```
-
-> **Important:** Nested ternary বেশি ব্যবহার করলে code পড়া কঠিন হতে পারে। জটিল logic-এর জন্য `if...else` ভালো।
-
-#### Practice
-1. Age দিয়ে adult/minor check করো এবং marks দিয়ে grade বের করো।
-2. Number positive না negative check করো।
-
----
-
-### 12. Modules: import & export
-
-#### English Explanation
-JavaScript modules allow us to split code into separate files and share variables, functions, and classes between them.
-
-#### সহজ বাংলা Explanation
-বড় project-এ সব code একটি file-এ না রেখে বিভিন্ন file-এ ভাগ করে রাখা হয়। `export` দিয়ে কোনো কিছু বাইরে পাঠানো হয় এবং `import` দিয়ে অন্য file-এ ব্যবহার করা হয়।
-
-#### Named Export
-`math.js`
-```javascript
-export const add = (a, b) => a + b;
-
-export const subtract = (a, b) => a - b;
-```
-
-`app.js`
-```javascript
-import { add, subtract } from "./math.js";
-
-console.log(add(10, 5));
-console.log(subtract(10, 5));
-```
-
-**Output:**
-```text
-15
-5
-```
-
-#### Default Export
-`greet.js`
-```javascript
-export default function greet(name) {
-    return `Hello ${name}`;
-}
-```
-
-`app.js`
-```javascript
-import greet from "./greet.js";
-
-console.log(greet("Sakib"));
-```
-
-**Output:**
-```text
-Hello Sakib
-```
-
-#### Important Difference
-| Named Export | Default Export |
-| :--- | :--- |
-| Multiple named exports possible | One default export per module |
-| Import uses `{}` | Import does not require `{}` |
-| Import name must match unless aliased | Import name can be chosen freely |
-
-#### Browser Setup
-```html
-<script type="module" src="app.js"></script>
-```
-
-#### Practice
-1. একটি `math.js` file তৈরি করো।
-2. `add` এবং `subtract` function export করো।
-3. অন্য file-এ import করে ব্যবহার করো।
-
----
-
-## 03. JavaScript Core Concepts
-
-এই অংশটি সবচেয়ে গুরুত্বপূর্ণ। এখানে JavaScript-এর internal behavior, memory, execution এবং language rules বুঝতে হবে।
-
----
-
-### 13. Primitive vs Non-Primitive
-
-#### English Explanation
-JavaScript data types are broadly divided into primitive and non-primitive types.
-
-#### Primitive Types
-- String
-- Number
-- Boolean
-- Undefined
-- Null
-- BigInt
-- Symbol
-
-Primitive values are immutable values.
-
-#### Non-Primitive Types
-- Object
-- Array
-- Function
-- Date
-- Map
-- Set
-
-These are objects or object-based structures.
-
-#### Example
-```javascript
-let a = 10;
-let b = a;
-
-b = 20;
-
-console.log(a);
-console.log(b);
-```
-
-**Output:**
-```text
-10
-20
-```
-
-#### Object Example
-```javascript
-const user1 = {
-    name: "Sakib"
-};
-
-const user2 = user1;
-
-user2.name = "Rahim";
-
-console.log(user1.name);
-console.log(user2.name);
-```
-
-**Output:**
-```text
-Rahim
-Rahim
-```
-
-#### Comparison
-| Primitive | Non-Primitive |
-| :--- | :--- |
-| String, Number, Boolean etc. | Object, Array, Function etc. |
-| Value is immutable | Object properties can be changed |
-| Assignment copies the value | Assignment copies the reference value |
-| Compared by value | Objects are compared by identity |
-
-> **Important:** JavaScript-এ Array এবং Function-ও object category-এর অন্তর্ভুক্ত।
-
-#### Practice
-1. Primitive variable copy করে পরিবর্তন করো।
-2. Object copy করে property পরিবর্তন করো।
-3. Array-এর reference behavior পরীক্ষা করো।
-
----
-
-### 14. Pass by Value vs Reference
-
-#### English Explanation
-JavaScript function arguments are passed by value. For objects, the copied value is a reference to the same object.
-
-#### সহজ বাংলা Explanation
-JavaScript-এ function-এ argument পাঠানোর সময় value copy হয়। Primitive হলে value-এর copy যায়। Object হলে reference-এর copy যায়। তাই function-এর ভেতর object-এর property পরিবর্তন করলে original object-ও পরিবর্তিত হতে পারে।
-
-#### Primitive Example
-```javascript
-let number = 10;
-
-function changeValue(value) {
-    value = 50;
-}
-
-changeValue(number);
-
-console.log(number);
-```
-
-**Output:**
-```text
-10
-```
-
-#### Object Example
-```javascript
-const user = {
-    name: "Sakib"
-};
-
-function changeName(person) {
-    person.name = "Rahim";
-}
-
-changeName(user);
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Rahim
-```
-
-#### Reassignment Example
-```javascript
-let user = {
-    name: "Sakib"
-};
-
-function replaceUser(person) {
-    person = {
-        name: "Rahim"
-    };
-}
-
-replaceUser(user);
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Sakib
-```
-
-> **Important Interview Point:** JavaScript is pass-by-value. Object references are also passed by value. JavaScript is not traditionally pass-by-reference.
-
----
-### 15. Scope
-
-#### English Explanation
-Scope determines where variables can be accessed in a program.
-
-#### Types of Scope
-1. Global Scope
-2. Function Scope
-3. Block Scope
-
-#### A. Global Scope
-```javascript
-const name = "Sakib";
-
-function showName() {
-    console.log(name);
-}
-
-showName();
-console.log(name);
-```
-
-**Output:**
-```text
-Sakib
-Sakib
-```
-
-#### B. Function Scope
-```javascript
-function test() {
-    var age = 22;
-    console.log(age);
-}
-
-test();
-
-// console.log(age); // ReferenceError
-```
-
-#### C. Block Scope
-```javascript
-if (true) {
-    let city = "Dhaka";
-    const country = "Bangladesh";
-
-    console.log(city);
-}
-
-// console.log(city); // ReferenceError
-```
-
-#### `var` vs `let` Scope
-```javascript
-if (true) {
-    var a = 10;
-    let b = 20;
-}
-
-console.log(a);
-// console.log(b);
-```
-
-**Output:**
-```text
-10
-```
-
-#### Scope Chain
-JavaScript কোনো variable খুঁজে না পেলে বাইরের lexical scope-এ খোঁজে। এভাবে outer scope পর্যন্ত search চলতে পারে।
-
-#### Practice
-1. Global variable তৈরি করো।
-2. Function-এর ভেতরে local variable তৈরি করো।
-3. Block scope পরীক্ষা করো।
-4. Scope chain-এর উদাহরণ তৈরি করো।
-
----
-
-### 16. Hoisting
-
-#### English Explanation
-Hoisting describes how JavaScript processes declarations before executing code. It does not mean that JavaScript physically moves all code to the top.
-
-#### সহজ বাংলা Explanation
-JavaScript execution-এর আগে declarations process করে। এর কারণে কিছু variable বা function declaration code-এ declaration-এর আগেও access করা যায়।
-
-#### `var` Example
-```javascript
-console.log(a);
-
-var a = 10;
-```
-
-**Output:**
-```text
-undefined
-```
-
-**Conceptually:**
-```javascript
-var a;
-
-console.log(a);
-
-a = 10;
-```
-
-#### `let` Example
-```javascript
-// console.log(age);
-
-let age = 22;
-```
-
-এখানে declaration-এর আগে access করলে `ReferenceError` হবে।
-
-#### Function Declaration
-```javascript
-greet();
-
-function greet() {
-    console.log("Hello JavaScript");
-}
-```
-
-**Output:**
-```text
-Hello JavaScript
-```
-
-#### Function Expression
-```javascript
-// greet(); // TypeError or ReferenceError depending on declaration
-
-const greet = function () {
-    console.log("Hello");
-};
-```
-
-#### Important
-- `var` declaration initialized with `undefined` during its setup.
-- `let` and `const` are initialized when execution reaches their declarations.
-- Function declarations can be called before their source position.
-
----
-
-### 17. Temporal Dead Zone (TDZ)
-
-#### English Explanation
-The Temporal Dead Zone is the period between entering a scope and the point where a `let` or `const` variable is initialized.
-
-#### সহজ বাংলা Explanation
-`let` বা `const` variable scope-এ প্রবেশ করার পর declaration line execute হওয়ার আগ পর্যন্ত সময়কে TDZ বলে। এই সময় variable access করলে `ReferenceError` হয়।
-
-#### Example
-```javascript
-{
-    // TDZ starts
-
-    // console.log(name); // ReferenceError
-
-    let name = "Sakib";
-
-    // TDZ ends
-    console.log(name);
-}
-```
-
-**Output:**
-```text
-Sakib
-```
-
-> **Important:** TDZ শুধু block scope-এর বিষয় নয়; function এবং module scope-এও হতে পারে।
-
-#### Practice
-1. `let` দিয়ে TDZ পরীক্ষা করো এবং `const` দিয়ে TDZ পরীক্ষা করো।
-2. `var` এবং `let`-এর behavior compare করো।
-
----
-
-### 18. Closure
-
-#### English Explanation
-A closure is created when a function remembers and can access variables from its outer lexical scope, even after that outer function has finished executing.
-
-#### সহজ বাংলা Explanation
-কোনো inner function তার outer function-এর variable মনে রাখতে পারে, এমনকি outer function execution শেষ হওয়ার পরেও। এটিই closure।
-
-#### Example
-```javascript
-function outer() {
-    let count = 0;
-
-    function inner() {
-        count++;
-        console.log(count);
-    }
-
-    return inner;
-}
-
-const counter = outer();
-
-counter();
-counter();
-counter();
-```
-
-**Output:**
-```text
-1
-2
-3
-```
-
-#### How It Works
-1. `outer()` execute হয় এবং `count` variable তৈরি হয়।
-2. `inner` function return হয়। `outer()` শেষ হলেও `inner` function `count` access করতে পারে।
-3. প্রতিবার call করলে `count` update হয়।
-
-#### Real-Life Use Cases
-- Data privacy
-- Counter functions
-- Function factories
-- Event handlers
-- Maintaining state
-
-#### Practice
-1. Counter function তৈরি করো।
-2. Private balance function তৈরি করো।
-3. Multiplier function তৈরি করো।
-
----
-
-### 19. Execution Context
-
-#### English Explanation
-An execution context is the environment in which JavaScript code is evaluated and executed.
-
-#### Main Types
-1. Global Execution Context
-2. Function Execution Context
-3. Eval Execution Context (less commonly used)
-
-#### Execution Context Phases
-- **Creation Phase:**
-  - Environment setup
-  - Variable and function declarations processing
-  - Scope and `this` setup
-- **Execution Phase:**
-  - Code executes line by line.
-  - Values are assigned.
-  - Functions are called.
-
-#### Example
-```javascript
-var name = "Sakib";
-
-function greet() {
-    var message = "Hello";
-
-    console.log(message);
-}
-
-greet();
-```
-
-#### Conceptual Flow
-```text
-Global Execution Context
-        |
-        | greet() called
-        v
-Function Execution Context
-        |
-        | function completes
-        v
-Returns to Global Context
-```
-
-> **Important:** Execution context এবং call stack সম্পর্কিত, কিন্তু একই জিনিস নয়। Execution context হলো execution environment; call stack হলো execution contexts-এর tracking mechanism।
-
----
-
-### 20. Call Stack
-
-#### English Explanation
-The call stack is a Last In, First Out (LIFO) structure used to track function execution.
-
-#### সহজ বাংলা Explanation
-কোন function কখন call হচ্ছে এবং কোন function শেষ হওয়ার পর কোথায় ফিরে যাবে, সেটি track করার জন্য call stack ব্যবহৃত হয়।
-
-#### Example
-```javascript
-function first() {
-    console.log("First");
-
-    second();
-}
-
-function second() {
-    console.log("Second");
-
-    third();
-}
-
-function third() {
-    console.log("Third");
-}
-
-first();
-```
-
-**Output:**
-```text
-First
-Second
-Third
-```
-
-#### Call Stack Flow
-```text
-first()
-  |
-  └── second()
-        |
-        └── third()
-```
-
-`third()` শেষ হলে সেটি stack থেকে বের হয়, তারপর `second()`, এরপর `first()`।
-
-#### Stack Overflow
-```javascript
-function repeat() {
-    repeat();
-}
-
-repeat();
-```
-
-এটি শেষ না হওয়া recursive call তৈরি করে। ফলে call stack overflow হতে পারে।
-
-#### Practice
-1. তিনটি nested function তৈরি করো।
-2. Function call order predict করো এবং recursion দিয়ে stack behavior পরীক্ষা করো।
-
----
-
-### 21. Lexical Environment
-
-#### English Explanation
-A lexical environment is an internal structure that stores identifier bindings and references to the outer lexical environment.
-
-#### সহজ বাংলা Explanation
-কোন scope-এর মধ্যে কোন variable আছে এবং বাইরের কোন scope থেকে variable access করা যাবে, সেই সম্পর্ক বোঝাতে lexical environment ধারণাটি ব্যবহৃত হয়।
-
-#### Example
-```javascript
-const globalName = "Sakib";
-
-function outer() {
-    const outerName = "Rahim";
-
-    function inner() {
-        const innerName = "Karim";
-
-        console.log(globalName);
-        console.log(outerName);
-        console.log(innerName);
-    }
-
-    inner();
-}
-
-outer();
-```
-
-**Output:**
-```text
-Sakib
-Rahim
-Karim
-```
-
-#### Lexical Environment Chain
-```text
-Global Environment
-       |
-       v
-Outer Function Environment
-       |
-       v
-Inner Function Environment
-```
-> **Important:** JavaScript lexical scoping ব্যবহার করে। Function কোথায় লেখা হয়েছে, সেটি তার outer scope নির্ধারণ করে; কোথা থেকে call হয়েছে, সেটি নয়।
-### 22. this Keyword
-
-#### English Explanation
-`this` refers to a value determined by how a function is called, except for arrow functions, which inherit `this` lexically.
-
-#### সহজ বাংলা Explanation
-`this` keyword-এর value function কীভাবে call হচ্ছে তার ওপর নির্ভর করে।
-
-#### A. Object Method
-```javascript
-const user = {
-    name: "Sakib",
-
-    showName() {
-        console.log(this.name);
-    }
-};
-
-user.showName();
-```
-
-**Output:**
-```text
-Sakib
-```
-
-#### B. Regular Function
-```javascript
-function show() {
-    console.log(this);
-}
-
-show();
-```
-
-Strict mode-এ `this` হবে `undefined`; non-strict browser script-এ global object হতে পারে।
-
-#### C. Arrow Function
-```javascript
-const user = {
-    name: "Sakib",
-
-    show: () => {
-        console.log(this.name);
-    }
-};
-
-user.show();
-```
-
-Arrow function নিজের `this` তৈরি করে না। Surrounding lexical scope-এর `this` ব্যবহার করে।
-
-#### D. Constructor
-```javascript
-function Student(name) {
-    this.name = name;
-}
-
-const student = new Student("Sakib");
-
-console.log(student.name);
-```
-
-**Output:**
-```text
-Sakib
-```
-
-> **Important:** `this`-এর behavior নির্ভর করে call site এবং function type-এর ওপর।
-
----
-
-### 23. Prototype
-
-#### English Explanation
-A prototype is an object from which another object can inherit properties and methods.
-
-#### সহজ বাংলা Explanation
-JavaScript object অন্য object থেকে property এবং method access করতে পারে। এই inheritance system-এর মূল ভিত্তি হলো prototype।
-
-#### Example
-```javascript
-const user = {
-    name: "Sakib"
-};
-
-console.log(Object.getPrototypeOf(user));
-```
-
-**Output:**
-`user` object-এর prototype object দেখাবে।
-
-#### Prototype Method
-```javascript
-function Person(name) {
-    this.name = name;
-}
-
-Person.prototype.greet = function () {
-    return `Hello ${this.name}`;
-};
-
-const person = new Person("Sakib");
-
-console.log(person.greet());
-```
-
-**Output:**
-```text
-Hello Sakib
-```
-
-#### Important Difference
-- `Person.prototype`: constructor function-এর prototype object, যা `new` দিয়ে তৈরি instance-গুলোর prototype হিসেবে ব্যবহৃত হয়।
-- `person`-এর internal prototype: `Person.prototype`-এর দিকে reference করে।
-
-#### Practice
-1. Constructor function তৈরি করো।
-2. Prototype-এ method যোগ করো।
-3. Instance থেকে method access করো।
-
----
-
-### 24. Prototypal Inheritance
-
-#### English Explanation
-Prototypal inheritance allows an object to access properties and methods from another object through the prototype chain.
-
-#### Example
-```javascript
-const parent = {
-    greet() {
-        console.log("Hello from parent");
-    }
-};
-
-const child = Object.create(parent);
-
-child.name = "Sakib";
-
-child.greet();
-
-console.log(child.name);
-```
-
-**Output:**
-```text
-Hello from parent
-Sakib
-```
-
-#### Prototype Chain
-```text
-child
-  |
-  v
-parent
-  |
-  v
-Object.prototype
-  |
-  v
-null
-```
-
-#### Class Inheritance
-```javascript
-class Animal {
-    eat() {
-        console.log("Eating...");
-    }
-}
-
-class Dog extends Animal {
-    bark() {
-        console.log("Barking...");
-    }
-}
-
-const dog = new Dog();
-
-dog.eat();
-dog.bark();
-```
-
-**Output:**
-```text
-Eating...
-Barking...
-```
-
-> **Important:** JavaScript class syntax-এর inheritance-ও prototype-based inheritance-এর ওপর নির্ভর করে।
-
----
-
-### 25. Event Loop
-
-#### English Explanation
-The event loop coordinates execution between the call stack and asynchronous task queues.
-
-#### সহজ বাংলা Explanation
-JavaScript-এর main thread-এ call stack থাকে। Asynchronous কাজ complete হলে তার callback queue-তে অপেক্ষা করতে পারে। Event loop দেখে call stack খালি হলে কোন queued task execute করা যাবে।
-
-#### Example
-```javascript
-console.log("Start");
-
-setTimeout(() => {
-    console.log("Timer");
-}, 0);
-
-console.log("End");
-```
-
-**Output:**
-```text
-Start
-End
-Timer
-```
-
-#### Why?
-1. `Start` synchronous code।
-2. `setTimeout` timer registration করে।
-3. `End` synchronous code execute হয়।
-4. Timer callback ready হলে task queue-তে অপেক্ষা করে এবং call stack খালি হলে callback execute হয়।
-
-#### Simplified Flow
-```text
-Call Stack
-    |
-    v
-Web APIs / Runtime APIs
-    |
-    v
-Task Queues
-    |
-    v
-Event Loop
-    |
-    v
-Call Stack
-```
-
-> **Important:** Browser এবং Node.js-এর runtime details আলাদা হতে পারে। Event loop-এর exact scheduling rules বুঝতে microtask এবং task queue-ও শিখতে হবে।
-
----
-
-### 26. Synchronous vs Asynchronous
-
-#### Synchronous
-Code একটার পর একটা execute হয়। আগের কাজ শেষ না হলে পরের কাজ শুরু হয় না।
+### 1. Strict Equality
 
 ```javascript
-console.log("One");
-console.log("Two");
-console.log("Three");
+console.log("JavaScript" === "JavaScript");
+console.log("JavaScript" === "javascript");
 ```
 
-**Output:**
-```text
-One
-Two
-Three
-```
+Output:
 
-#### Asynchronous
-কিছু কাজ later completion-এর জন্য schedule করা যায়, যাতে অন্য code execution চলতে পারে।
-
-```javascript
-console.log("One");
-
-setTimeout(() => {
-    console.log("Two");
-}, 1000);
-
-console.log("Three");
-```
-
-**Output:**
-```text
-One
-Three
-Two
-```
-
-#### Comparison
-| Synchronous | Asynchronous |
-| :--- | :--- |
-| Sequential execution | Later completion possible |
-| Can block following work | Allows other work to continue |
-| Simple flow | Requires scheduling/handling |
-| Example: normal calculation | Example: timer, network request |
-
-#### Practice
-1. Synchronous code লিখো।
-2. `setTimeout()` ব্যবহার করো।
-3. Output order predict করো।
-
----
-
-### 27. Garbage Collection
-
-#### English Explanation
-Garbage collection is the automatic process of identifying and reclaiming memory that is no longer reachable.
-
-#### সহজ বাংলা Explanation
-যে object বা data আর program থেকে access করা সম্ভব নয়, JavaScript engine তার memory পরে automatically clean করতে পারে।
-
-#### Example
-```javascript
-let user = {
-    name: "Sakib"
-};
-
-user = null;
-```
-
-এখানে object-এর অন্য কোনো reference না থাকলে সেটি garbage collection-এর জন্য eligible হতে পারে।
-
-#### Mark-and-Sweep Concept
-1. Garbage collector reachable objects চিহ্নিত করে।
-2. Unreachable objects শনাক্ত করে।
-3. Unreachable memory reclaim করতে পারে।
-
-#### Memory Leak Causes
-- Unnecessary global variables
-- Unremoved event listeners
-- Unreleased timers
-- Unintended retained references
-- Closures holding large unused data
-
-> **Important:** Garbage collection কখন হবে, তা programmer সাধারণত সরাসরি control করতে পারে না।
-
----
-
-### 28. == vs ===
-
-#### English Explanation
-`==` compares values after type coercion when necessary.
-`===` compares values without type coercion and checks both type and value.
-
-#### Example
-```javascript
-console.log(5 == "5");
-console.log(5 === "5");
-```
-
-**Output:**
 ```text
 true
 false
 ```
 
-#### More Examples
-```javascript
-console.log(0 == false);
-console.log(0 === false);
-
-console.log(null == undefined);
-console.log(null === undefined);
-```
-
-**Output:**
-```text
-true
-false
-true
-false
-```
-
-#### Comparison
-| `==` | `===` |
-| :--- | :--- |
-| Loose equality | Strict equality |
-| May perform type coercion | No type coercion |
-| Can produce surprising results | More predictable |
-
-> **Recommendation:** সাধারণত `===` ব্যবহার করো, যদি বিশেষভাবে loose equality দরকার না হয়।
-
----
-
-### 29. null vs undefined
-
-#### `undefined`
-কোনো variable declare করা হয়েছে কিন্তু value assign করা হয়নি, অথবা কোনো property নেই — এমন ক্ষেত্রে `undefined` পাওয়া যেতে পারে।
-
-#### `null`
-`null` হলো intentional absence of value বোঝানোর জন্য ব্যবহৃত value।
-
-#### Example
-```javascript
-let name;
-
-const user = {
-    age: 22
-};
-
-const selectedUser = null;
-
-console.log(name);
-console.log(user.email);
-console.log(selectedUser);
-```
-
-**Output:**
-```text
-undefined
-undefined
-null
-```
-
-#### Comparison
-| `undefined` | `null` |
-| :--- | :--- |
-| Missing/uninitialized value | Intentional absence of value |
-| `typeof` returns `"undefined"` | `typeof` returns `"object"` |
-| Often assigned by JavaScript | Usually assigned intentionally |
-
-> **Important:** `typeof null === "object"` একটি historical JavaScript behavior।
-
----
-
-### 30. NaN
-
-#### English Explanation
-`NaN` stands for Not-a-Number. It represents an invalid numeric result.
-
-#### Example
-```javascript
-const result = "hello" / 2;
-
-console.log(result);
-console.log(Number.isNaN(result));
-```
-
-**Output:**
-```text
-NaN
-true
-```
-
-#### Important Behavior
-```javascript
-console.log(NaN === NaN);
-console.log(Number.isNaN(NaN));
-```
-
-**Output:**
-```text
-false
-true
-```
-
-#### How to Check `NaN`
-Prefer:
-```javascript
-Number.isNaN(value);
-```
-
-`isNaN()` global function আগে type conversion করতে পারে, কিন্তু `Number.isNaN()` সেই conversion করে না।
-
-#### Practice
-1. Invalid number calculation তৈরি করো।
-2. `Number.isNaN()` দিয়ে check করো এবং `isNaN()` ও `Number.isNaN()` compare করো।
-
----
-### 31. Truthy vs Falsy
-
-#### English Explanation
-JavaScript values are converted to Boolean in Boolean contexts. Falsy values behave like `false`; other values are truthy.
-
-#### Falsy Values
-- `false`
-- `0`
-- `-0`
-- `0n`
-- `""`
-- `null`
-- `undefined`
-- `NaN`
-
-#### Example
-```javascript
-console.log(Boolean(0));
-console.log(Boolean(""));
-console.log(Boolean("Hello"));
-console.log(Boolean([]));
-console.log(Boolean({}));
-```
-
-**Output:**
-```text
-false
-false
-true
-true
-true
-```
-
-> **Important:** Empty array `[]` এবং empty object `{}` truthy।
-
-#### Practical Example
-```javascript
-const username = "";
-
-if (username) {
-    console.log("Username exists");
-} else {
-    console.log("Username is empty");
-}
-```
-
-**Output:**
-```text
-Username is empty
-```
-
-#### Practice
-নিচের প্রতিটি value-এর Boolean conversion predict করো:
-```javascript
-Boolean("0");
-Boolean("false");
-Boolean([]);
-Boolean({});
-Boolean(null);
-Boolean(undefined);
-Boolean(" ");
-```
-
----
-
-### 32. Shallow Copy vs Deep Copy
-
-#### Shallow Copy
-Shallow copy creates a new outer object, but nested objects may still share references.
-
-#### Deep Copy
-Deep copy creates an independent copy of nested data as well.
-
-#### Shallow Copy Example
-```javascript
-const original = {
-    name: "Sakib",
-    address: {
-        city: "Dhaka"
-    }
-};
-
-const copy = { ...original };
-
-copy.name = "Rahim";
-copy.address.city = "Chittagong";
-
-console.log(original.name);
-console.log(original.address.city);
-```
-
-**Output:**
-```text
-Sakib
-Chittagong
-```
-
-কারণ nested `address` object-এর reference share হয়েছে।
-
-#### Deep Copy with `structuredClone()`
-```javascript
-const original = {
-    name: "Sakib",
-    address: {
-        city: "Dhaka"
-    }
-};
-
-const copy = structuredClone(original);
-
-copy.address.city = "Chittagong";
-
-console.log(original.address.city);
-console.log(copy.address.city);
-```
-
-**Output:**
-```text
-Dhaka
-Chittagong
-```
-
-#### Comparison
-| Shallow Copy | Deep Copy |
-| :--- | :--- |
-| Copies outer level | Copies nested structures |
-| Nested references may be shared | Nested data is independently copied |
-| Usually faster and simpler | May require more memory and processing |
-| Spread, `Object.assign` | `structuredClone` for supported values |
-
-> **Important:** `JSON.parse(JSON.stringify(value))` কিছু simple data-এর জন্য copy তৈরি করতে পারে, কিন্তু এটি সব JavaScript value preserve করে না। যেমন `undefined`, functions, symbols, special object types ইত্যাদির ক্ষেত্রে সমস্যা হতে পারে। `structuredClone()` ব্যবহার করার আগে মনে রাখতে হবে এটি functions এবং কিছু বিশেষ value clone করতে পারে না।
-
----
-
-## 04. Additional Advanced JavaScript Topics
-
-এই অংশের topic-গুলো ES6+ এবং Core Concepts-এর বাইরে আরও গভীর JavaScript knowledge তৈরি করবে।
-
----
-
-### 33. Higher-Order Functions
-
-#### English Explanation
-A higher-order function is a function that accepts another function as an argument, returns a function, or both.
-
-#### Example
-```javascript
-function calculate(a, b, operation) {
-    return operation(a, b);
-}
-
-function add(x, y) {
-    return x + y;
-}
-
-console.log(calculate(10, 20, add));
-```
-
-**Output:**
-```text
-30
-```
-
-#### Real-Life Use Cases
-- `map()`
-- `filter()`
-- `reduce()`
-- Event listeners
-- Reusable utility functions
-
----
-
-### 34. Callback Functions
-
-#### English Explanation
-A callback is a function passed to another function and invoked by that function.
-
-#### Example
-```javascript
-function greet(name, callback) {
-    console.log(`Hello ${name}`);
-
-    callback();
-}
-
-function sayBye() {
-    console.log("Goodbye!");
-}
-
-greet("Sakib", sayBye);
-```
-
-**Output:**
-```text
-Hello Sakib
-Goodbye!
-```
-
-#### Asynchronous Callback
-```javascript
-setTimeout(() => {
-    console.log("Task completed");
-}, 1000);
-```
-
-> **Important:** Callback নিজে asynchronous নয়। Callback synchronous বা asynchronous — দুইভাবেই ব্যবহার হতে পারে।
-
----
-
-### 35. First-Class Functions
-
-#### English Explanation
-JavaScript treats functions as first-class citizens. Functions can be assigned to variables, passed as arguments, and returned from other functions.
-
-#### Example
-```javascript
-const greet = function () {
-    return "Hello JavaScript";
-};
-
-console.log(greet());
-```
-
-**Output:**
-```text
-Hello JavaScript
-```
-
-#### Function as Argument
-```javascript
-function execute(fn) {
-    return fn();
-}
-
-console.log(execute(() => "Learning JS"));
-```
-
-**Output:**
-```text
-Learning JS
-```
-
----
-
-### 36. Pure Functions & Side Effects
-
-#### Pure Function
-A pure function:
-1. Returns the same output for the same input.
-2. Does not modify external state or produce observable side effects.
-
-#### Example
-```javascript
-function add(a, b) {
-    return a + b;
-}
-
-console.log(add(10, 20));
-```
-
-**Output:**
-```text
-30
-```
-
-#### Impure Function
-```javascript
-let total = 0;
-
-function addToTotal(value) {
-    total += value;
-    return total;
-}
-```
-
-এটি বাইরের `total` variable পরিবর্তন করছে।
-
-#### Side Effects
-- Modifying external variables
-- Updating the DOM
-- Writing to files
-- Sending network requests
-- Logging output
-
----
-
-### 37. Recursion
-
-#### English Explanation
-Recursion occurs when a function calls itself to solve a smaller version of a problem.
-
-#### Example: Factorial
-```javascript
-function factorial(n) {
-    if (n === 0 || n === 1) {
-        return 1;
-    }
-
-    return n * factorial(n - 1);
-}
-
-console.log(factorial(5));
-```
-
-**Output:**
-```text
-120
-```
-
-#### Important Parts
-- Base case
-- Recursive case
-
-Base case না থাকলে infinite recursion এবং stack overflow হতে পারে।
-
----
-
-### 38. IIFE
-
-#### English Explanation
-IIFE stands for Immediately Invoked Function Expression. It is a function expression that runs immediately after being defined.
-
-#### Example
-```javascript
-(function () {
-    console.log("IIFE executed");
-})();
-```
-
-**Output:**
-```text
-IIFE executed
-```
-
-#### Arrow IIFE
-```javascript
-(() => {
-    console.log("Arrow IIFE");
-})();
-```
-
-**Output:**
-```text
-Arrow IIFE
-```
-
-#### Use Cases
-- Creating a local scope
-- Avoiding global variable pollution
-- Running initialization code
-
-Modern JavaScript modules also provide their own scope.
-
----
-
-### 39. call(), apply(), bind()
-
-এই তিনটি method দিয়ে regular function-এর `this` value নির্ধারণ করা যায়।
-
-#### `call()`
-Arguments আলাদা আলাদা পাঠানো হয়।
+### 2. Case-Insensitive Comparison
 
 ```javascript
-function greet(city) {
-    console.log(`${this.name} lives in ${city}`);
-}
+const a = "JavaScript";
+const b = "javascript";
 
-const user = {
-    name: "Sakib"
-};
-
-greet.call(user, "Dhaka");
+console.log(a.toLowerCase() === b.toLowerCase());
 ```
 
-**Output:**
-```text
-Sakib lives in Dhaka
-```
+Output:
 
-#### `apply()`
-Arguments array হিসেবে পাঠানো হয়।
-
-```javascript
-greet.apply(user, ["Dhaka"]);
-```
-
-**Output:**
-```text
-Sakib lives in Dhaka
-```
-
-#### `bind()`
-নতুন function return করে, যেখানে `this` binding সেট করা থাকে।
-
-```javascript
-const newGreet = greet.bind(user, "Dhaka");
-
-newGreet();
-```
-
-**Output:**
-```text
-Sakib lives in Dhaka
-```
-
-#### Comparison
-| Method | Behavior |
-| :--- | :--- |
-| `call()` | Immediately invokes function |
-| `apply()` | Immediately invokes with argument list |
-| `bind()` | Returns a new bound function |
-
----
-
-### 40. Constructor Functions
-
-#### English Explanation
-Constructor functions are regular functions commonly used with `new` to create objects.
-
-#### Example
-```javascript
-function Student(name, department) {
-    this.name = name;
-    this.department = department;
-}
-
-const student1 = new Student("Sakib", "CSE");
-
-console.log(student1.name);
-console.log(student1.department);
-```
-
-**Output:**
-```text
-Sakib
-CSE
-```
-
-> **Important:** `new` ব্যবহার করলে:
-> 1. একটি নতুন object তৈরি হয়।
-> 2. নতুন object-এর prototype constructor-এর `prototype` property-এর সঙ্গে যুক্ত হয়।
-> 3. Constructor function নতুন object-কে `this` হিসেবে পায়।
-> 4. নতুন object return হয়, যদি constructor অন্য কোনো object explicitly return না করে।
-
----
-
-### 41. Classes & Constructors
-
-#### English Explanation
-Classes provide a cleaner syntax for creating objects and implementing inheritance in JavaScript.
-
-#### Example
-```javascript
-class Student {
-    constructor(name, department) {
-        this.name = name;
-        this.department = department;
-    }
-
-    introduce() {
-        return `I am ${this.name}, studying ${this.department}`;
-    }
-}
-
-const student = new Student("Sakib", "CSE");
-
-console.log(student.introduce());
-```
-
-**Output:**
-```text
-I am Sakib, studying CSE
-```
-
-#### Inheritance
-```javascript
-class Person {
-    constructor(name) {
-        this.name = name;
-    }
-
-    greet() {
-        console.log(`Hello ${this.name}`);
-    }
-}
-
-class Student extends Person {
-    study() {
-        console.log("Studying JavaScript");
-    }
-}
-
-const student = new Student("Sakib");
-
-student.greet();
-student.study();
-```
-
-**Output:**
-```text
-Hello Sakib
-Studying JavaScript
-```
-
----
-
-### 42. Static Methods
-
-#### English Explanation
-Static methods belong to the class itself rather than its instances.
-
-#### Example
-```javascript
-class MathHelper {
-    static add(a, b) {
-        return a + b;
-    }
-}
-
-console.log(MathHelper.add(10, 20));
-```
-
-**Output:**
-```text
-30
-```
-
-> **Important:** সাধারণভাবে static method class-এর মাধ্যমে call করা হয়, instance-এর মাধ্যমে নয়।
-
----
-
-### 43. Getters & Setters
-
-#### English Explanation
-Getters and setters allow controlled access to object properties.
-
-#### Example
-```javascript
-class User {
-    constructor(name) {
-        this._name = name;
-    }
-
-    get name() {
-        return this._name;
-    }
-
-    set name(value) {
-        this._name = value;
-    }
-}
-
-const user = new User("Sakib");
-
-console.log(user.name);
-
-user.name = "Rahim";
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Sakib
-Rahim
-```
-
-#### Use Cases
-- Data validation
-- Controlled property access
-- Computed properties
-
----
-
-### 44. Iterators & Iterables
-
-#### English Explanation
-An iterable is an object that provides an iterator through `Symbol.iterator`. An iterator is an object that produces values through a `next()` method.
-
-#### Example
-```javascript
-const numbers = [10, 20, 30];
-
-const iterator = numbers[Symbol.iterator]();
-
-console.log(iterator.next());
-console.log(iterator.next());
-console.log(iterator.next());
-console.log(iterator.next());
-```
-
-**Output:**
-```text
-{ value: 10, done: false }
-{ value: 20, done: false }
-{ value: 30, done: false }
-{ value: undefined, done: true }
-```
-
-#### Common Iterables
-- Array
-- String
-- Map
-- Set
-
----
-
-### 45. Generators
-
-#### English Explanation
-Generators are special functions that can pause and resume execution using `yield`.
-
-#### Example
-```javascript
-function* generateNumbers() {
-    yield 10;
-    yield 20;
-    yield 30;
-}
-
-const generator = generateNumbers();
-
-console.log(generator.next());
-console.log(generator.next());
-console.log(generator.next());
-console.log(generator.next());
-```
-
-**Output:**
-```text
-{ value: 10, done: false }
-{ value: 20, done: false }
-{ value: 30, done: false }
-{ value: undefined, done: true }
-```
-
-> **Important:** Generator function call করলে সরাসরি final value পাওয়া যায় না; একটি generator object পাওয়া যায়।
-
----
-
-### 46. Map & Set
-
-#### `Map`
-`Map` stores key-value pairs. Keys can be values of any type.
-
-```javascript
-const userRoles = new Map();
-
-userRoles.set("Sakib", "Admin");
-userRoles.set("Rahim", "Editor");
-
-console.log(userRoles.get("Sakib"));
-console.log(userRoles.size);
-```
-
-**Output:**
-```text
-Admin
-2
-```
-
-#### `Set`
-`Set` stores unique values.
-
-```javascript
-const numbers = new Set([10, 20, 20, 30]);
-
-console.log(numbers);
-console.log(numbers.size);
-```
-
-**Output:**
-```text
-Set(3) { 10, 20, 30 }
-3
-```
-
-#### Comparison
-| `Map` | `Set` |
-| :--- | :--- |
-| Stores key-value pairs | Stores unique values |
-| Keys can be any type | No separate keys |
-| `set()` adds/updates entries | `add()` adds values |
-| `get()` retrieves values | `has()` checks values |
-
----
-
-### 47. WeakMap & WeakSet
-
-#### `WeakMap`
-`WeakMap` stores key-value pairs where keys must be objects or non-registered symbols supported by the language specification. Object keys are weakly held.
-
-#### Example
-```javascript
-const weakMap = new WeakMap();
-
-const user = {};
-
-weakMap.set(user, {
-    role: "Admin"
-});
-
-console.log(weakMap.get(user));
-```
-
-**Output:**
-```text
-{ role: "Admin" }
-```
-#### `WeakSet`
-`WeakSet` stores weakly held object values.
-
-```javascript
-const weakSet = new WeakSet();
-
-const user = {};
-
-weakSet.add(user);
-
-console.log(weakSet.has(user));
-```
-
-**Output:**
 ```text
 true
 ```
 
-#### Important Differences
-- `WeakMap` এবং `WeakSet` iterable নয়। এদের `size` property নেই।
-- Object keys/values-এর weak references garbage collection-এর সঙ্গে কাজ করে।
-- এগুলো সাধারণত object-related metadata রাখার জন্য ব্যবহার করা হয়।
+### 3. Relational Comparison
 
----
-
-### 48. Promise Methods
-
-#### `Promise`
-`Promise` represents the eventual completion or failure of an asynchronous operation.
-
-#### Promise States
-1. Pending
-2. Fulfilled
-3. Rejected
-
-#### Example
 ```javascript
-const promise = new Promise((resolve, reject) => {
-    const success = true;
-
-    if (success) {
-        resolve("Task completed");
-    } else {
-        reject("Task failed");
-    }
-});
-
-promise
-    .then(result => console.log(result))
-    .catch(error => console.log(error))
-    .finally(() => console.log("Finished"));
+console.log("apple" < "banana");
+console.log("cat" > "apple");
 ```
 
-**Output:**
+Output:
+
 ```text
-Task completed
-Finished
-```
-
-#### `Promise.all()`
-সব Promise fulfill হলে result array দেয়। কোনো একটি reject হলে returned Promise reject হয়।
-
-```javascript
-Promise.all([
-    Promise.resolve(10),
-    Promise.resolve(20)
-]).then(console.log);
-```
-
-**Output:**
-```text
-[10, 20]
-```
-
-#### `Promise.allSettled()`
-সব Promise settle হওয়া পর্যন্ত অপেক্ষা করে।
-
-```javascript
-Promise.allSettled([
-    Promise.resolve("Success"),
-    Promise.reject("Error")
-]).then(console.log);
-```
-
-**Output:**
-প্রতিটি Promise-এর status এবং value/reason-সহ array।
-
-#### `Promise.race()`
-যে Promise আগে settle করে, তার result দেয়।
-
-#### `Promise.any()`
-প্রথম fulfilled Promise-এর result দেয়। সব reject হলে `AggregateError` reject করে।
-
-#### Comparison
-| Method | Behavior |
-| :--- | :--- |
-| `all()` | All fulfill required |
-| `allSettled()` | Waits for all to settle |
-| `race()` | First settled result |
-| `any()` | First fulfilled result |
-
----
-
-### 49. Microtask & Macrotask Queues
-
-#### English Explanation
-JavaScript runtimes schedule asynchronous callbacks using different task queues.
-
-#### Microtask Examples
-- Promise `.then()`, `.catch()`, `.finally()` call
-- `queueMicrotask()`
-- `MutationObserver` callbacks in browsers
-
-#### Task (Often Called Macrotask) Examples
-- `setTimeout()`
-- `setInterval()`
-- Browser event callbacks
-
-#### Example
-```javascript
-console.log("Start");
-
-setTimeout(() => {
-    console.log("Timeout");
-}, 0);
-
-Promise.resolve().then(() => {
-    console.log("Promise");
-});
-
-console.log("End");
-```
-
-**Output:**
-```text
-Start
-End
-Promise
-Timeout
-```
-
-#### Why?
-1. Synchronous code first executes.
-2. Microtasks are processed after the current task.
-3. Timer callback runs in a later task.
-
-> **Important:** এই ordering সাধারণ event-loop model-এর ভিত্তিতে বোঝানো হয়েছে। Browser এবং Node.js-এর কিছু scheduling detail আলাদা হতে পারে।
-
----
-
-### 50. Error Handling
-
-#### English Explanation
-Error handling allows programs to respond to unexpected situations without crashing unnecessarily.
-
-#### `try...catch`
-```javascript
-try {
-    const result = JSON.parse("{invalid json}");
-    console.log(result);
-} catch (error) {
-    console.log("Something went wrong");
-}
-```
-
-**Output:**
-```text
-Something went wrong
-```
-
-#### `finally`
-```javascript
-try {
-    console.log("Try block");
-} catch (error) {
-    console.log("Catch block");
-} finally {
-    console.log("Finally block");
-}
-```
-
-**Output:**
-```text
-Try block
-Finally block
-```
-#### `throw`
-```javascript
-function checkAge(age) {
-    if (age < 18) {
-        throw new Error("Not eligible");
-    }
-
-    return "Eligible";
-}
-
-try {
-    console.log(checkAge(16));
-} catch (error) {
-    console.log(error.message);
-}
-```
-
-**Output:**
-```text
-Not eligible
-```
-
-#### Custom Error
-```javascript
-class ValidationError extends Error {
-    constructor(message) {
-        super(message);
-        this.name = "ValidationError";
-    }
-}
-
-throw new ValidationError("Invalid input");
-```
-
-শেষের example-টি standalone execution-এ uncaught error তৈরি করবে; বাস্তব code-এ উপযুক্ত `try...catch` দিয়ে handle করতে হবে।
-
----
-
-### 51. Regular Expressions
-
-#### English Explanation
-Regular expressions are patterns used to search, match, and manipulate strings.
-
-#### Example
-```javascript
-const text = "JavaScript is powerful";
-
-const pattern = /JavaScript/;
-
-console.log(pattern.test(text));
-```
-
-**Output:**
-```text
+true
 true
 ```
 
-#### Common Patterns
-| Pattern | Meaning |
-| :--- | :--- |
+String relational comparison সাধারণত UTF-16 code unit-এর ক্রম অনুযায়ী হয়।
+
+### 4. localeCompare()
+
+Locale-aware String comparison-এর জন্য ব্যবহার হয়।
+
+```javascript
+console.log("apple".localeCompare("banana"));
+```
+
+Result:
+
+```text
+Negative number
+```
+
+সাধারণভাবে:
+
+- Negative → প্রথম String আগে।
+- Zero → সমান।
+- Positive → প্রথম String পরে।
+
+### Sorting Example
+
+```javascript
+const names = ["Zara", "apple", "Mina"];
+
+names.sort((a, b) => a.localeCompare(b));
+
+console.log(names);
+```
+
+Output:
+
+```text
+[ 'apple', 'Mina', 'Zara' ]
+```
+
+---
+
+## 37. Regular Expressions
+
+Regular Expression বা Regex হলো Text Pattern খুঁজে বের করার একটি Powerful Technique।
+
+### Syntax
+
+```javascript
+const pattern = /pattern/flags;
+```
+
+### Common Regex Symbols
+
+| Symbol | Meaning |
+|---|---|
 | `\d` | Digit |
 | `\w` | Word character |
 | `\s` | Whitespace |
+| `.` | Any character except line terminators by default |
+| `^` | Start |
+| `$` | End |
 | `+` | One or more |
 | `*` | Zero or more |
-| `^` | Start of string |
-| `$` | End of string |
-| `.` | Any character except line terminators by default |
+| `?` | Zero or one |
+| `{n}` | Exactly n times |
+| `[abc]` | a, b, or c |
+| `()` | Group |
+| `|` | OR |
 
-#### Example: Find Numbers
+### Common Flags
+
+| Flag | Meaning |
+|---|---|
+| `g` | Global |
+| `i` | Case-insensitive |
+| `m` | Multiline |
+| `s` | DotAll |
+| `u` | Unicode-aware |
+| `y` | Sticky |
+| `d` | Match indices |
+| `v` | Unicode sets mode |
+
+### Example 1 — Find Digits
+
 ```javascript
 const text = "My age is 22";
 
-console.log(text.match(/\d+/));
+console.log(text.match(/\d+/g));
 ```
 
-**Output:**
+Output:
+
 ```text
-["22"]
+[ '22' ]
 ```
 
-#### Example: Replace
+### Example 2 — Check Digits
+
 ```javascript
-const text = "Hello World";
+const number = "12345";
 
-console.log(text.replace(/World/, "JavaScript"));
+console.log(/^\d+$/.test(number));
 ```
 
-**Output:**
+Output:
+
 ```text
-Hello JavaScript
+true
+```
+
+### Example 3 — Remove Spaces
+
+```javascript
+const text = "JavaScript is awesome";
+
+console.log(text.replace(/\s/g, ""));
+```
+
+Output:
+
+```text
+JavaScriptisawesome
+```
+
+### Example 4 — Case-Insensitive Search
+
+```javascript
+const text = "JavaScript";
+
+console.log(/javascript/i.test(text));
+```
+
+Output:
+
+```text
+true
+```
+
+### Example 5 — Find All Matches
+
+```javascript
+const text = "I have 10 books and 20 pens";
+
+console.log(text.match(/\d+/g));
+```
+
+Output:
+
+```text
+[ '10', '20' ]
+```
+
+### Important Regex Methods
+
+```javascript
+text.match(regex);
+text.matchAll(regex);
+text.search(regex);
+text.replace(regex, replacement);
+text.split(regex);
+regex.test(text);
+regex.exec(text);
+```
+
+**Important:** Regex দিয়ে basic email বা phone format check করা যায়, কিন্তু complete real-world validation-এর জন্য আরও robust rules প্রয়োজন।
+
+---
+
+## 38. Advanced String Methods
+
+### 1. repeat()
+
+একটি String নির্দিষ্ট সংখ্যক বার repeat করে।
+
+```javascript
+console.log("JS ".repeat(3));
+```
+
+Output:
+
+```text
+JS JS JS
+```
+
+### 2. normalize()
+
+Unicode text-এর equivalent representation normalize করতে ব্যবহার হয়।
+
+```javascript
+const a = "\u00F1";
+const b = "n\u0303";
+
+console.log(a === b);
+
+console.log(
+    a.normalize("NFC") === b.normalize("NFC")
+);
+```
+
+Output:
+
+```text
+false
+true
+```
+
+### 3. String.raw()
+
+Template Literal-এর raw content return করে।
+
+```javascript
+console.log(String.raw`Hello\nWorld`);
+```
+
+Output:
+
+```text
+Hello\nWorld
+```
+
+### 4. isWellFormed()
+
+String-এ unpaired surrogate আছে কি না check করে।
+
+```javascript
+const text = "Hello";
+
+if (typeof text.isWellFormed === "function") {
+    console.log(text.isWellFormed());
+}
+```
+
+Output:
+
+```text
+true
+```
+
+### 5. toWellFormed()
+
+Unpaired surrogate থাকলে replacement character দিয়ে well-formed String তৈরি করে।
+
+```javascript
+const text = "Hello";
+
+if (typeof text.toWellFormed === "function") {
+    console.log(text.toWellFormed());
+}
+```
+
+Output:
+
+```text
+Hello
+```
+
+### 6. Intl.Segmenter
+
+Language-aware ভাবে Text-কে Word, Sentence বা Grapheme-এ ভাগ করতে পারে।
+
+```javascript
+const segmenter = new Intl.Segmenter("en", {
+    granularity: "word"
+});
+
+const text = "Hello JavaScript World";
+
+const words = [...segmenter.segment(text)];
+
+console.log(words.map(item => item.segment));
+```
+
+Output:
+
+```text
+[ 'Hello', ' ', 'JavaScript', ' ', 'World' ]
+```
+
+**Note:** Modern API ব্যবহার করার আগে target browser ও Node.js version support check করবে।
+
+---
+
+## 39. Unicode & Emoji
+
+JavaScript String UTF-16 encoding ব্যবহার করে।
+
+এ কারণে সব visible character-এর length এক হয় না।
+
+### Example
+
+```javascript
+console.log("A".length);
+console.log("😊".length);
+```
+
+Output:
+
+```text
+1
+2
+```
+
+### Spread Operator
+
+```javascript
+const emoji = "😊";
+
+console.log([...emoji].length);
+```
+
+Output:
+
+```text
+1
+```
+
+### Difference
+
+| Technique | কী গণনা করে |
+|---|---|
+| `text.length` | UTF-16 code units |
+| `[...text].length` | Unicode code points |
+| `Intl.Segmenter` | Grapheme clusters, অর্থাৎ ব্যবহারকারীর চোখে দেখা character-এর কাছাকাছি unit |
+
+**Important:** `[...text]` সাধারণ emoji-এর ক্ষেত্রে সাহায্য করে, কিন্তু সব complex emoji sequence বা combined character-এর জন্য যথেষ্ট নয়। সেখানে `Intl.Segmenter` ব্যবহার করা ভালো।
+
+---
+
+# 11. STRING PROBLEM SOLVING
+
+## 40. 20 String Coding Problems
+
+নিচের Problem-গুলো নিজে solve করার চেষ্টা করবে। তারপর Solution দেখবে।
+
+---
+
+### Problem 01 — Reverse a String
+
+**Question:** একটি String reverse করো।
+
+```javascript
+function reverseString(text) {
+    return [...text].reverse().join("");
+}
+
+console.log(reverseString("hello"));
+```
+
+Output:
+
+```text
+olleh
 ```
 
 ---
 
-### 52. Symbols
+### Problem 02 — Check Palindrome
 
-#### English Explanation
-`Symbol` is a primitive data type used to create unique values, often used as object property keys.
+**Question:** String সামনে ও পেছন থেকে একই কি না check করো।
 
-#### Example
 ```javascript
-const id1 = Symbol("id");
-const id2 = Symbol("id");
+function isPalindrome(text) {
+    const clean = text.toLowerCase();
 
-console.log(id1 === id2);
+    return clean === [...clean].reverse().join("");
+}
+
+console.log(isPalindrome("madam"));
+console.log(isPalindrome("hello"));
 ```
 
-**Output:**
+Output:
+
+```text
+true
+false
+```
+
+---
+
+### Problem 03 — Count Vowels
+
+**Question:** String-এ কতগুলো Vowel আছে?
+
+```javascript
+function countVowels(text) {
+    const matches = text.match(/[aeiou]/gi);
+
+    return matches ? matches.length : 0;
+}
+
+console.log(countVowels("JavaScript"));
+```
+
+Output:
+
+```text
+3
+```
+
+---
+
+### Problem 04 — Count Characters
+
+```javascript
+function countCharacters(text) {
+    return [...text].length;
+}
+
+console.log(countCharacters("JavaScript"));
+```
+
+Output:
+
+```text
+10
+```
+
+---
+
+### Problem 05 — Capitalize First Letter
+
+```javascript
+function capitalize(text) {
+    if (!text) return text;
+
+    return text[0].toUpperCase() + text.slice(1);
+}
+
+console.log(capitalize("javascript"));
+```
+
+Output:
+
+```text
+Javascript
+```
+
+---
+
+### Problem 06 — Capitalize Every Word
+
+```javascript
+function titleCase(text) {
+    return text
+        .toLowerCase()
+        .replace(/\b[a-z]/g, char => char.toUpperCase());
+}
+
+console.log(titleCase("learn javascript daily"));
+```
+
+Output:
+
+```text
+Learn Javascript Daily
+```
+
+---
+
+### Problem 07 — Remove All Spaces
+
+```javascript
+function removeSpaces(text) {
+    return text.replace(/\s+/g, "");
+}
+
+console.log(removeSpaces("JavaScript is awesome"));
+```
+
+Output:
+
+```text
+JavaScriptisawesome
+```
+
+---
+
+### Problem 08 — Count Words
+
+```javascript
+function countWords(text) {
+    const clean = text.trim();
+
+    if (!clean) return 0;
+
+    return clean.split(/\s+/).length;
+}
+
+console.log(countWords("I love JavaScript"));
+```
+
+Output:
+
+```text
+3
+```
+
+---
+
+### Problem 09 — Find Longest Word
+
+```javascript
+function longestWord(sentence) {
+    const words = sentence.trim().split(/\s+/);
+
+    return words.reduce((longest, word) => {
+        return word.length > longest.length ? word : longest;
+    }, "");
+}
+
+console.log(longestWord("I love JavaScript programming"));
+```
+
+Output:
+
+```text
+programming
+```
+
+---
+
+### Problem 10 — Remove Duplicate Characters
+
+```javascript
+function removeDuplicates(text) {
+    return [...new Set(text)].join("");
+}
+
+console.log(removeDuplicates("banana"));
+```
+
+Output:
+
+```text
+ban
+```
+
+---
+
+### Problem 11 — Character Frequency
+
+```javascript
+function characterFrequency(text) {
+    const result = {};
+
+    for (const char of text) {
+        result[char] = (result[char] || 0) + 1;
+    }
+
+    return result;
+}
+
+console.log(characterFrequency("hello"));
+```
+
+Output:
+
+```text
+{ h: 1, e: 1, l: 2, o: 1 }
+```
+
+---
+
+### Problem 12 — Check Anagram
+
+**Question:** দুটি String-এর Character একই সংখ্যায় আছে কি না check করো।
+
+```javascript
+function isAnagram(a, b) {
+    const normalize = text =>
+        text.toLowerCase()
+            .replace(/\s/g, "")
+            .split("")
+            .sort()
+            .join("");
+
+    return normalize(a) === normalize(b);
+}
+
+console.log(isAnagram("listen", "silent"));
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+### Problem 13 — First Non-Repeating Character
+
+```javascript
+function firstUniqueCharacter(text) {
+    const frequency = new Map();
+
+    for (const char of text) {
+        frequency.set(
+            char,
+            (frequency.get(char) || 0) + 1
+        );
+    }
+
+    for (const char of text) {
+        if (frequency.get(char) === 1) {
+            return char;
+        }
+    }
+
+    return null;
+}
+
+console.log(firstUniqueCharacter("aabbcdd"));
+```
+
+Output:
+
+```text
+c
+```
+
+---
+
+### Problem 14 — Count Specific Character
+
+```javascript
+function countCharacter(text, target) {
+    let count = 0;
+
+    for (const char of text) {
+        if (char === target) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+console.log(countCharacter("banana", "a"));
+```
+
+Output:
+
+```text
+3
+```
+
+---
+
+### Problem 15 — Replace Vowels
+
+```javascript
+function replaceVowels(text) {
+    return text.replace(/[aeiou]/gi, "*");
+}
+
+console.log(replaceVowels("javascript"));
+```
+
+Output:
+
+```text
+j*v*scr*pt
+```
+
+---
+
+### Problem 16 — Check URL Prefix
+
+```javascript
+function isSecureURL(url) {
+    return url.startsWith("https://");
+}
+
+console.log(isSecureURL("https://example.com"));
+console.log(isSecureURL("http://example.com"));
+```
+
+Output:
+
+```text
+true
+false
+```
+
+---
+
+### Problem 17 — Extract Numbers
+
+```javascript
+function extractNumbers(text) {
+    return text.match(/\d+/g) || [];
+}
+
+console.log(extractNumbers("A12 B7 C300"));
+```
+
+Output:
+
+```text
+[ '12', '7', '300' ]
+```
+
+---
+
+### Problem 18 — Convert to Kebab Case
+
+```javascript
+function kebabCase(text) {
+    return text
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "-");
+}
+
+console.log(kebabCase("JavaScript String Methods"));
+```
+
+Output:
+
+```text
+javascript-string-methods
+```
+
+---
+
+### Problem 19 — Check String Rotation
+
+```javascript
+function isRotation(a, b) {
+    return (
+        a.length === b.length &&
+        (a + a).includes(b)
+    );
+}
+
+console.log(isRotation("abcd", "cdab"));
+console.log(isRotation("abcd", "acbd"));
+```
+
+Output:
+
+```text
+true
+false
+```
+
+---
+
+### Problem 20 — Most Frequent Character
+
+```javascript
+function mostFrequentCharacter(text) {
+    const frequency = new Map();
+
+    for (const char of text) {
+        frequency.set(
+            char,
+            (frequency.get(char) || 0) + 1
+        );
+    }
+
+    let maxCount = 0;
+    let result = null;
+
+    for (const [char, count] of frequency) {
+        if (count > maxCount) {
+            maxCount = count;
+            result = char;
+        }
+    }
+
+    return result;
+}
+
+console.log(mostFrequentCharacter("success"));
+```
+
+Output:
+
+```text
+s
+```
+
+---
+
+# 12. INTERVIEW PREPARATION
+
+## 41. Important Interview Questions
+
+### Basic Questions
+
+**Q1. What is a String in JavaScript?**
+
+Answer: A String is a primitive data type used to represent text.
+
+**Q2. Is String a primitive or reference type?**
+
+Answer: String is a primitive data type.
+
+**Q3. Are JavaScript Strings mutable?**
+
+Answer: No. JavaScript Strings are immutable.
+
+**Q4. What does `typeof "hello"` return?**
+
+Answer: `"string"`.
+
+**Q5. What are the three ways to create a String?**
+
+Answer:
+- Single Quotes
+- Double Quotes
+- Backticks
+
+### Method-Based Questions
+
+**Q6. What is the difference between `slice()` and `substring()`?**
+
+Answer: `slice()` supports negative indexes, while `substring()` treats negative values as zero and swaps reversed arguments.
+
+**Q7. What does `includes()` return?**
+
+Answer: Boolean (`true` or `false`).
+
+**Q8. What does `indexOf()` return if no match is found?**
+
+Answer: `-1`.
+
+**Q9. What is the difference between `replace()` and `replaceAll()`?**
+
+Answer: With a string search value, `replace()` replaces the first occurrence, while `replaceAll()` replaces all occurrences.
+
+**Q10. What does `split()` return?**
+
+Answer: An Array.
+
+**Q11. What does `trim()` do?**
+
+Answer: Removes whitespace from both ends of a String.
+
+**Q12. What is `padStart()` used for?**
+
+Answer: Adds characters at the beginning until the target length is reached.
+
+### Advanced Questions
+
+**Q13. Why does `"😊".length` return 2?**
+
+Answer: Because the emoji is represented by two UTF-16 code units.
+
+**Q14. Does `toUpperCase()` modify the original String?**
+
+Answer: No. It returns a new String.
+
+**Q15. What is a Template Literal?**
+
+Answer: A backtick-delimited String that supports interpolation and multiline text.
+
+**Q16. What is Regular Expression?**
+
+Answer: A pattern used to search, match, validate, or replace text.
+
+**Q17. What is the purpose of `localeCompare()`?**
+
+Answer: Locale-aware String comparison and sorting.
+
+**Q18. What is the difference between `charCodeAt()` and `codePointAt()`?**
+
+Answer: `charCodeAt()` returns a UTF-16 code unit, while `codePointAt()` returns a Unicode code point.
+
+**Q19. What is the difference between `String()` and `toString()`?**
+
+Answer: Both can convert values to strings, but `String()` also handles `null` and `undefined`.
+
+**Q20. What is the difference between `at()` and bracket notation?**
+
+Answer: `at()` supports negative indexes, while bracket notation does not.
+
+---
+
+## 42. Common Mistakes
+
+### Mistake 01 — Confusing String and Number
+
+```javascript
+console.log("5" + 2);
+```
+
+Output:
+
+```text
+52
+```
+
+কারণ `"5"` একটি String।
+
+### Mistake 02 — Calling length as a Method
+
+Wrong:
+
+```javascript
+const text = "Hello";
+
+console.log(text.length());
+```
+
+Correct:
+
+```javascript
+console.log(text.length);
+```
+
+### Mistake 03 — Forgetting Immutability
+
+```javascript
+let text = "hello";
+
+text.toUpperCase();
+
+console.log(text);
+```
+
+Output:
+
+```text
+hello
+```
+
+Correct:
+
+```javascript
+text = text.toUpperCase();
+
+console.log(text);
+```
+
+Output:
+
+```text
+HELLO
+```
+
+### Mistake 04 — Confusing split() and join()
+
+```javascript
+const text = "HTML CSS JS";
+
+const result = text.split(" ");
+
+console.log(result);
+```
+
+Output:
+
+```text
+[ 'HTML', 'CSS', 'JS' ]
+```
+
+`split()` String-কে Array বানায়।
+
+`join()` Array-কে String বানায়।
+
+### Mistake 05 — Case-Sensitive Searching
+
+```javascript
+const text = "JavaScript";
+
+console.log(text.includes("javascript"));
+```
+
+Output:
+
 ```text
 false
 ```
 
-#### Symbol as Object Key
+কারণ JavaScript String searching case-sensitive।
+
+### Mistake 06 — Forgetting End Index Exclusion
+
 ```javascript
-const id = Symbol("userId");
+const text = "JavaScript";
 
-const user = {
-    name: "Sakib",
-    [id]: 101
-};
-
-console.log(user[id]);
+console.log(text.slice(0, 4));
 ```
 
-**Output:**
+Output:
+
 ```text
-101
+Java
 ```
 
-> **Important:** একই description দিয়ে `Symbol` তৈরি করলেও প্রতিটি `Symbol` unique হয়।
+Index `4` include হয়নি।
 
 ---
 
-### 53. BigInt
+## 43. Final Revision Checklist
 
-#### English Explanation
-`BigInt` represents integers larger than the maximum safe integer supported by the `Number` type.
+### String Fundamentals
+- [ ] What is String?
+- [ ] String Creation
+- [ ] String Data Type
+- [ ] Escape Characters
+- [ ] String Conversion
 
-#### Example
-```javascript
-const bigNumber = 9007199254740993n;
+### Character Access
+- [ ] length
+- [ ] Indexing
+- [ ] at()
+- [ ] charAt()
+- [ ] charCodeAt()
+- [ ] codePointAt()
 
-console.log(bigNumber);
-console.log(typeof bigNumber);
-```
+### Searching
+- [ ] includes()
+- [ ] indexOf()
+- [ ] lastIndexOf()
+- [ ] startsWith()
+- [ ] endsWith()
 
-**Output:**
-```text
-9007199254740993n
-bigint
-```
+### Extraction
+- [ ] slice()
+- [ ] substring()
+- [ ] slice vs substring
 
-#### Calculation
-```javascript
-const a = 100n;
-const b = 200n;
+### Modification
+- [ ] replace()
+- [ ] replaceAll()
+- [ ] concat()
 
-console.log(a + b);
-```
+### Formatting
+- [ ] toUpperCase()
+- [ ] toLowerCase()
+- [ ] trim()
+- [ ] trimStart()
+- [ ] trimEnd()
+- [ ] padStart()
+- [ ] padEnd()
 
-**Output:**
-```text
-300n
-```
+### Advanced
+- [ ] split()
+- [ ] join()
+- [ ] Template Literals
+- [ ] String Immutability
+- [ ] String Comparison
+- [ ] Regular Expressions
+- [ ] Unicode
+- [ ] normalize()
+- [ ] repeat()
+- [ ] Intl.Segmenter
 
-> **Important:** `BigInt` এবং `Number` সরাসরি arithmetic operation-এ mix করা যায় না।
-
-```javascript
-// 10n + 5; // TypeError
-
-console.log(10n + BigInt(5));
-```
-
-**Output:**
-```text
-15n
-```
-
----
-
-### 54. Object Property Descriptors
-
-#### English Explanation
-Property descriptors define the behavior of object properties.
-
-#### Example
-```javascript
-const user = {
-    name: "Sakib"
-};
-
-console.log(Object.getOwnPropertyDescriptor(user, "name"));
-```
-
-A normal object property created using an object literal typically has:
-- `writable`: `true`
-- `enumerable`: `true`
-- `configurable`: `true`
-
-#### Define Property
-```javascript
-const user = {};
-
-Object.defineProperty(user, "name", {
-    value: "Sakib",
-    writable: false,
-    enumerable: true,
-    configurable: false
-});
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Sakib
-```
-
-#### Important
-- `writable`: value change করা যাবে কি না।
-- `enumerable`: সাধারণ enumeration-এ property দেখা যাবে কি না।
-- `configurable`: property delete বা descriptor change করা যাবে কি না।
+### Problem Solving
+- [ ] Reverse String
+- [ ] Palindrome
+- [ ] Count Vowels
+- [ ] Character Frequency
+- [ ] Anagram
+- [ ] Remove Duplicates
+- [ ] First Unique Character
+- [ ] Most Frequent Character
 
 ---
 
-### 55. Object.freeze() & Object.seal()
+# 🎯 Final Learning Goal
 
-#### `Object.freeze()`
-Object-এর existing properties-এর value পরিবর্তন, property add বা delete করা যায় না।
+By completing this chapter, you should be able to:
 
-```javascript
-const user = {
-    name: "Sakib"
-};
+1. Understand JavaScript Strings deeply.
+2. Use built-in String methods confidently.
+3. Manipulate and format text.
+4. Understand String immutability.
+5. Work with Regular Expressions.
+6. Handle common Unicode scenarios.
+7. Solve String-related coding problems.
+8. Answer JavaScript String interview questions.
 
-Object.freeze(user);
+> **Remember:** Don't just memorize methods. Understand how they work, practice their use cases, and learn to solve problems independently.
 
-user.name = "Rahim";
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Sakib
-```
-
-#### `Object.seal()`
-Existing properties-এর value পরিবর্তন করা যায়, কিন্তু property add বা delete করা যায় না।
-
-```javascript
-const user = {
-    name: "Sakib"
-};
-
-Object.seal(user);
-
-user.name = "Rahim";
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Rahim
-```
-
-#### Comparison
-| `freeze()` | `seal()` |
-| :--- | :--- |
-| Cannot add properties | Cannot add properties |
-| Cannot delete properties | Cannot delete properties |
-| Cannot modify existing values | Can modify writable existing values |
-| Prevents extensions | Prevents extensions |
-
-> **Important:** দুটিই shallow operation। Nested objects automatically frozen বা sealed হয় না।
+**Keep Learning. Keep Practicing. Keep Building. 🚀**
 
 ---
 
-### 56. JSON Serialization
-
-#### English Explanation
-JSON (JavaScript Object Notation) is a text format used to exchange structured data.
-
-#### `JSON.stringify()`
-JavaScript value-কে JSON string-এ convert করে।
-
-```javascript
-const user = {
-    name: "Sakib",
-    age: 22
-};
-
-const jsonData = JSON.stringify(user);
-
-console.log(jsonData);
-```
-
-**Output:**
-```text
-{"name":"Sakib","age":22}
-```
-
-#### `JSON.parse()`
-JSON string-কে JavaScript value-তে convert করে।
-
-```javascript
-const jsonData = '{"name":"Sakib","age":22}';
-
-const user = JSON.parse(jsonData);
-
-console.log(user.name);
-```
-
-**Output:**
-```text
-Sakib
-```
-
-> **Important:** JSON-এ JavaScript-এর সব value সরাসরি represent করা যায় না। যেমন `function`, `Symbol`, এবং `undefined` JSON format-এর supported values নয়।
----
-
-### 57. Memory Management
-
-#### English Explanation
-Memory management is the process of allocating, using, and releasing memory during program execution.
-
-#### Main Stages
-1. Allocate memory.
-2. Use allocated memory.
-3. Release memory when no longer needed.
-
-#### Example
-```javascript
-let user = {
-    name: "Sakib",
-    age: 22
-};
-
-user = null;
-```
-
-যদি object-এর আর কোনো reachable reference না থাকে, garbage collector ভবিষ্যতে memory reclaim করতে পারে।
-
-#### Common Memory Leak Sources
-- Unnecessary global references
-- Event listeners not removed when no longer needed
-- Timers left running
-- Unintentionally retained DOM elements
-- Large objects retained by closures
-
-#### Best Practices
-- Unused references clear করো।
-- প্রয়োজন না হলে timers বন্ধ করো এবং event listeners cleanup করো।
-- অপ্রয়োজনীয় global variables এড়িয়ে চলো এবং বড় data structure ব্যবহারের পর প্রয়োজনীয় cleanup করো।
+**JavaScript Mastery — Phase 05 Complete Note**  
+[⬅ Back to JavaScript Mastery](../README.md)
