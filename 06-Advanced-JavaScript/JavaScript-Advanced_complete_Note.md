@@ -2548,3 +2548,189 @@ console.log(weakMap.get(user));
 ```text
 { role: "Admin" }
 ```
+#### `WeakSet`
+`WeakSet` stores weakly held object values.
+
+```javascript
+const weakSet = new WeakSet();
+
+const user = {};
+
+weakSet.add(user);
+
+console.log(weakSet.has(user));
+```
+
+**Output:**
+```text
+true
+```
+
+#### Important Differences
+- `WeakMap` এবং `WeakSet` iterable নয়। এদের `size` property নেই।
+- Object keys/values-এর weak references garbage collection-এর সঙ্গে কাজ করে।
+- এগুলো সাধারণত object-related metadata রাখার জন্য ব্যবহার করা হয়।
+
+---
+
+### 48. Promise Methods
+
+#### `Promise`
+`Promise` represents the eventual completion or failure of an asynchronous operation.
+
+#### Promise States
+1. Pending
+2. Fulfilled
+3. Rejected
+
+#### Example
+```javascript
+const promise = new Promise((resolve, reject) => {
+    const success = true;
+
+    if (success) {
+        resolve("Task completed");
+    } else {
+        reject("Task failed");
+    }
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error))
+    .finally(() => console.log("Finished"));
+```
+
+**Output:**
+```text
+Task completed
+Finished
+```
+
+#### `Promise.all()`
+সব Promise fulfill হলে result array দেয়। কোনো একটি reject হলে returned Promise reject হয়।
+
+```javascript
+Promise.all([
+    Promise.resolve(10),
+    Promise.resolve(20)
+]).then(console.log);
+```
+
+**Output:**
+```text
+[10, 20]
+```
+
+#### `Promise.allSettled()`
+সব Promise settle হওয়া পর্যন্ত অপেক্ষা করে।
+
+```javascript
+Promise.allSettled([
+    Promise.resolve("Success"),
+    Promise.reject("Error")
+]).then(console.log);
+```
+
+**Output:**
+প্রতিটি Promise-এর status এবং value/reason-সহ array।
+
+#### `Promise.race()`
+যে Promise আগে settle করে, তার result দেয়।
+
+#### `Promise.any()`
+প্রথম fulfilled Promise-এর result দেয়। সব reject হলে `AggregateError` reject করে।
+
+#### Comparison
+| Method | Behavior |
+| :--- | :--- |
+| `all()` | All fulfill required |
+| `allSettled()` | Waits for all to settle |
+| `race()` | First settled result |
+| `any()` | First fulfilled result |
+
+---
+
+### 49. Microtask & Macrotask Queues
+
+#### English Explanation
+JavaScript runtimes schedule asynchronous callbacks using different task queues.
+
+#### Microtask Examples
+- Promise `.then()`, `.catch()`, `.finally()` call
+- `queueMicrotask()`
+- `MutationObserver` callbacks in browsers
+
+#### Task (Often Called Macrotask) Examples
+- `setTimeout()`
+- `setInterval()`
+- Browser event callbacks
+
+#### Example
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timeout");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("Promise");
+});
+
+console.log("End");
+```
+
+**Output:**
+```text
+Start
+End
+Promise
+Timeout
+```
+
+#### Why?
+1. Synchronous code first executes.
+2. Microtasks are processed after the current task.
+3. Timer callback runs in a later task.
+
+> **Important:** এই ordering সাধারণ event-loop model-এর ভিত্তিতে বোঝানো হয়েছে। Browser এবং Node.js-এর কিছু scheduling detail আলাদা হতে পারে।
+
+---
+
+### 50. Error Handling
+
+#### English Explanation
+Error handling allows programs to respond to unexpected situations without crashing unnecessarily.
+
+#### `try...catch`
+```javascript
+try {
+    const result = JSON.parse("{invalid json}");
+    console.log(result);
+} catch (error) {
+    console.log("Something went wrong");
+}
+```
+
+**Output:**
+```text
+Something went wrong
+```
+
+#### `finally`
+```javascript
+try {
+    console.log("Try block");
+} catch (error) {
+    console.log("Catch block");
+} finally {
+    console.log("Finally block");
+}
+```
+
+**Output:**
+```text
+Try block
+Finally block
+```
