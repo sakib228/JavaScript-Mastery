@@ -602,3 +602,146 @@ Hidden Text
 ```
 
 > **Note:** The exact whitespace and line breaks depend on the HTML structure and browser.
+---
+
+### value
+
+#### English Explanation
+The `value` property gets or sets the current value of form elements such as `input`, `textarea`, and `select`.
+
+#### সহজ বাংলা Explanation
+Input field বা form থেকে user যা লিখেছে তা পাওয়ার জন্য `value` ব্যবহার করা হয়।
+
+#### HTML
+```html
+<input type="text" id="username" value="Sakib">
+
+<button id="btn">Get Value</button>
+```
+
+#### JavaScript
+```javascript
+const input = document.getElementById("username");
+
+console.log(input.value);
+
+input.value = "JavaScript Learner";
+
+console.log(input.value);
+```
+
+#### Expected Output
+```text
+Sakib
+JavaScript Learner
+```
+
+#### Real-Life Example
+```html
+<input type="text" id="name" placeholder="Enter your name">
+
+<button id="submit">Submit</button>
+
+<p id="result"></p>
+```
+
+```javascript
+const nameInput = document.getElementById("name");
+const button = document.getElementById("submit");
+const result = document.getElementById("result");
+
+button.addEventListener("click", function () {
+    result.textContent = nameInput.value;
+});
+```
+
+#### Expected Behavior
+- **User input:** `Sakib`
+- **Displayed result:** `Sakib`
+
+#### Important Points
+- `value` is commonly used with form controls.
+- `innerText` is used for rendered text content.
+- `textContent` is used for text content.
+- `innerHTML` is used for HTML markup.
+
+---
+
+### Content Properties Comparison
+
+| Property | Main Purpose |
+| :--- | :--- |
+| `innerText` | Get/set rendered text |
+| `textContent` | Get/set text content |
+| `innerHTML` | Get/set HTML markup |
+| `value` | Get/set form control value |
+
+---
+
+## 04. Working with HTML Attributes
+
+### getAttribute()
+
+#### English Explanation
+`getAttribute()` returns the value of a specified HTML attribute.
+
+#### সহজ বাংলা Explanation
+কোনো HTML element-এর attribute-এর value বের করতে `getAttribute()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+element.getAttribute("attributeName");
+```
+
+#### HTML
+```html
+<a id="link" href="[https://example.com](https://example.com)">Visit Website</a>
+```
+
+#### JavaScript
+```javascript
+const link = document.getElementById("link");
+
+console.log(link.getAttribute("href"));
+console.log(link.getAttribute("id"));
+```
+
+#### Expected Output
+```text
+[https://example.com](https://example.com)
+link
+```
+
+#### Important Points
+- Returns the attribute value as a string.
+- Returns `null` if the attribute does not exist.
+- Reads the attribute specified in HTML.
+
+---
+
+### setAttribute()
+
+#### English Explanation
+`setAttribute()` adds a new attribute or changes the value of an existing attribute.
+
+#### সহজ বাংলা Explanation
+কোনো HTML element-এর attribute তৈরি করতে বা আগের attribute-এর value পরিবর্তন করতে `setAttribute()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+element.setAttribute("attributeName", "value");
+```
+
+#### HTML
+```html
+<img id="image" src="old-image.jpg" alt="Old Image">
+```
+
+#### JavaScript
+```javascript
+const image = document.getElementById("image");
+
+image.setAttribute("src", "new-image.jpg");
+
+image.setAttribute("alt", "New Image");
+```
