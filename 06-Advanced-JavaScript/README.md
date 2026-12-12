@@ -1,4 +1,4 @@
-# 🚀 07 — Advanced JavaScript
+# 🚀 Advanced JavaScript
 
 > Master modern JavaScript, understand how JavaScript works internally, and build a strong foundation for professional JavaScript development.
 
