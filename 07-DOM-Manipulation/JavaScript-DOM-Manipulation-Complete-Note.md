@@ -160,3 +160,294 @@ Document
 - **Child:** An element inside another element.
 - **Sibling:** Elements that share the same parent.
 - **Descendant:** Any element nested inside another element.
+---
+
+### 01.03 How DOM Works
+
+#### Step-by-Step Process
+1. Browser loads the HTML document.
+2. Browser parses HTML.
+3. Browser creates the DOM Tree.
+4. JavaScript accesses the DOM using `document`.
+5. JavaScript modifies elements.
+6. Browser updates the displayed page when necessary.
+
+#### Example
+```html
+<h1 id="heading">Old Text</h1>
+
+<script>
+    const heading = document.getElementById("heading");
+
+    heading.innerText = "New Text";
+</script>
+```
+
+#### Output
+```text
+New Text
+```
+
+> **Important:** JavaScript DOM manipulation works in the browser environment. It is not automatically available in a normal Node.js environment.
+
+---
+
+## 02. Selecting HTML Elements
+
+JavaScript provides different methods to select HTML elements.
+
+### getElementById()
+
+#### English Explanation
+`getElementById()` selects an HTML element using its unique ID.
+
+#### সহজ বাংলা Explanation
+HTML element-এর ID দিয়ে কোনো element খুঁজে বের করতে `getElementById()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+document.getElementById("elementId");
+```
+
+#### HTML
+```html
+<h1 id="title">Hello World</h1>
+```
+
+#### JavaScript
+```javascript
+const heading = document.getElementById("title");
+
+console.log(heading);
+console.log(heading.innerText);
+```
+
+#### Expected Output
+```text
+<h1 id="title">Hello World</h1>
+Hello World
+```
+
+#### Important Points
+- ID সাধারণত একটি page-এ unique হওয়া উচিত। Element না পেলে `null` return করে।
+- এটি একটি single element return করে।
+
+#### Real-Life Use Case
+একটি website-এর main heading পরিবর্তন করা।
+
+---
+
+### getElementsByClassName()
+
+#### English Explanation
+`getElementsByClassName()` selects all elements that have a specific class name. It returns a live `HTMLCollection`.
+
+#### সহজ বাংলা Explanation
+একই class থাকা একাধিক HTML element select করতে এই method ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+document.getElementsByClassName("className");
+```
+
+#### HTML
+```html
+<p class="text">First Paragraph</p>
+<p class="text">Second Paragraph</p>
+<p class="text">Third Paragraph</p>
+```
+
+#### JavaScript
+```javascript
+const paragraphs = document.getElementsByClassName("text");
+
+console.log(paragraphs);
+console.log(paragraphs[0].innerText);
+console.log(paragraphs[1].innerText);
+```
+
+#### Expected Output
+```text
+HTMLCollection(3)
+First Paragraph
+Second Paragraph
+```
+
+#### Loop Example
+```javascript
+const paragraphs = document.getElementsByClassName("text");
+
+for (let i = 0; i < paragraphs.length; i++) {
+    console.log(paragraphs[i].innerText);
+}
+```
+
+#### Expected Output
+```text
+First Paragraph
+Second Paragraph
+Third Paragraph
+```
+
+#### Important Points
+- Returns an `HTMLCollection`.
+- It is a live collection.
+- Index starts from `0`.
+- Directly supports `for` loop.
+- Does not directly support `forEach()`.
+
+---
+
+### getElementsByTagName()
+
+#### English Explanation
+`getElementsByTagName()` selects all elements with a specific HTML tag name. It returns a live `HTMLCollection`.
+
+#### সহজ বাংলা Explanation
+HTML tag-এর নাম ব্যবহার করে একই ধরনের সব element select করা যায়।
+
+#### Syntax
+```javascript
+document.getElementsByTagName("tagName");
+```
+
+#### HTML
+```html
+<h2>Heading One</h2>
+<h2>Heading Two</h2>
+<p>Paragraph One</p>
+<p>Paragraph Two</p>
+```
+
+#### JavaScript
+```javascript
+const headings = document.getElementsByTagName("h2");
+
+console.log(headings.length);
+console.log(headings[0].innerText);
+console.log(headings[1].innerText);
+```
+
+#### Expected Output
+```text
+2
+Heading One
+Heading Two
+```
+
+#### Loop Example
+```javascript
+const paragraphs = document.getElementsByTagName("p");
+
+for (let i = 0; i < paragraphs.length; i++) {
+    console.log(paragraphs[i].innerText);
+}
+```
+
+---
+
+### querySelector()
+
+#### English Explanation
+`querySelector()` selects the first element that matches a CSS selector.
+
+#### সহজ বাংলা Explanation
+CSS selector ব্যবহার করে HTML element select করার জন্য `querySelector()` ব্যবহার করা হয়। এটি matching elements-এর মধ্যে শুধু প্রথম element return করে।
+
+#### Syntax
+```javascript
+document.querySelector("CSS Selector");
+```
+
+#### HTML
+```html
+<h1 id="title">Main Heading</h1>
+
+<p class="description">First Paragraph</p>
+<p class="description">Second Paragraph</p>
+```
+
+#### JavaScript
+```javascript
+const heading = document.querySelector("#title");
+
+const paragraph = document.querySelector(".description");
+
+console.log(heading.innerText);
+console.log(paragraph.innerText);
+```
+
+#### Expected Output
+```text
+Main Heading
+First Paragraph
+```
+
+#### Different CSS Selectors
+
+| Selector | Meaning |
+| :--- | :--- |
+| `#title` | Select by ID |
+| `.box` | Select by Class |
+| `p` | Select by Tag |
+| `div p` | Select `p` inside `div` |
+| `div > p` | Select direct child `p` |
+| `input[type="text"]` | Select text input |
+
+#### Important Points
+- Returns only the first matching element.
+- Returns `null` if no matching element exists.
+- Uses CSS selector syntax.
+- Very flexible for selecting elements.
+
+---
+
+### querySelectorAll()
+
+#### English Explanation
+`querySelectorAll()` selects all elements that match a CSS selector. It returns a static `NodeList`.
+
+#### সহজ বাংলা Explanation
+একই CSS selector-এর সব matching element select করতে `querySelectorAll()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+document.querySelectorAll("CSS Selector");
+```
+
+#### HTML
+```html
+<p class="text">First</p>
+<p class="text">Second</p>
+<p class="text">Third</p>
+```
+
+#### JavaScript
+```javascript
+const paragraphs = document.querySelectorAll(".text");
+
+console.log(paragraphs);
+console.log(paragraphs.length);
+```
+
+#### Expected Output
+```text
+NodeList(3)
+3
+```
+
+#### `forEach()` Example
+```javascript
+const paragraphs = document.querySelectorAll(".text");
+
+paragraphs.forEach((paragraph) => {
+    console.log(paragraph.innerText);
+});
+```
+
+#### Expected Output
+```text
+First
+Second
+Third
+```
