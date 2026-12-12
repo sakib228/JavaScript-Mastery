@@ -451,3 +451,154 @@ First
 Second
 Third
 ```
+#### Important Points
+- Returns a `NodeList`.
+- It is static.
+- Supports `forEach()`.
+- Returns an empty `NodeList` if no elements match.
+
+---
+
+### Element Selection Methods Comparison
+
+| Method | Returns | Live / Static | Multiple Elements |
+| :--- | :--- | :--- | :--- |
+| `getElementById()` | `Element` / `null` | Single element | No |
+| `getElementsByClassName()` | `HTMLCollection` | Live | Yes |
+| `getElementsByTagName()` | `HTMLCollection` | Live | Yes |
+| `querySelector()` | `Element` / `null` | Single element | No |
+| `querySelectorAll()` | `NodeList` | Static | Yes |
+
+### Which One Should You Use?
+For most modern DOM selection tasks:
+- Use `getElementById()` for a unique ID.
+- Use `querySelector()` for one element.
+- Use `querySelectorAll()` for multiple matching elements.
+
+---
+
+## 03. Reading and Updating Content
+
+### innerText
+
+#### English Explanation
+`innerText` gets or sets the rendered text content of an element.
+
+#### সহজ বাংলা Explanation
+কোনো HTML element-এর visible text পড়তে বা পরিবর্তন করতে `innerText` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+element.innerText;
+element.innerText = "New Text";
+```
+
+#### HTML
+```html
+<h1 id="heading">Hello World</h1>
+```
+
+#### JavaScript
+```javascript
+const heading = document.getElementById("heading");
+
+console.log(heading.innerText);
+
+heading.innerText = "Welcome to JavaScript";
+```
+
+#### Expected Output
+```text
+Hello World
+```
+
+**After updating:**
+```text
+Welcome to JavaScript
+```
+
+#### Important Points
+- Works with rendered text.
+- Hidden text is generally excluded when reading.
+- Setting `innerText` replaces the element's existing content.
+
+---
+
+### textContent
+
+#### English Explanation
+`textContent` gets or sets the text content of an element and its descendants. It includes text from hidden elements.
+
+#### সহজ বাংলা Explanation
+কোনো element-এর ভেতরে থাকা সব text content পড়তে বা পরিবর্তন করতে `textContent` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+element.textContent;
+element.textContent = "New Text";
+```
+
+#### HTML
+```html
+<div id="content">
+    <p>Hello JavaScript</p>
+    <p style="display: none;">Hidden Text</p>
+</div>
+```
+
+#### JavaScript
+```javascript
+const content = document.getElementById("content");
+
+console.log(content.textContent);
+```
+
+#### Expected Output
+```text
+Hello JavaScript
+Hidden Text
+```
+
+#### Important Points
+- Includes hidden text.
+- Does not return rendered text only.
+- Generally faster than `innerText`.
+- Does not parse HTML when setting content.
+
+---
+
+### `innerText` vs `textContent`
+
+| `innerText` | `textContent` |
+| :--- | :--- |
+| Returns rendered text | Returns all descendant text |
+| Considers CSS visibility | Does not consider CSS visibility |
+| May trigger layout calculations | Generally avoids layout calculations |
+| Useful for visible text | Useful for raw text content |
+
+#### Example
+```html
+<div id="box">
+    <p>Visible Text</p>
+    <p style="display: none;">Hidden Text</p>
+</div>
+```
+
+```javascript
+const box = document.getElementById("box");
+
+console.log(box.innerText);
+console.log(box.textContent);
+```
+
+#### Expected Conceptual Output
+```text
+Visible Text
+```
+
+```text
+Visible Text
+Hidden Text
+```
+
+> **Note:** The exact whitespace and line breaks depend on the HTML structure and browser.
