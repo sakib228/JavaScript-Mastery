@@ -1515,3 +1515,184 @@ addBtn.addEventListener("click", function () {
 3. A new task appears in the list.
 4. User clicks **Delete**.
 5. The selected task disappears.
+---
+
+## 10. Common DOM Mistakes
+
+| Mistake | Problem | Solution |
+| :--- | :--- | :--- |
+| Wrong ID | Element returns `null` | Check the HTML ID |
+| Wrong selector | Element not selected | Check CSS selector syntax |
+| Script runs too early | Element is not available yet | Use `defer` or wait for `DOMContentLoaded` |
+| Using `innerHTML` with untrusted input | Security risk | Use `textContent` |
+| Using `innerText` for input | Does not get input value | Use `value` |
+| Using `querySelector()` for all elements | Only selects first match | Use `querySelectorAll()` |
+| Forgetting array-like indexing | Incorrect element access | Use `[index]` |
+| Calling `forEach()` on `HTMLCollection` | Method not available | Convert it to an array |
+| Forgetting `appendChild()` | New element is not displayed | Insert it into the DOM |
+| Using wrong parent | `removeChild()` may fail | Check the parent-child relationship |
+
+### Important: Script Loading
+If your JavaScript runs before the HTML elements are parsed, DOM selection may return `null`.
+
+**Recommended:**
+```html
+<script src="script.js" defer></script>
+```
+
+**Another option:**
+```javascript
+document.addEventListener("DOMContentLoaded", function () {
+    const heading = document.getElementById("title");
+
+    console.log(heading);
+});
+```
+
+---
+
+## 11. Interview Questions
+
+### Beginner Level
+
+**Q1. What is DOM?**
+- **Answer:** DOM stands for Document Object Model. It represents an HTML document as a tree of objects that JavaScript can access and manipulate.
+
+**Q2. What is DOM Tree?**
+- **Answer:** DOM Tree is a hierarchical structure of HTML elements and other nodes.
+
+**Q3. How can you select an element by ID?**
+- **Answer:**
+```javascript
+document.getElementById("title");
+```
+
+**Q4. What is the difference between `querySelector()` and `querySelectorAll()`?**
+- **Answer:** `querySelector()` returns the first matching element, while `querySelectorAll()` returns all matching elements in a static `NodeList`.
+
+**Q5. What does `createElement()` do?**
+- **Answer:** It creates a new HTML element.
+
+### Intermediate Level
+
+**Q6. What is the difference between `innerText` and `textContent`?**
+- **Answer:** `innerText` represents rendered text, while `textContent` includes all descendant text, including hidden text.
+
+**Q7. What is the difference between `innerHTML` and `textContent`?**
+- **Answer:** `innerHTML` reads or writes HTML markup, while `textContent` reads or writes plain text.
+
+**Q8. What is `classList`?**
+- **Answer:** `classList` provides methods to manage CSS classes on an HTML element.
+
+**Q9. What is the difference between `HTMLCollection` and `NodeList`?**
+- **Answer:** `HTMLCollection` is a live collection of elements. `NodeList` can be live or static, depending on the method that returns it.
+
+**Q10. What is the difference between `appendChild()` and `remove()`?**
+- **Answer:** `appendChild()` inserts a node into a parent element, while `remove()` removes an element from the DOM.
+
+### Advanced Understanding
+
+**Q11. Does `getElementsByClassName()` return a live collection?**
+- **Answer:** Yes, it returns a live `HTMLCollection`.
+
+**Q12. Does `querySelectorAll()` return a live `NodeList`?**
+- **Answer:** No, it returns a static `NodeList`.
+
+**Q13. What happens when an element is not found using `getElementById()`?**
+- **Answer:** It returns `null`.
+
+**Q14. Why should we avoid inserting untrusted input using `innerHTML`?**
+- **Answer:** It can create Cross-Site Scripting (XSS) vulnerabilities.
+
+**Q15. What is the difference between `children` and `childNodes`?**
+- **Answer:** `children` returns only child elements, while `childNodes` returns all child nodes, including text and comment nodes.
+
+---
+
+## 12. Practice Problems
+
+Try solving these problems yourself before checking any solution.
+
+### Beginner Practice
+1. Select an HTML heading using `getElementById()` and print its text.
+2. Select all paragraphs using `getElementsByTagName()`.
+3. Select all elements with a class named `box`.
+4. Select the first paragraph using `querySelector()`.
+5. Select all buttons using `querySelectorAll()`.
+
+### Intermediate Practice
+1. Change a heading using `innerText`.
+2. Read an input field using `value`.
+3. Change an image's `src` using `setAttribute()`.
+4. Get an anchor's `href` using `getAttribute()`.
+5. Add and remove a CSS class using `classList`.
+6. Toggle a `dark-mode` class using `classList.toggle()`.
+7. Create a new paragraph using `createElement()`.
+8. Add a new list item using `appendChild()`.
+9. Remove an HTML element using `remove()`.
+10. Find the parent of a selected element.
+
+### Advanced Practice
+1. Find the first and last child of a parent element.
+2. Find the next and previous sibling of an element.
+3. Compare `innerText` and `textContent` using hidden HTML elements.
+4. Demonstrate the difference between a live `HTMLCollection` and a static `NodeList`.
+5. Build a dynamic list where users can add and remove items.
+
+### Mini Project Challenges
+
+| Project | DOM Concepts |
+| :--- | :--- |
+| **Counter App** | `innerText`, `addEventListener()` |
+| **Color Changer** | `style`, `classList` |
+| **To-Do List** | `createElement()`, `appendChild()`, `remove()` |
+| **Image Gallery** | `getAttribute()`, `setAttribute()` |
+| **Dark Mode** | `classList.toggle()` |
+| **Dynamic Student List** | `value`, `createElement()`, `appendChild()` |
+
+---
+
+## 13. Revision Checklist
+
+Before moving to the next phase, make sure you understand these topics:
+
+- [ ] What is DOM?
+- [ ] DOM Tree
+- [ ] How DOM works
+- [ ] `getElementById()`
+- [ ] `getElementsByClassName()`
+- [ ] `getElementsByTagName()`
+- [ ] `querySelector()`
+- [ ] `querySelectorAll()`
+- [ ] `innerText`
+- [ ] `textContent`
+- [ ] `innerHTML`
+- [ ] `value`
+- [ ] `getAttribute()`
+- [ ] `setAttribute()`
+- [ ] `classList`
+- [ ] `add()`
+- [ ] `remove()`
+- [ ] `toggle()`
+- [ ] `contains()`
+- [ ] `createElement()`
+- [ ] `appendChild()`
+- [ ] `remove()`
+- [ ] Parent and Child Elements
+- [ ] DOM Navigation
+- [ ] `HTMLCollection` vs `NodeList`
+- [ ] Complete DOM Practice Project
+
+---
+
+<h2 align="center">🎯 Phase 04 Completed!</h2>
+<p align="center">
+  <b>You can now select, read, update, create, and remove HTML elements using JavaScript.</b>
+</p>
+<p align="center">
+  Keep Practicing • Keep Building • Keep Pushing to GitHub 🚀
+</p>
+
+- **Previous Phase:** Phase 03 — JavaScript Strings & ES6+
+- **Next Phase:** Phase 05 — DOM Events & Event Handling
+- [⬅ Back to JavaScript Mastery](../README.md)
