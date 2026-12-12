@@ -1,5 +1,5 @@
-<h1 align="center">🌐 DOM & Browser JavaScript</h1>
-<p align="center">
+<h1 align="left">🌐 DOM & Browser JavaScript</h1>
+<p align="left">
   <b>Learn how JavaScript interacts with HTML elements and controls webpage content.</b>
 </p>
 
