@@ -1,5 +1,8 @@
 <h1 align="center">🌐 DOM & Browser JavaScript</h1>
-
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-DOM-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-green?style=for-the-badge" alt="Level">
+</p>
 <p align="center">
   <b>Learn how JavaScript interacts with HTML elements and controls webpage content.</b>
 </p>
