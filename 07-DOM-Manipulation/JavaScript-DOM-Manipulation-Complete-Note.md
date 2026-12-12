@@ -745,3 +745,367 @@ image.setAttribute("src", "new-image.jpg");
 
 image.setAttribute("alt", "New Image");
 ```
+#### Expected Result
+```html
+<img id="image" src="new-image.jpg" alt="New Image">
+```
+
+#### Adding a New Attribute
+```javascript
+const heading = document.querySelector("h1");
+
+heading.setAttribute("title", "Main Heading");
+```
+
+#### Important Points
+- Creates an attribute if it does not exist.
+- Updates the attribute if it already exists.
+- Attribute values are generally strings.
+
+---
+
+## 05. Working with CSS Classes
+
+### classList
+
+#### English Explanation
+`classList` provides methods to add, remove, toggle, and check CSS classes on an HTML element.
+
+#### সহজ বাংলা Explanation
+JavaScript দিয়ে কোনো HTML element-এর CSS class manage করার জন্য `classList` ব্যবহার করা হয়।
+
+#### HTML
+```html
+<div id="box" class="container"></div>
+```
+
+#### JavaScript
+```javascript
+const box = document.getElementById("box");
+
+console.log(box.classList);
+```
+
+---
+
+### add()
+
+Adds one or more CSS classes to an element.
+
+#### Syntax
+```javascript
+element.classList.add("className");
+```
+
+#### Example
+```html
+<div id="box"></div>
+```
+
+```javascript
+const box = document.getElementById("box");
+
+box.classList.add("active");
+
+console.log(box.className);
+```
+
+#### Output
+```text
+active
+```
+
+**Multiple classes:**
+```javascript
+box.classList.add("active", "highlight", "visible");
+```
+
+---
+
+### remove()
+
+Removes one or more CSS classes from an element.
+
+#### Syntax
+```javascript
+element.classList.remove("className");
+```
+
+#### Example
+```html
+<div id="box" class="active highlight"></div>
+```
+
+```javascript
+const box = document.getElementById("box");
+
+box.classList.remove("highlight");
+
+console.log(box.className);
+```
+
+#### Output
+```text
+active
+```
+
+---
+
+### toggle()
+
+Adds a class if it does not exist, or removes it if it already exists.
+
+#### Syntax
+```javascript
+element.classList.toggle("className");
+```
+
+#### Example
+```html
+<button id="btn">Toggle</button>
+
+<div id="box">Hello World</div>
+```
+
+```css
+.active {
+    background-color: yellow;
+}
+```
+
+```javascript
+const button = document.getElementById("btn");
+const box = document.getElementById("box");
+
+button.addEventListener("click", function () {
+    box.classList.toggle("active");
+});
+```
+
+#### Expected Behavior
+- **First click:** Adds `active`.
+- **Second click:** Removes `active`.
+- **Third click:** Adds `active` again.
+
+---
+
+### contains()
+
+Checks whether an element has a specific class.
+
+#### Syntax
+```javascript
+element.classList.contains("className");
+```
+
+#### Example
+```html
+<div id="box" class="active"></div>
+```
+
+```javascript
+const box = document.getElementById("box");
+
+console.log(box.classList.contains("active"));
+console.log(box.classList.contains("hidden"));
+```
+
+#### Expected Output
+```text
+true
+false
+```
+
+---
+
+### `classList` Methods Summary
+
+| Method | Purpose |
+| :--- | :--- |
+| `add()` | Add class |
+| `remove()` | Remove class |
+| `toggle()` | Add/remove class |
+| `contains()` | Check class |
+| `replace()` | Replace one class with another |
+
+#### Real-Life Use Cases
+- Dark mode toggle.
+- Mobile navigation menu.
+- Active navigation link.
+- Show/hide content.
+- Form validation styling.
+
+---
+
+## 06. Creating and Removing Elements
+
+### createElement()
+
+#### English Explanation
+`document.createElement()` creates a new HTML element.
+
+#### সহজ বাংলা Explanation
+JavaScript দিয়ে নতুন HTML element তৈরি করতে `createElement()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+document.createElement("tagName");
+```
+
+#### Example
+```javascript
+const paragraph = document.createElement("p");
+
+paragraph.textContent = "Hello JavaScript";
+
+console.log(paragraph);
+```
+
+#### Expected Output
+```html
+<p>Hello JavaScript</p>
+```
+
+> **Important:** Creating an element does not automatically display it on the webpage. You need to insert it into the DOM.
+
+---
+
+### appendChild()
+
+#### English Explanation
+`appendChild()` inserts a node as the last child of a parent element.
+
+#### সহজ বাংলা Explanation
+নতুন তৈরি করা element-কে কোনো parent element-এর ভেতরে শেষ child হিসেবে যুক্ত করতে `appendChild()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+parentElement.appendChild(childElement);
+```
+
+#### HTML
+```html
+<div id="container"></div>
+```
+
+#### JavaScript
+```javascript
+const container = document.getElementById("container");
+
+const paragraph = document.createElement("p");
+
+paragraph.textContent = "This is a new paragraph";
+
+container.appendChild(paragraph);
+```
+
+#### Expected DOM
+```html
+<div id="container">
+    <p>This is a new paragraph</p>
+</div>
+```
+
+#### Adding Multiple Elements
+**HTML:**
+```html
+<ul id="list"></ul>
+```
+
+**JavaScript:**
+```javascript
+const list = document.getElementById("list");
+
+const item1 = document.createElement("li");
+const item2 = document.createElement("li");
+
+item1.textContent = "HTML";
+item2.textContent = "JavaScript";
+
+list.appendChild(item1);
+list.appendChild(item2);
+```
+
+#### Expected DOM
+```html
+<ul id="list">
+    <li>HTML</li>
+    <li>JavaScript</li>
+</ul>
+```
+
+#### Important Points
+- Adds a node at the end.
+- Moves an existing node if it is already in another location.
+- Returns the appended node.
+- Accepts a `Node`, not a plain string.
+
+#### Alternative: `append()`
+```javascript
+container.append("Hello", paragraph);
+```
+`append()` can insert strings and multiple nodes, whereas `appendChild()` accepts a single `Node`.
+
+---
+
+### remove()
+
+#### English Explanation
+`remove()` removes an element from the DOM.
+
+#### সহজ বাংলা Explanation
+কোনো HTML element webpage থেকে সরিয়ে ফেলতে `remove()` ব্যবহার করা হয়।
+
+#### Syntax
+```javascript
+element.remove();
+```
+
+#### HTML
+```html
+<p id="message">Hello World</p>
+```
+
+#### JavaScript
+```javascript
+const message = document.getElementById("message");
+
+message.remove();
+```
+
+#### Expected Result
+The paragraph is removed from the webpage.
+
+#### Removing an Element with a Button
+**HTML:**
+```html
+<p id="text">Remove Me</p>
+
+<button id="removeBtn">Remove</button>
+```
+
+**JavaScript:**
+```javascript
+const text = document.getElementById("text");
+const removeBtn = document.getElementById("removeBtn");
+
+removeBtn.addEventListener("click", function () {
+    text.remove();
+});
+```
+
+#### Alternative: `removeChild()`
+```javascript
+const parent = document.getElementById("container");
+const child = document.getElementById("child");
+
+parent.removeChild(child);
+```
+
+#### Difference: `remove()` vs `removeChild()`
+
+| `remove()` | `removeChild()` |
+| :--- | :--- |
+| Called on the element itself | Called on the parent |
+| No argument needed | Requires the child node |
+| Simple syntax | Useful when working through a known parent |
