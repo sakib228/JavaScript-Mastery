@@ -1109,3 +1109,409 @@ parent.removeChild(child);
 | Called on the element itself | Called on the parent |
 | No argument needed | Requires the child node |
 | Simple syntax | Useful when working through a known parent |
+---
+
+## 07. Parent and Child Elements
+
+DOM elements have relationships with each other. Understanding these relationships helps us navigate the DOM Tree.
+
+### Example HTML
+```html
+<div id="parent">
+    <h2 id="heading">Hello DOM</h2>
+
+    <ul id="list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+</div>
+```
+
+### DOM Structure
+```text
+div#parent
+   |
+   ├── h2#heading
+   |
+   └── ul#list
+        |
+        ├── li
+        ├── li
+        └── li
+```
+
+---
+
+### `parentElement`
+
+Returns the parent element of the selected element.
+
+```javascript
+const heading = document.getElementById("heading");
+
+console.log(heading.parentElement);
+```
+
+#### Output
+```html
+<div id="parent">...</div>
+```
+
+---
+
+### `children`
+
+Returns the child elements of an element as a live `HTMLCollection`.
+
+```javascript
+const parent = document.getElementById("parent");
+
+console.log(parent.children);
+console.log(parent.children.length);
+```
+
+#### Output
+```text
+HTMLCollection(2)
+2
+```
+
+---
+
+### `firstElementChild`
+
+Returns the first child element.
+
+```javascript
+const list = document.getElementById("list");
+
+console.log(list.firstElementChild);
+```
+
+#### Output
+```html
+<li>HTML</li>
+```
+
+---
+
+### `lastElementChild`
+
+Returns the last child element.
+
+```javascript
+const list = document.getElementById("list");
+
+console.log(list.lastElementChild);
+```
+
+#### Output
+```html
+<li>JavaScript</li>
+```
+
+---
+
+### `nextElementSibling`
+
+Returns the next sibling element.
+
+```javascript
+const firstItem = document.querySelector("#list li");
+
+console.log(firstItem.nextElementSibling);
+```
+
+#### Output
+```html
+<li>CSS</li>
+```
+
+---
+
+### `previousElementSibling`
+
+Returns the previous sibling element.
+
+```javascript
+const secondItem = document.querySelectorAll("#list li")[1];
+
+console.log(secondItem.previousElementSibling);
+```
+
+#### Output
+```html
+<li>HTML</li>
+```
+
+---
+
+### DOM Navigation Methods Summary
+
+| Property | Purpose |
+| :--- | :--- |
+| `parentElement` | Get parent element |
+| `children` | Get child elements |
+| `firstElementChild` | Get first child element |
+| `lastElementChild` | Get last child element |
+| `nextElementSibling` | Get next sibling element |
+| `previousElementSibling` | Get previous sibling element |
+
+### Element vs Node Navigation
+
+| Element Property | Node Property |
+| :--- | :--- |
+| `parentElement` | `parentNode` |
+| `children` | `childNodes` |
+| `firstElementChild` | `firstChild` |
+| `lastElementChild` | `lastChild` |
+| `nextElementSibling` | `nextSibling` |
+| `previousElementSibling` | `previousSibling` |
+
+> **Remember:** Node-based properties may return text nodes, including whitespace between HTML elements. Element-based properties return only HTML elements.
+
+---
+
+## 08. HTMLCollection vs NodeList
+
+Both `HTMLCollection` and `NodeList` are collection-like objects used to represent groups of DOM nodes. However, they have important differences.
+
+### `HTMLCollection`
+
+#### English Explanation
+`HTMLCollection` is a live collection of HTML elements. When matching elements are added or removed from the DOM, the collection automatically updates.
+
+#### Example
+**HTML:**
+```html
+<div class="box">Box 1</div>
+<div class="box">Box 2</div>
+```
+
+**JavaScript:**
+```javascript
+const boxes = document.getElementsByClassName("box");
+
+console.log(boxes.length);
+
+const newBox = document.createElement("div");
+newBox.className = "box";
+
+document.body.appendChild(newBox);
+
+console.log(boxes.length);
+```
+
+#### Expected Output
+```text
+2
+3
+```
+
+The collection updates automatically.
+
+---
+
+### `NodeList`
+
+#### English Explanation
+`NodeList` is a collection of nodes. A `NodeList` returned by `querySelectorAll()` is static. It does not automatically update when the DOM changes. However, not every `NodeList` is static. For example, `childNodes` returns a live `NodeList`.
+
+#### Example
+**HTML:**
+```html
+<div class="box">Box 1</div>
+<div class="box">Box 2</div>
+```
+
+**JavaScript:**
+```javascript
+const boxes = document.querySelectorAll(".box");
+
+console.log(boxes.length);
+
+const newBox = document.createElement("div");
+newBox.className = "box";
+
+document.body.appendChild(newBox);
+
+console.log(boxes.length);
+```
+
+#### Expected Output
+```text
+2
+2
+```
+
+The `NodeList` returned by `querySelectorAll()` does not update automatically.
+
+---
+
+### `HTMLCollection` vs `NodeList` Comparison
+
+| Feature | `HTMLCollection` | `NodeList` |
+| :--- | :--- | :--- |
+| **Contains** | HTML Elements | DOM Nodes |
+| **Live or Static** | Usually Live | Can be Live or Static |
+| `getElementsByClassName()` | Yes | No |
+| `getElementsByTagName()` | Yes | No |
+| `querySelectorAll()` | No | Yes |
+| `childNodes` | No | Yes |
+| `children` | Yes | No |
+| `forEach()` | Not directly available | Available on modern `NodeList` |
+| **Index Access** | Yes | Yes |
+| `length` | Yes | Yes |
+
+### Converting `HTMLCollection` into Array
+```javascript
+const boxes = document.getElementsByClassName("box");
+
+const boxArray = Array.from(boxes);
+
+boxArray.forEach((box) => {
+    console.log(box);
+});
+```
+
+### Converting `NodeList` into Array
+```javascript
+const boxes = document.querySelectorAll(".box");
+
+const boxArray = [...boxes];
+
+boxArray.forEach((box) => {
+    console.log(box);
+});
+```
+
+> **Interview Tip:**
+> **Question:** Is every `NodeList` static?
+> **Answer:** No. A `NodeList` can be live or static. The `NodeList` returned by `querySelectorAll()` is static, while `childNodes` returns a live `NodeList`.
+
+---
+
+## 09. Complete DOM Practice Project
+
+### Project: Dynamic To-Do List
+
+#### Project Features
+- Add new tasks.
+- Display tasks dynamically.
+- Remove tasks.
+- Use `createElement()`.
+- Use `appendChild()`.
+- Use `remove()`.
+- Read input using `value`.
+- Select elements using DOM methods.
+
+#### HTML
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .task {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .delete-btn {
+            background-color: crimson;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My To-Do List</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter a task">
+
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList"></ul>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+#### JavaScript
+```javascript
+const taskInput = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const taskList = document.getElementById("taskList");
+
+addBtn.addEventListener("click", function () {
+    const taskText = taskInput.value.trim();
+
+    if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    // Create list item
+    const li = document.createElement("li");
+    li.classList.add("task");
+
+    // Create task text
+    const span = document.createElement("span");
+    span.textContent = taskText;
+
+    // Create delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
+
+    // Remove task
+    deleteBtn.addEventListener("click", function () {
+        li.remove();
+    });
+
+    // Add elements to DOM
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    taskList.appendChild(li);
+
+    // Clear input
+    taskInput.value = "";
+});
+```
+
+#### How This Project Works
+
+| Code | Purpose |
+| :--- | :--- |
+| `getElementById()` | Select HTML elements |
+| `value` | Get input value |
+| `trim()` | Remove extra whitespace |
+| `createElement()` | Create new elements |
+| `classList.add()` | Add CSS classes |
+| `textContent` | Insert safe text |
+| `appendChild()` | Insert elements into DOM |
+| `addEventListener()` | Handle button clicks |
+| `remove()` | Delete a task |
+| `value = ""` | Clear the input |
+
+#### Expected Behavior
+1. User enters a task.
+2. User clicks **Add Task**.
+3. A new task appears in the list.
+4. User clicks **Delete**.
+5. The selected task disappears.
