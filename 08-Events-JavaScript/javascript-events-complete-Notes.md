@@ -1,4 +1,4 @@
-<h1 align="center"> — JavaScript Events - </h1>
+<h1 align="center"> — JavaScript Events — </h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-Events-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript Events">
@@ -126,5 +126,205 @@ Events make websites interactive and responsive to user actions.
 4. User performs an action.
 5. Browser creates an **Event Object**.
 6. The registered event handler executes.
+
+---
+#### 💡 Example
+
+**HTML:**
+```html
+<button id="btn">Click Me</button>
+```
+
+**JavaScript:**
+```javascript
+const button = document.getElementById("btn");
+
+button.addEventListener("click", function () {
+    console.log("Button clicked!");
+});
+```
+
+---
+
+### 01.04 Important Terms
+
+| Term | Meaning |
+| :--- | :--- |
+| **Event** | An action or occurrence |
+| **Event Listener** | Watches for a specific event |
+| **Event Handler** | Function that handles an event |
+| **Event Object** | Contains information about an event |
+| **Event Target** | The object where the event originated |
+| **Event Propagation** | How an event travels through the DOM |
+
+---
+
+## 02. Event Listeners
+
+### 02.01 addEventListener()
+
+#### 🇬🇧 English Explanation
+`addEventListener()` attaches an event handler to an HTML element. It allows JavaScript to execute a function when a specific event occurs.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+কোনো HTML element-এর সঙ্গে event যুক্ত করতে `addEventListener()` ব্যবহার করা হয়। যেমন button-এ click করলে কী কাজ হবে, সেটা এই method দিয়ে নির্ধারণ করা যায়।
+
+#### 📌 Syntax
+```javascript
+element.addEventListener("eventName", callbackFunction);
+```
+
+#### 💡 Basic Example
+
+**HTML:**
+```html
+<button id="btn">Click Me</button>
+```
+
+**JavaScript:**
+```javascript
+const button = document.getElementById("btn");
+
+button.addEventListener("click", function () {
+    console.log("Hello JavaScript!");
+});
+```
+
+**Expected Output:**
+User button-এ click করলে console-এ দেখাবে:
+```text
+Hello JavaScript!
+```
+
+#### ⚡ Using Arrow Function
+```javascript
+const button = document.getElementById("btn");
+
+button.addEventListener("click", () => {
+    console.log("Button Clicked!");
+});
+```
+
+#### 🧩 Using a Separate Function
+```javascript
+const button = document.getElementById("btn");
+
+function handleClick() {
+    console.log("Button Clicked!");
+}
+
+button.addEventListener("click", handleClick);
+```
+
+> **Important:** Function-এর নাম pass করার সময় `()` ব্যবহার করবে না। `handleClick` pass করতে হবে, `handleClick()` নয়।
+
+#### 🔁 Multiple Event Listeners
+একই element-এ একাধিক event listener যুক্ত করা যায়।
+
+```javascript
+const button = document.getElementById("btn");
+
+button.addEventListener("click", function () {
+    console.log("First Function");
+});
+
+button.addEventListener("click", function () {
+    console.log("Second Function");
+});
+```
+
+**Expected Output:**
+```text
+First Function
+Second Function
+```
+
+#### 🗑️ Removing an Event Listener
+`removeEventListener()` দিয়ে আগে যুক্ত করা event listener সরানো যায়।
+
+```javascript
+const button = document.getElementById("btn");
+
+function handleClick() {
+    console.log("Button Clicked!");
+}
+
+button.addEventListener("click", handleClick);
+
+button.removeEventListener("click", handleClick);
+```
+
+> **Important:** `removeEventListener()` কাজ করার জন্য একই event type, একই function reference এবং matching options ব্যবহার করতে হয়।
+
+---
+
+### 02.02 onclick vs addEventListener()
+
+দুটোই click event handle করতে পারে, তবে তাদের মধ্যে পার্থক্য আছে।
+
+#### Using `onclick`
+
+**HTML:**
+```html
+<button id="btn">Click Me</button>
+```
+
+**JavaScript:**
+```javascript
+const button = document.getElementById("btn");
+
+button.onclick = function () {
+    console.log("Button Clicked!");
+};
+```
+
+#### Using `addEventListener()`
+```javascript
+const button = document.getElementById("btn");
+
+button.addEventListener("click", function () {
+    console.log("Button Clicked!");
+});
+```
+
+#### 📊 Comparison Table
+
+| `onclick` | `addEventListener()` |
+| :--- | :--- |
+| Event handler property | Event registration method |
+| একই property-তে নতুন assignment আগের handler replace করে | একাধিক listener যুক্ত করা যায় |
+| Event type আলাদাভাবে দিতে হয় না | Event name দিতে হয় |
+| `removeEventListener()` দিয়ে সরানো যায় না | `removeEventListener()` দিয়ে সরানো যায় |
+| Advanced event options নেই | `capture`, `once`, `passive` ইত্যাদি options আছে |
+
+#### 💡 Example: Multiple Handlers
+
+Using `onclick`:
+```javascript
+button.onclick = function () {
+    console.log("First");
+};
+
+button.onclick = function () {
+    console.log("Second");
+};
+```
+
+**Expected Output:**
+```text
+Second
+```
+এখানে প্রথম handler replace হয়ে গেছে।
+
+Using `addEventListener()`:
+```javascript
+button.addEventListener("click", function () {
+    console.log("First");
+});
+
+button.addEventListener("click", function () {
+    console.log("Second");
+});
+```
 
 ---
