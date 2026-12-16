@@ -1337,3 +1337,223 @@ form.addEventListener("submit", function (event) {
 ```
 
 ---
+#### 🔍 How This Project Works
+
+| Code / Concept | Purpose |
+| :--- | :--- |
+| `addEventListener()` | Register event handlers |
+| `click` | Detect button clicks |
+| `count++` | Increase counter |
+| `count--` | Decrease counter |
+| `textContent` | Update displayed values |
+| `submit` | Detect form submission |
+| `preventDefault()` | Prevent default form submission |
+| `value` | Read input values |
+| `trim()` | Remove surrounding whitespace |
+| `reset()` | Reset form fields |
+
+---
+
+## 09. Common Event Mistakes
+
+| Mistake | Problem | Solution |
+| :--- | :--- | :--- |
+| Calling a handler immediately | Function runs during registration | Pass function reference |
+| Using `onclick` repeatedly | Previous handler gets replaced | Use `addEventListener()` |
+| Wrong event name | Listener does not work | Check event spelling |
+| Missing `event` parameter | Cannot access event object | Add `event` parameter |
+| Forgetting `preventDefault()` | Form may reload page | Prevent default submission when needed |
+| Confusing `target` and `currentTarget` | Wrong element identified | Understand event propagation |
+| Using `stopPropagation()` unnecessarily | Parent handlers do not execute | Use only when required |
+| Adding listeners to many dynamic items | New items may not work | Consider Event Delegation |
+| Using `keypress` | Deprecated event | Use `keydown` or `keyup` |
+| Incorrect `removeEventListener()` | Listener is not removed | Use the same function reference |
+
+#### 💡 Common Mistake Example
+
+**Incorrect:**
+```javascript
+button.addEventListener("click", handleClick());
+```
+
+**Correct:**
+```javascript
+button.addEventListener("click", handleClick);
+```
+
+**Why?**
+`handleClick()` immediately executes the function. `handleClick` passes the function reference so the browser can call it when the event occurs.
+
+---
+
+## 10. Interview Questions
+
+### 🟢 Beginner Level
+
+**Q1. What is an Event in JavaScript?**
+> **Answer:** An event is an action or occurrence in the browser that JavaScript can detect and respond to.
+
+**Q2. What is Event Handling?**
+> **Answer:** Event Handling is the process of responding to browser events using JavaScript.
+
+**Q3. What is `addEventListener()`?**
+> **Answer:** It attaches an event handler to an element for a specified event.
+
+**Q4. What is the difference between `onclick` and `addEventListener()`?**
+> **Answer:** `onclick` is an event handler property, while `addEventListener()` is a method that supports multiple listeners and event options.
+
+**Q5. Name some Mouse Events.**
+> **Answer:** `click`, `dblclick`, `mousedown`, `mouseup`, `mousemove`, `mouseenter`, and `mouseleave`.
+
+---
+
+### 🟡 Intermediate Level
+
+**Q6. What is an Event Object?**
+> **Answer:** It contains information about an event, such as its target, type, keyboard key, and mouse position.
+
+**Q7. What is `event.target`?**
+> **Answer:** It identifies the element where the event originally occurred.
+
+**Q8. What is `event.currentTarget`?**
+> **Answer:** It identifies the element whose event listener is currently executing.
+
+**Q9. What is Event Bubbling?**
+> **Answer:** Event Bubbling is the process where an event travels from its target element upward through its ancestors.
+
+**Q10. What is Event Capturing?**
+> **Answer:** Event Capturing is the process where an event travels from outer ancestors toward the target.
+
+**Q11. What is Event Delegation?**
+> **Answer:** Event Delegation is a technique where one parent listener handles events from multiple child elements.
+
+---
+
+### 🔴 Advanced Level
+
+**Q12. What are the three phases of Event Propagation?**
+> **Answer:**
+> 1. Capturing Phase
+> 2. Target Phase
+> 3. Bubbling Phase
+
+**Q13. What is `preventDefault()`?**
+> **Answer:** It prevents the browser's default action for a cancelable event.
+
+**Q14. What is `stopPropagation()`?**
+> **Answer:** It stops the event from continuing through its propagation path.
+
+**Q15. Does `stopPropagation()` prevent the default browser action?**
+> **Answer:** No. It only stops event propagation.
+
+**Q16. Does `preventDefault()` stop Event Bubbling?**
+> **Answer:** No. It prevents the default action, not event propagation.
+
+**Q17. Why is Event Delegation useful?**
+> **Answer:** It reduces the need for multiple listeners and works well with dynamically created child elements.
+
+**Q18. What is the difference between `keydown` and `keyup`?**
+> **Answer:** `keydown` fires when a key is pressed, while `keyup` fires when a key is released.
+
+**Q19. What is the difference between `input` and `change` events?**
+> **Answer:** `input` fires as the value changes; `change` fires when a change is committed.
+
+**Q20. What is `stopImmediatePropagation()`?**
+> **Answer:** It stops event propagation and prevents other listeners for the same event on the current target from running.
+
+---
+
+## 11. Practice Problems
+
+Try solving these problems without looking at the solution.
+
+### 🟢 Beginner Level
+1. Create a button and display a message when it is clicked.
+2. Create a button that detects double-click events.
+3. Detect when the mouse enters a `div`.
+4. Detect when the mouse leaves a `div`.
+5. Detect keyboard key presses.
+6. Display the pressed key using `event.key`.
+7. Detect when the `Enter` key is pressed.
+8. Display input text in real time using the `input` event.
+
+### 🟡 Intermediate Level
+1. Create a form and handle its `submit` event.
+2. Prevent a form from reloading the page.
+3. Detect when an input receives `focus`.
+4. Detect when an input loses `blur`.
+5. Display `event.target` and `event.currentTarget`.
+6. Demonstrate Event Bubbling using nested elements.
+7. Demonstrate Event Capturing using nested elements.
+8. Stop Event Bubbling using `stopPropagation()`.
+9. Prevent link navigation using `preventDefault()`.
+
+### 🔴 Advanced Level
+1. Create a dynamic list using Event Delegation.
+2. Add delete functionality to dynamically created list items.
+3. Create a button that detects `Ctrl + S`.
+4. Create a menu using Event Delegation.
+5. Demonstrate the difference between `stopPropagation()` and `stopImmediatePropagation()`.
+6. Build a form with live validation.
+7. Create a keyboard-controlled counter.
+8. Build a modal that closes when its close button is clicked.
+
+#### 🚀 Mini Project Challenges
+
+| Project | Concepts |
+| :--- | :--- |
+| **Counter App** | Click Events |
+| **Live Search** | Input Event |
+| **Form Validation** | Submit, Input, Blur |
+| **Keyboard Shortcuts** | Keyboard Events |
+| **Interactive Menu** | Mouse Events, Event Delegation |
+| **Modal Window** | Click, Event Propagation |
+| **Dynamic To-Do List** | Event Delegation |
+| **Image Gallery** | Click Events |
+
+---
+
+## 12. Revision Checklist
+
+Before moving to the next phase, make sure you understand these topics:
+
+- [ ] What is an Event?
+- [ ] Why do we use Events?
+- [ ] How Events work
+- [ ] `addEventListener()`
+- [ ] `removeEventListener()`
+- [ ] `onclick` vs `addEventListener()`
+- [ ] Mouse Events
+- [ ] Keyboard Events
+- [ ] Form Events
+- [ ] Event Object
+- [ ] `event.target`
+- [ ] `event.currentTarget`
+- [ ] `event.type`
+- [ ] `event.key`
+- [ ] Event Bubbling
+- [ ] Event Capturing
+- [ ] Event Propagation Phases
+- [ ] Event Delegation
+- [ ] `preventDefault()`
+- [ ] `stopPropagation()`
+- [ ] `stopImmediatePropagation()`
+- [ ] Complete Events Practice Project
+
+---
+
+<h2 align="center">🎯 Phase 05 Completed!</h2>
+
+<p align="center">
+  <b>You can now handle user interactions and control browser events using JavaScript.</b>
+</p>
+
+<p align="center">
+  Keep Practicing • Keep Building • Keep Pushing to GitHub 🚀
+</p>
+
+---
+
+**Previous Phase:** Phase 04 — DOM Manipulation  
+**Next Phase:** Phase 06 — Advanced DOM & Browser APIs  
+**⬅ Back to JavaScript Mastery**
