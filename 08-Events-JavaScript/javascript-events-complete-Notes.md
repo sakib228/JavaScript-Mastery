@@ -1,9 +1,5 @@
 <h1 align="center"> — JavaScript Events — </h1>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/JavaScript-Events-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript Events">
-  <img src="https://img.shields.io/badge/Level-Beginner%20to%20Advanced-green?style=for-the-badge" alt="Level">
-</p>
 
 <p align="center">
   <b>Learn how JavaScript responds to user interactions and controls browser events.</b>
