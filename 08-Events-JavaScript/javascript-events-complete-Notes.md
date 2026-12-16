@@ -498,3 +498,173 @@ document.addEventListener("keydown", function (event) {
 | `event.code` | Physical keyboard key identifier |
 
 #### 💡 Example: Enter Key Detection
+**Expected Output:**
+```text
+First
+Second
+```
+
+#### 💡 Recommendation
+Modern JavaScript development-এ সাধারণত `addEventListener()` ব্যবহার করাই ভালো।
+
+---
+
+## 03. Types of Events
+
+JavaScript supports many types of browser events.
+
+### 03.01 Mouse Events
+
+#### 🇬🇧 English Explanation
+Mouse events occur when a user interacts with a webpage using a mouse or compatible pointing device.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Mouse দিয়ে কোনো HTML element-এর উপর বিভিন্ন action করলে যে event তৈরি হয়, সেগুলোকে **Mouse Events** বলে।
+
+#### 📋 Common Mouse Events
+
+| Event | Description |
+| :--- | :--- |
+| `click` | Mouse click |
+| `dblclick` | Double click |
+| `mousedown` | Mouse button pressed |
+| `mouseup` | Mouse button released |
+| `mousemove` | Mouse moves |
+| `mouseover` | Pointer enters an element or its descendants |
+| `mouseout` | Pointer leaves an element or its descendants |
+| `mouseenter` | Pointer enters an element |
+| `mouseleave` | Pointer leaves an element |
+| `contextmenu` | Context menu is requested, usually by right-click |
+
+#### 💡 Example: `click` Event
+
+**HTML:**
+```html
+<button id="clickBtn">Click Me</button>
+```
+
+**JavaScript:**
+```javascript
+const button = document.getElementById("clickBtn");
+
+button.addEventListener("click", function () {
+    console.log("Mouse Clicked!");
+});
+```
+
+#### 💡 Example: `dblclick` Event
+```javascript
+button.addEventListener("dblclick", function () {
+    console.log("Double Clicked!");
+});
+```
+
+#### 💡 Example: `mouseenter` Event
+
+**HTML:**
+```html
+<div id="box">Move Mouse Here</div>
+```
+
+**JavaScript:**
+```javascript
+const box = document.getElementById("box");
+
+box.addEventListener("mouseenter", function () {
+    console.log("Mouse Entered!");
+});
+```
+
+#### 💡 Example: `mouseleave` Event
+```javascript
+box.addEventListener("mouseleave", function () {
+    console.log("Mouse Left!");
+});
+```
+
+#### 💡 Example: `mousemove` Event
+```javascript
+box.addEventListener("mousemove", function () {
+    console.log("Mouse Moving!");
+});
+```
+
+#### 🚀 Real-Life Use Cases
+- Hover animation
+- Dropdown menus
+- Image zoom
+- Drag and drop interfaces
+- Interactive games
+
+---
+
+### 03.02 Keyboard Events
+
+#### 🇬🇧 English Explanation
+Keyboard events occur when a user presses or releases a keyboard key.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Keyboard থেকে কোনো key press বা release করলে যে event তৈরি হয়, সেগুলো **Keyboard Events**।
+
+#### 📋 Common Keyboard Events
+
+| Event | Description |
+| :--- | :--- |
+| `keydown` | A key is pressed |
+| `keyup` | A key is released |
+| `keypress` | Deprecated; avoid using it |
+
+#### 💡 Example: `keydown`
+
+**HTML:**
+```html
+<input type="text" id="username" placeholder="Type something">
+```
+
+**JavaScript:**
+```javascript
+const input = document.getElementById("username");
+
+input.addEventListener("keydown", function () {
+    console.log("Key Pressed!");
+});
+```
+
+#### 💡 Example: `keyup`
+```javascript
+input.addEventListener("keyup", function () {
+    console.log("Key Released!");
+});
+```
+
+#### 🔍 Using Event Object
+```javascript
+input.addEventListener("keydown", function (event) {
+    console.log(event.key);
+});
+```
+
+If the user presses `A`:
+```text
+a
+```
+
+If the user presses `Enter`:
+```text
+Enter
+```
+
+#### ⌨️ `key` vs `code`
+```javascript
+document.addEventListener("keydown", function (event) {
+    console.log("Key:", event.key);
+    console.log("Code:", event.code);
+});
+```
+
+| Property | Meaning |
+| :--- | :--- |
+| `event.key` | Character or key value |
+| `event.code` | Physical keyboard key identifier |
+
+#### 💡 Example: Enter Key Detection
