@@ -497,17 +497,9 @@ document.addEventListener("keydown", function (event) {
 | `event.key` | Character or key value |
 | `event.code` | Physical keyboard key identifier |
 
-#### 💡 Example: Enter Key Detection
-**Expected Output:**
-```text
-First
-Second
-```
+Example: Enter Key Detection
 
-#### 💡 Recommendation
-Modern JavaScript development-এ সাধারণত `addEventListener()` ব্যবহার করাই ভালো।
-
----
+```javascript
 const input = document.getElementById("username");
 
 input.addEventListener("keydown", function (event) {
@@ -564,19 +556,15 @@ nameInput.addEventListener("input", function () {
 });
 ```
 
-#### ✨ Expected Behavior
-User types:
-```text
-Sakib
-```
-Page displays:
+**Expected Behavior:**
+User `Sakib` type করলে page-এ দেখাবে:
 ```text
 Sakib
 ```
 
 #### 🔄 `input` vs `change`
-- **`input`:** Fires as the user changes the value
-- **`change`:** Fires when a value change is committed. For text inputs, this commonly happens when the field loses focus after a change.
+- **`input`**: Fires as the user changes the value.
+- **`change`**: Fires when a value change is committed. For text inputs, this commonly happens when the field loses focus after a change.
 
 #### 💡 Example: `change` Event
 
@@ -677,14 +665,15 @@ button.addEventListener("click", function (event) {
     console.log(event);
 });
 ```
+
 Browser Console-এ `MouseEvent` object দেখা যাবে।
 
 ---
 
 ### 04.02 `target` vs `currentTarget`
 
-- **`event.target`:** The element where the event originally occurred.
-- **`event.currentTarget`:** The element whose event listener is currently executing.
+- **`event.target`**: The element where the event originally occurred.
+- **`event.currentTarget`**: The element whose event listener is currently executing.
 
 #### 💡 Example
 
@@ -705,8 +694,137 @@ parent.addEventListener("click", function (event) {
 });
 ```
 
-#### ✨ Expected Output
+**Expected Output:**
+Button-এর উপর click করলে:
 ```text
 Target: <button id="child">Click Me</button>
+
 Current Target: <div id="parent">...</div>
 ```
+
+#### 📊 Comparison
+
+| `target` | `currentTarget` |
+| :--- | :--- |
+| Original event target | Current listener element |
+| Can be a child element | Refers to the listener's element |
+| May differ from `currentTarget` | Identifies where this handler is registered |
+
+---
+
+### 04.03 Important Event Properties
+
+| Property | Description |
+| :--- | :--- |
+| `event.type` | Event name |
+| `event.target` | Original event target |
+| `event.currentTarget` | Current listener element |
+| `event.key` | Keyboard key |
+| `event.code` | Physical keyboard key |
+| `event.clientX` | Mouse X position relative to viewport |
+| `event.clientY` | Mouse Y position relative to viewport |
+| `event.pageX` | Mouse X position relative to document |
+| `event.pageY` | Mouse Y position relative to document |
+| `event.altKey` | Whether Alt key is pressed |
+| `event.ctrlKey` | Whether Ctrl key is pressed |
+| `event.shiftKey` | Whether Shift key is pressed |
+| `event.defaultPrevented` | Whether default action has been prevented |
+
+#### 💡 Example: Event Type
+```javascript
+button.addEventListener("click", function (event) {
+    console.log(event.type);
+});
+```
+
+**Expected Output:**
+```text
+click
+```
+
+#### 💡 Example: Mouse Position
+```javascript
+document.addEventListener("click", function (event) {
+    console.log("X:", event.clientX);
+    console.log("Y:", event.clientY);
+});
+```
+Output depends on where the user clicks.
+
+#### 💡 Example: Modifier Keys
+```javascript
+document.addEventListener("keydown", function (event) {
+    if (event.ctrlKey && event.key.toLowerCase() === "s") {
+        console.log("Ctrl + S pressed");
+    }
+});
+```
+
+---
+
+## 05. Event Propagation
+
+**Event Propagation** describes how an event travels through the DOM Tree. There are three phases:
+1. Capturing Phase
+2. Target Phase
+3. Bubbling Phase
+
+### 05.01 What is Event Bubbling?
+
+#### 🇬🇧 English Explanation
+**Event Bubbling** means an event travels from the target element upward through its ancestors.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+ধরো একটি button-এর ভিতরে একটি div আছে, আর div-এর ভিতরে section আছে। Button-এ click করলে event প্রথমে button-এ ঘটে। এরপর event parent div এবং section-এর দিকে উপরে উঠতে পারে। এটাকে **Event Bubbling** বলে।
+
+#### 💡 Example
+
+**HTML:**
+```html
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+```
+
+**JavaScript:**
+```javascript
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
+parent.addEventListener("click", function () {
+    console.log("Parent Clicked");
+});
+
+child.addEventListener("click", function () {
+    console.log("Child Clicked");
+});
+```
+
+**Expected Output:**
+Button-এ click করলে:
+```text
+Child Clicked
+Parent Clicked
+```
+
+#### 🔄 Bubbling Flow
+
+1. Button (Target)
+2. Parent Div
+3. Body
+4. HTML
+5. Document
+
+> **Note:** Most common UI events bubble, but not every event does.
+
+---
+
+### 05.02 What is Event Capturing?
+
+#### 🇬🇧 English Explanation
+**Event Capturing** means an event travels from the outermost ancestor toward the target element.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+**Event Capturing** হলো Bubbling-এর বিপরীত direction। Event প্রথমে outer parent থেকে শুরু হয়, তারপর child element-এর দিকে আসে।
+
+#### 📌 Syntax
