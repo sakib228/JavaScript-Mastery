@@ -1,8 +1,7 @@
-<h1 align="center">⚡ Phase 05 — JavaScript Events</h1>
+<h1 align="center">⚡— JavaScript Events</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-Events-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript Events">
-  <img src="https://img.shields.io/badge/Phase-05-blue?style=for-the-badge" alt="Phase 05">
   <img src="https://img.shields.io/badge/Level-Beginner%20to%20Advanced-green?style=for-the-badge" alt="Level">
 </p>
 
