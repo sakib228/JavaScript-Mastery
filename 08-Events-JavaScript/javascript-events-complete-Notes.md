@@ -829,6 +829,24 @@ Parent Clicked
 
 #### 📌 Syntax
 ```javascript
+element.addEventListener("click", callback, true);
+```
+The third argument `true` enables capture mode.
+
+#### 💡 Example
+
+**HTML:**
+```html
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+```
+
+**JavaScript:**
+```javascript
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
 parent.addEventListener("click", function () {
     console.log("Parent Capturing");
 }, true);
@@ -866,9 +884,23 @@ Child Capturing
 
 #### 🔀 Visual Flow
 
-1. **Capturing Phase (Top to Bottom):** Document → HTML → Body → Parent Div → Target Button
-2. **Target Phase:** Target Button
-3. **Bubbling Phase (Bottom to Top):** Target Button → Parent Div → Body → HTML → Document
+```text
+           CAPTURING
+               ↓
+
+          Document
+               |
+              HTML
+               |
+              Body
+               |
+           Parent Div
+               |
+          Target Button
+
+               ↑
+            BUBBLING
+```
 
 #### 💡 Complete Example
 
@@ -901,7 +933,7 @@ child.addEventListener("click", function () {
 ```
 
 **Expected Output:**
-Button-এ click করলে:
+Clicking the button produces:
 ```text
 Child - Target
 Parent - Bubbling
@@ -918,7 +950,7 @@ Grandparent - Bubbling
 #### 🇧🇩 সহজ বাংলা Explanation
 ধরো, তোমার একটি list-এ ১০০টি item আছে। প্রতিটি item-এর জন্য আলাদা event listener না দিয়ে পুরো list-এর parent element-এ একটি event listener যুক্ত করতে পারো। তারপর `event.target` ব্যবহার করে কোন item-এ click হয়েছে তা শনাক্ত করতে পারো। এটাই **Event Delegation**।
 
-#### ❌ Without Event Delegation
+#### 💡 Without Event Delegation
 ```javascript
 const items = document.querySelectorAll(".item");
 
@@ -930,7 +962,7 @@ items.forEach(function (item) {
 ```
 এখানে প্রতিটি item-এর জন্য আলাদা listener যুক্ত হচ্ছে।
 
-#### ✅ With Event Delegation
+#### 💡 With Event Delegation
 
 **HTML:**
 ```html
@@ -954,12 +986,11 @@ menu.addEventListener("click", function (event) {
 ```
 
 **Expected Output:**
-User `About`-এ click করলে:
+If user clicks `About`:
 ```text
 About
 ```
-
-User `Contact`-এ click করলে:
+If user clicks `Contact`:
 ```text
 Contact
 ```
@@ -993,7 +1024,7 @@ menu.addEventListener("click", function (event) {
 });
 ```
 
-#### ✨ Benefits of Event Delegation
+#### ✅ Benefits of Event Delegation
 - Fewer event listeners
 - Cleaner code
 - Useful for dynamic elements
@@ -1077,6 +1108,232 @@ link.addEventListener("click", function (event) {
 **Expected Output:**
 ```text
 Navigation Prevented!
+```
+
+---
+
+### 07.02 `stopPropagation()`
+
+#### 🇬🇧 English Explanation
+`stopPropagation()` prevents an event from continuing through the DOM propagation path. It stops the event from reaching other ancestors or descendants in the propagation path, depending on the current phase. It does not prevent the browser's default action.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Event Bubbling বা Capturing-এর সময় event যেন আর অন্য parent বা descendant listener-এর কাছে না যায়, সেটা বন্ধ করতে `stopPropagation()` ব্যবহার করা হয়।
+
+#### 💡 Example
+
+**HTML:**
+```html
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+```
+
+**JavaScript:**
+```javascript
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
+parent.addEventListener("click", function () {
+    console.log("Parent Clicked");
+});
+
+child.addEventListener("click", function (event) {
+    event.stopPropagation();
+
+    console.log("Child Clicked");
+});
+```
+
+**Expected Output:**
+```text
+Child Clicked
+```
+Parent listener আর execute হবে না।
+
+#### 📊 Important Difference
+
+| `preventDefault()` | `stopPropagation()` |
+| :--- | :--- |
+| Prevents default browser action | Stops event propagation |
+| Does not stop bubbling by itself | Does not prevent default action |
+| Used for form/link behavior | Used for event flow control |
+
+> **Important:** `stopImmediatePropagation()` বর্তমান element-এর একই event-এর পরবর্তী listener-গুলোও execute হওয়া বন্ধ করে এবং event propagation থামায়।
+
+#### 💡 Example: `stopImmediatePropagation()`
+```javascript
+button.addEventListener("click", function (event) {
+    console.log("First Listener");
+
+    event.stopImmediatePropagation();
+});
+
+button.addEventListener("click", function () {
+    console.log("Second Listener");
+});
+```
+
+**Expected Output:**
+```text
+First Listener
+```
+
+---
+
+## 08. Complete Events Practice Project
+
+### Project: Interactive Counter & Form Validation
+
+#### ✨ Features
+- Increase counter
+- Decrease counter
+- Reset counter
+- Handle button clicks
+- Read input values
+- Validate form submission
+- Prevent default form submission
+
+#### 📄 HTML
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Events Project</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .counter {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Events Practice</h1>
+
+    <h2>Counter App</h2>
+
+    <p id="counter" class="counter">0</p>
+
+    <button id="increaseBtn">Increase</button>
+    <button id="decreaseBtn">Decrease</button>
+    <button id="resetBtn">Reset</button>
+
+    <hr>
+
+    <h2>Registration Form</h2>
+
+    <form id="registrationForm">
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter your username"
+        >
+
+        <br><br>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+        >
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
+
+#### ⚙️ JavaScript
+```javascript
+// Counter Elements
+const counter = document.getElementById("counter");
+
+const increaseBtn = document.getElementById("increaseBtn");
+const decreaseBtn = document.getElementById("decreaseBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+let count = 0;
+
+// Increase Counter
+increaseBtn.addEventListener("click", function () {
+    count++;
+
+    counter.textContent = count;
+});
+
+// Decrease Counter
+decreaseBtn.addEventListener("click", function () {
+    count--;
+
+    counter.textContent = count;
+});
+
+// Reset Counter
+resetBtn.addEventListener("click", function () {
+    count = 0;
+
+    counter.textContent = count;
+});
+
+// Form Elements
+const form = document.getElementById("registrationForm");
+
+const username = document.getElementById("username");
+const email = document.getElementById("email");
+
+const message = document.getElementById("message");
+
+// Form Submission
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const userValue = username.value.trim();
+    const emailValue = email.value.trim();
+
+    if (userValue === "" || emailValue === "") {
+        message.textContent = "Please fill in all fields!";
+        message.className = "error";
+
+        return;
+    }
+
+    message.textContent = `Welcome, ${userValue}!`;
+    message.className = "success";
+
+    form.reset();
+});
 ```
 
 ---
