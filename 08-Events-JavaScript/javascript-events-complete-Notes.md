@@ -828,3 +828,255 @@ Parent Clicked
 **Event Capturing** হলো Bubbling-এর বিপরীত direction। Event প্রথমে outer parent থেকে শুরু হয়, তারপর child element-এর দিকে আসে।
 
 #### 📌 Syntax
+```javascript
+parent.addEventListener("click", function () {
+    console.log("Parent Capturing");
+}, true);
+
+child.addEventListener("click", function () {
+    console.log("Child Capturing");
+}, true);
+```
+
+**Expected Output:**
+```text
+Parent Capturing
+Child Capturing
+```
+
+#### 🔄 Capturing Flow
+
+1. Document
+2. HTML
+3. Body
+4. Parent Div
+5. Button (Target)
+
+---
+
+### 05.03 Event Propagation Phases
+
+#### 📋 Three Phases
+
+| Phase | Description |
+| :--- | :--- |
+| **Capturing Phase** | Event travels from ancestors toward target |
+| **Target Phase** | Event reaches the target |
+| **Bubbling Phase** | Event travels from target toward ancestors |
+
+#### 🔀 Visual Flow
+
+1. **Capturing Phase (Top to Bottom):** Document → HTML → Body → Parent Div → Target Button
+2. **Target Phase:** Target Button
+3. **Bubbling Phase (Bottom to Top):** Target Button → Parent Div → Body → HTML → Document
+
+#### 💡 Complete Example
+
+**HTML:**
+```html
+<div id="grandparent">
+    <div id="parent">
+        <button id="child">Click Me</button>
+    </div>
+</div>
+```
+
+**JavaScript:**
+```javascript
+const grandparent = document.getElementById("grandparent");
+const parent = document.getElementById("parent");
+const child = document.getElementById("child");
+
+grandparent.addEventListener("click", function () {
+    console.log("Grandparent - Bubbling");
+});
+
+parent.addEventListener("click", function () {
+    console.log("Parent - Bubbling");
+});
+
+child.addEventListener("click", function () {
+    console.log("Child - Target");
+});
+```
+
+**Expected Output:**
+Button-এ click করলে:
+```text
+Child - Target
+Parent - Bubbling
+Grandparent - Bubbling
+```
+
+---
+
+## 06. Event Delegation
+
+#### 🇬🇧 English Explanation
+**Event Delegation** is a technique where a single event listener is attached to a parent element to handle events from its child elements. It works because of Event Bubbling.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+ধরো, তোমার একটি list-এ ১০০টি item আছে। প্রতিটি item-এর জন্য আলাদা event listener না দিয়ে পুরো list-এর parent element-এ একটি event listener যুক্ত করতে পারো। তারপর `event.target` ব্যবহার করে কোন item-এ click হয়েছে তা শনাক্ত করতে পারো। এটাই **Event Delegation**।
+
+#### ❌ Without Event Delegation
+```javascript
+const items = document.querySelectorAll(".item");
+
+items.forEach(function (item) {
+    item.addEventListener("click", function () {
+        console.log(item.textContent);
+    });
+});
+```
+এখানে প্রতিটি item-এর জন্য আলাদা listener যুক্ত হচ্ছে।
+
+#### ✅ With Event Delegation
+
+**HTML:**
+```html
+<ul id="menu">
+    <li class="item">Home</li>
+    <li class="item">About</li>
+    <li class="item">Contact</li>
+    <li class="item">Services</li>
+</ul>
+```
+
+**JavaScript:**
+```javascript
+const menu = document.getElementById("menu");
+
+menu.addEventListener("click", function (event) {
+    if (event.target.matches(".item")) {
+        console.log(event.target.textContent);
+    }
+});
+```
+
+**Expected Output:**
+User `About`-এ click করলে:
+```text
+About
+```
+
+User `Contact`-এ click করলে:
+```text
+Contact
+```
+
+#### 🧩 Handling Nested Elements
+Sometimes a child element inside an item may receive the click. Use `closest()` to find the nearest matching item.
+
+**HTML:**
+```html
+<ul id="menu">
+    <li class="item">
+        <span>Home</span>
+    </li>
+
+    <li class="item">
+        <span>About</span>
+    </li>
+</ul>
+```
+
+**JavaScript:**
+```javascript
+const menu = document.getElementById("menu");
+
+menu.addEventListener("click", function (event) {
+    const item = event.target.closest(".item");
+
+    if (item && menu.contains(item)) {
+        console.log(item.textContent.trim());
+    }
+});
+```
+
+#### ✨ Benefits of Event Delegation
+- Fewer event listeners
+- Cleaner code
+- Useful for dynamic elements
+- Easier event management
+- Can improve efficiency when handling many similar elements
+
+#### 🚀 Real-Life Use Cases
+- Dynamic To-Do List
+- Shopping Cart
+- Navigation Menu
+- Comment Section
+- Dynamic Product List
+
+---
+
+## 07. Preventing Default Behavior
+
+### 07.01 `preventDefault()`
+
+#### 🇬🇧 English Explanation
+`preventDefault()` prevents the browser's default action associated with an event, when that action is cancelable.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Browser কিছু HTML element-এর জন্য default behavior নির্ধারণ করে রাখে। যেমন:
+- Form submit করলে page reload হতে পারে।
+- Link click করলে অন্য page-এ navigate করে।
+- Checkbox click করলে checked state পরিবর্তন হয়।
+
+এই default behavior বন্ধ করতে `preventDefault()` ব্যবহার করা হয়, যদি event-এর default action cancelable হয়।
+
+#### 📌 Syntax
+```javascript
+event.preventDefault();
+```
+
+#### 💡 Example: Prevent Form Reload
+
+**HTML:**
+```html
+<form id="myForm">
+    <input type="text" placeholder="Enter Name">
+
+    <button type="submit">Submit</button>
+</form>
+```
+
+**JavaScript:**
+```javascript
+const form = document.getElementById("myForm");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    console.log("Form submitted without page reload!");
+});
+```
+
+**Expected Output:**
+```text
+Form submitted without page reload!
+```
+
+#### 💡 Example: Prevent Link Navigation
+
+**HTML:**
+```html
+<a href="[https://example.com](https://example.com)" id="link">Visit Website</a>
+```
+
+**JavaScript:**
+```javascript
+const link = document.getElementById("link");
+
+link.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    console.log("Navigation Prevented!");
+});
+```
+
+**Expected Output:**
+```text
+Navigation Prevented!
+```
+
+---
