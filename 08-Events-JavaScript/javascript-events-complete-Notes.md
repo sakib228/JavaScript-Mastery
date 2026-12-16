@@ -508,163 +508,205 @@ Second
 Modern JavaScript development-এ সাধারণত `addEventListener()` ব্যবহার করাই ভালো।
 
 ---
+const input = document.getElementById("username");
 
-## 03. Types of Events
-
-JavaScript supports many types of browser events.
-
-### 03.01 Mouse Events
-
-#### 🇬🇧 English Explanation
-Mouse events occur when a user interacts with a webpage using a mouse or compatible pointing device.
-
-#### 🇧🇩 সহজ বাংলা Explanation
-Mouse দিয়ে কোনো HTML element-এর উপর বিভিন্ন action করলে যে event তৈরি হয়, সেগুলোকে **Mouse Events** বলে।
-
-#### 📋 Common Mouse Events
-
-| Event | Description |
-| :--- | :--- |
-| `click` | Mouse click |
-| `dblclick` | Double click |
-| `mousedown` | Mouse button pressed |
-| `mouseup` | Mouse button released |
-| `mousemove` | Mouse moves |
-| `mouseover` | Pointer enters an element or its descendants |
-| `mouseout` | Pointer leaves an element or its descendants |
-| `mouseenter` | Pointer enters an element |
-| `mouseleave` | Pointer leaves an element |
-| `contextmenu` | Context menu is requested, usually by right-click |
-
-#### 💡 Example: `click` Event
-
-**HTML:**
-```html
-<button id="clickBtn">Click Me</button>
-```
-
-**JavaScript:**
-```javascript
-const button = document.getElementById("clickBtn");
-
-button.addEventListener("click", function () {
-    console.log("Mouse Clicked!");
-});
-```
-
-#### 💡 Example: `dblclick` Event
-```javascript
-button.addEventListener("dblclick", function () {
-    console.log("Double Clicked!");
-});
-```
-
-#### 💡 Example: `mouseenter` Event
-
-**HTML:**
-```html
-<div id="box">Move Mouse Here</div>
-```
-
-**JavaScript:**
-```javascript
-const box = document.getElementById("box");
-
-box.addEventListener("mouseenter", function () {
-    console.log("Mouse Entered!");
-});
-```
-
-#### 💡 Example: `mouseleave` Event
-```javascript
-box.addEventListener("mouseleave", function () {
-    console.log("Mouse Left!");
-});
-```
-
-#### 💡 Example: `mousemove` Event
-```javascript
-box.addEventListener("mousemove", function () {
-    console.log("Mouse Moving!");
+input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        console.log("Enter key pressed!");
+    }
 });
 ```
 
 #### 🚀 Real-Life Use Cases
-- Hover animation
-- Dropdown menus
-- Image zoom
-- Drag and drop interfaces
-- Interactive games
+- Keyboard shortcuts
+- Search on Enter
+- Game controls
+- Form navigation
+- Interactive applications
 
 ---
 
-### 03.02 Keyboard Events
+### 03.03 Form Events
 
 #### 🇬🇧 English Explanation
-Keyboard events occur when a user presses or releases a keyboard key.
+Form events occur when users interact with HTML form elements.
 
 #### 🇧🇩 সহজ বাংলা Explanation
-Keyboard থেকে কোনো key press বা release করলে যে event তৈরি হয়, সেগুলো **Keyboard Events**।
+Input, textarea, select এবং form-এর সঙ্গে user যখন interaction করে, তখন বিভিন্ন **Form Event** তৈরি হয়।
 
-#### 📋 Common Keyboard Events
+#### 📋 Common Form Events
 
 | Event | Description |
 | :--- | :--- |
-| `keydown` | A key is pressed |
-| `keyup` | A key is released |
-| `keypress` | Deprecated; avoid using it |
+| `input` | Value changes during user input |
+| `change` | A value is committed or changed |
+| `submit` | A form is submitted |
+| `focus` | An element receives focus |
+| `blur` | An element loses focus |
+| `reset` | A form is reset |
 
-#### 💡 Example: `keydown`
+#### 💡 Example: `input` Event
 
 **HTML:**
 ```html
-<input type="text" id="username" placeholder="Type something">
+<input type="text" id="name" placeholder="Enter your name">
+
+<p id="result"></p>
 ```
 
 **JavaScript:**
 ```javascript
+const nameInput = document.getElementById("name");
+const result = document.getElementById("result");
+
+nameInput.addEventListener("input", function () {
+    result.textContent = nameInput.value;
+});
+```
+
+#### ✨ Expected Behavior
+User types:
+```text
+Sakib
+```
+Page displays:
+```text
+Sakib
+```
+
+#### 🔄 `input` vs `change`
+- **`input`:** Fires as the user changes the value
+- **`change`:** Fires when a value change is committed. For text inputs, this commonly happens when the field loses focus after a change.
+
+#### 💡 Example: `change` Event
+
+**HTML:**
+```html
+<select id="language">
+    <option value="JavaScript">JavaScript</option>
+    <option value="Python">Python</option>
+    <option value="Java">Java</option>
+</select>
+```
+
+**JavaScript:**
+```javascript
+const language = document.getElementById("language");
+
+language.addEventListener("change", function () {
+    console.log(language.value);
+});
+```
+
+#### 💡 Example: `submit` Event
+
+**HTML:**
+```html
+<form id="loginForm">
+    <input type="text" id="username" placeholder="Username">
+    <button type="submit">Login</button>
+</form>
+```
+
+**JavaScript:**
+```javascript
+const form = document.getElementById("loginForm");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    console.log("Form Submitted!");
+});
+```
+
+#### 💡 Example: `focus` and `blur`
+```javascript
 const input = document.getElementById("username");
 
-input.addEventListener("keydown", function () {
-    console.log("Key Pressed!");
+input.addEventListener("focus", function () {
+    console.log("Input Focused");
+});
+
+input.addEventListener("blur", function () {
+    console.log("Input Lost Focus");
 });
 ```
 
-#### 💡 Example: `keyup`
+#### 🚀 Real-Life Use Cases
+- Live form validation
+- Login and registration
+- Search boxes
+- Dropdown selection
+- Password validation
+
+---
+
+## 04. Event Object
+
+### 04.01 What is Event Object?
+
+#### 🇬🇧 English Explanation
+An **Event Object** contains information about an event that occurred. When an event handler executes, the browser provides an Event Object to the handler.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+কোনো event ঘটলে Browser সেই event সম্পর্কে বিভিন্ন তথ্য দেয়। এই information-গুলো **Event Object**-এর মধ্যে থাকে। যেমন:
+- কোন element-এ click হয়েছে?
+- কোন keyboard key press হয়েছে?
+- Mouse-এর position কোথায়?
+- কোন element event receive করেছে?
+
+#### 📌 Syntax
 ```javascript
-input.addEventListener("keyup", function () {
-    console.log("Key Released!");
+element.addEventListener("click", function (event) {
+    console.log(event);
 });
 ```
 
-#### 🔍 Using Event Object
+#### 💡 Example
+
+**HTML:**
+```html
+<button id="btn">Click Me</button>
+```
+
+**JavaScript:**
 ```javascript
-input.addEventListener("keydown", function (event) {
-    console.log(event.key);
+const button = document.getElementById("btn");
+
+button.addEventListener("click", function (event) {
+    console.log(event);
+});
+```
+Browser Console-এ `MouseEvent` object দেখা যাবে।
+
+---
+
+### 04.02 `target` vs `currentTarget`
+
+- **`event.target`:** The element where the event originally occurred.
+- **`event.currentTarget`:** The element whose event listener is currently executing.
+
+#### 💡 Example
+
+**HTML:**
+```html
+<div id="parent">
+    <button id="child">Click Me</button>
+</div>
+```
+
+**JavaScript:**
+```javascript
+const parent = document.getElementById("parent");
+
+parent.addEventListener("click", function (event) {
+    console.log("Target:", event.target);
+    console.log("Current Target:", event.currentTarget);
 });
 ```
 
-If the user presses `A`:
+#### ✨ Expected Output
 ```text
-a
+Target: <button id="child">Click Me</button>
+Current Target: <div id="parent">...</div>
 ```
-
-If the user presses `Enter`:
-```text
-Enter
-```
-
-#### ⌨️ `key` vs `code`
-```javascript
-document.addEventListener("keydown", function (event) {
-    console.log("Key:", event.key);
-    console.log("Code:", event.code);
-});
-```
-
-| Property | Meaning |
-| :--- | :--- |
-| `event.key` | Character or key value |
-| `event.code` | Physical keyboard key identifier |
-
-#### 💡 Example: Enter Key Detection
