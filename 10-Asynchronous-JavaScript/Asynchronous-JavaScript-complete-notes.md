@@ -475,3 +475,271 @@ Something went wrong
 Promise success হোক বা fail হোক—settle হওয়ার পর cleanup বা common কাজ করার জন্য `finally()` ব্যবহার করা যায়।
 
 ---
+#### 💡 Example
+```javascript
+const promise = Promise.resolve("Success");
+
+promise
+    .then(function (result) {
+        console.log(result);
+    })
+    .finally(function () {
+        console.log("Promise Completed");
+    });
+```
+
+**Expected Output:**
+```text
+Success
+Promise Completed
+```
+
+#### 🚀 Real-Life Use Cases
+- Loading indicator বন্ধ করা
+- Temporary resource cleanup
+- Request শেষ হওয়ার পর common action (দরকার হলে)
+
+---
+
+### 05.04 Promise Chaining
+
+#### 🇬🇧 English Explanation
+**Promise Chaining** allows multiple asynchronous or result-processing steps to be connected using successive `then()` calls.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি Promise-এর result নিয়ে পরের কাজ, তারপর সেই কাজের result নিয়ে আরও কাজ করতে চাইলে **Promise Chaining** ব্যবহার করা হয়।
+
+#### 💡 Example
+```javascript
+Promise.resolve(5)
+    .then(function (number) {
+        return number * 2;
+    })
+    .then(function (number) {
+        return number + 10;
+    })
+    .then(function (result) {
+        console.log(result);
+    });
+```
+
+**Expected Output:**
+```text
+20
+```
+
+#### 🔄 Execution Flow
+
+```text
+5
+ ↓
+5 × 2 = 10
+ ↓
+10 + 10 = 20
+ ↓
+Output: 20
+```
+
+> **Important Rule:** পরবর্তী `then()`-এ আগের `then()` থেকে return করা value পাওয়া যায়।
+
+---
+
+### 05.05 `Promise.all()`
+
+#### 🇬🇧 English Explanation
+`Promise.all()` takes an iterable of Promises and fulfills when all of them fulfill. It rejects as soon as one of them rejects.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একাধিক Promise-এর result একসঙ্গে collect করতে `Promise.all()` ব্যবহার করা হয়।
+- সব Promise সফল হলে result array পাওয়া যায়।
+- কোনো একটি Promise reject হলে `Promise.all()` reject হয়।
+
+#### 💡 Example
+```javascript
+const promise1 = Promise.resolve("HTML");
+const promise2 = Promise.resolve("CSS");
+const promise3 = Promise.resolve("JavaScript");
+
+Promise.all([promise1, promise2, promise3])
+    .then(function (results) {
+        console.log(results);
+    })
+    .catch(function (error) {
+        console.log(error);
+    });
+```
+
+**Expected Output:**
+```text
+["HTML", "CSS", "JavaScript"]
+```
+
+> **Important:** Result array-এর order input Promise-এর order অনুযায়ী হয়, completion order অনুযায়ী নয়।
+
+#### 🚀 Use Cases
+- একাধিক API request-এর result একসঙ্গে নেওয়া
+- একাধিক independent task complete হওয়া পর্যন্ত অপেক্ষা করলে
+
+---
+
+### 05.06 `Promise.race()`
+
+#### 🇬🇧 English Explanation
+`Promise.race()` settles with the result of the first input Promise that settles, whether fulfilled or rejected.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একাধিক Promise-এর মধ্যে যেটা প্রথম settle হবে, তার result বা error `Promise.race()` return করবে।
+
+#### 💡 Example
+```javascript
+const promise1 = new Promise(function (resolve) {
+    setTimeout(function () {
+        resolve("First Promise");
+    }, 1000);
+});
+
+const promise2 = new Promise(function (resolve) {
+    setTimeout(function () {
+        resolve("Second Promise");
+    }, 2000);
+});
+
+Promise.race([promise1, promise2])
+    .then(function (result) {
+        console.log(result);
+    });
+```
+
+**Expected Output:**
+```text
+First Promise
+```
+
+---
+
+### 05.07 `Promise.allSettled()`
+
+#### 🇬🇧 English Explanation
+`Promise.allSettled()` waits for all input Promises to settle and returns an array describing the outcome of each Promise.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একাধিক Promise-এর মধ্যে কিছু success এবং কিছু fail হলেও সবগুলোর result জানতে চাইলে `Promise.allSettled()` ব্যবহার করা যায়।
+
+#### 💡 Example
+```javascript
+const promise1 = Promise.resolve("Success");
+
+const promise2 = Promise.reject("Failed");
+
+Promise.allSettled([promise1, promise2])
+    .then(function (results) {
+        console.log(results);
+    });
+```
+
+**Expected Output:**
+```json
+[
+    {
+        "status": "fulfilled",
+        "value": "Success"
+    },
+    {
+        "status": "rejected",
+        "reason": "Failed"
+    }
+]
+```
+
+#### 🚀 Use Cases
+- Multiple API requests-এর সব outcome জানতে
+- Batch operations
+- Partial failure report করতে
+
+---
+
+### 05.08 `Promise.any()`
+
+#### 🇬🇧 English Explanation
+`Promise.any()` fulfills with the first input Promise that fulfills. It rejects with an `AggregateError` if all input Promises reject.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একাধিক Promise-এর মধ্যে যেটা প্রথম সফল হবে, `Promise.any()` তার result return করবে। কোনো Promise reject হলে শুধু সেটার জন্য `Promise.any()` fail করে না।
+
+#### 💡 Example
+```javascript
+const promise1 = Promise.reject("Failed 1");
+
+const promise2 = new Promise(function (resolve) {
+    setTimeout(function () {
+        resolve("Success 2");
+    }, 1000);
+});
+
+const promise3 = Promise.resolve("Success 3");
+
+Promise.any([promise1, promise2, promise3])
+    .then(function (result) {
+        console.log(result);
+    })
+    .catch(function (error) {
+        console.log(error);
+    });
+```
+
+**Expected Output:**
+```text
+Success 3
+```
+
+#### 📊 Comparison
+
+| Method | Behavior |
+| :--- | :--- |
+| `Promise.all()` | All fulfill, or reject on first rejection |
+| `Promise.race()` | First settled Promise wins |
+| `Promise.allSettled()` | Waits for all to settle |
+| `Promise.any()` | First fulfilled Promise wins |
+
+---
+
+## 06. Async and Await
+
+### 06.01 What is `async`?
+
+#### 🇬🇧 English Explanation
+The `async` keyword makes a function return a Promise.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+কোনো function-এর আগে `async` লিখলে function সবসময় Promise return করে। Function-এর ভিতরে সাধারণ value return করলেও সেটা fulfilled Promise-এর result হিসেবে পাওয়া যায়।
+
+#### 💡 Example
+```javascript
+async function greet() {
+    return "Hello JavaScript";
+}
+
+greet().then(function (result) {
+    console.log(result);
+});
+```
+
+**Expected Output:**
+```text
+Hello JavaScript
+```
+
+#### 🔄 Equivalent Concept
+```javascript
+async function greet() {
+    return "Hello";
+}
+```
+Conceptually similar to:
+```javascript
+function greet() {
+    return Promise.resolve("Hello");
+}
+```
+
+---
