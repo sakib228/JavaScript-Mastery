@@ -1,8 +1,7 @@
-<h1 align="center">⚡ Phase 06 — Asynchronous JavaScript</h1>
+<h1 align="center">⚡— Asynchronous JavaScript ⚡— </h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-Asynchronous-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript Asynchronous">
-  <img src="https://img.shields.io/badge/Phase-06-blue?style=for-the-badge" alt="Phase 06">
   <img src="https://img.shields.io/badge/Level-Intermediate%20to%20Advanced-green?style=for-the-badge" alt="Level">
 </p>
 
@@ -245,5 +244,234 @@ console.log("Done");
 Done
 ```
 এখানে `forEach()`-এর callback synchronousভাবে execute হচ্ছে।
+
+---
+## 03. Callback Hell
+
+### 03.01 What is Callback Hell?
+
+#### 🇬🇧 English Explanation
+**Callback Hell** occurs when multiple asynchronous operations are nested inside callbacks, making code difficult to read, maintain and debug.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি asynchronous কাজ শেষ হলে আরেকটি কাজ, তারপর আরেকটি কাজ—এভাবে অনেক callback একটার ভিতরে আরেকটা nest করলে code জটিল হয়ে যায়। এটাকে **Callback Hell** বলে।
+
+---
+
+### 03.02 Problems with Callback Hell
+- Code difficult to read
+- Nested structure becomes complicated
+- Error handling becomes harder
+- Debugging becomes difficult
+- Code maintenance becomes challenging
+
+---
+
+### 03.03 Callback Hell Example
+```javascript
+setTimeout(function () {
+    console.log("Step 1");
+
+    setTimeout(function () {
+        console.log("Step 2");
+
+        setTimeout(function () {
+            console.log("Step 3");
+
+            setTimeout(function () {
+                console.log("Step 4");
+            }, 1000);
+
+        }, 1000);
+
+    }, 1000);
+
+}, 1000);
+```
+
+**Expected Output:**
+```text
+Step 1
+Step 2
+Step 3
+Step 4
+```
+প্রতিটি step-এর মধ্যে ১ সেকেন্ড করে delay আছে।
+
+#### 💡 Solution
+**Promises** এবং **async/await** ব্যবহার করলে asynchronous code সহজে organize করা যায়।
+
+---
+
+## 04. Promises
+
+### 04.01 What is a Promise?
+
+#### 🇬🇧 English Explanation
+A **Promise** is a JavaScript object representing the eventual completion or failure of an asynchronous operation.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+**Promise** হলো এমন একটি object, যেটা ভবিষ্যতে কোনো asynchronous operation সফল হবে নাকি ব্যর্থ হবে, তার result represent করে। Promise তৈরি করার সময় result সঙ্গে সঙ্গে নাও পাওয়া যেতে পারে।
+
+---
+
+### 04.02 Promise States
+
+A Promise has three states:
+
+| State | Meaning |
+| :--- | :--- |
+| **Pending** | Operation is not settled yet |
+| **Fulfilled** | Operation completed successfully |
+| **Rejected** | Operation failed |
+
+#### 🔄 Promise State Flow
+
+```text
+          Pending
+          /     \
+         /       \
+  Fulfilled    Rejected
+```
+
+> **Important:** একবার Promise fulfilled বা rejected হলে সেটি settled হয়ে যায়। Settled Promise-এর state আর পরিবর্তন হয় না।
+
+---
+
+### 04.03 Creating a Promise
+
+#### 📌 Syntax
+```javascript
+const promise = new Promise(function (resolve, reject) {
+    // Async operation
+
+    resolve("Success");
+
+    // reject("Error");
+});
+```
+
+#### 💡 Example
+```javascript
+const myPromise = new Promise(function (resolve, reject) {
+    const success = true;
+
+    if (success) {
+        resolve("Operation Successful");
+    } else {
+        reject("Operation Failed");
+    }
+});
+
+myPromise.then(function (result) {
+    console.log(result);
+});
+```
+
+**Expected Output:**
+```text
+Operation Successful
+```
+
+---
+
+### 04.04 `resolve()` and `reject()`
+
+- **`resolve()`**: Promise successfully complete হলে `resolve()` ব্যবহার করা হয়।
+- **`reject()`**: Promise failure represent করতে `reject()` ব্যবহার করা হয়।
+
+#### 💡 Example
+```javascript
+const promise = new Promise(function (resolve, reject) {
+    const age = 20;
+
+    if (age >= 18) {
+        resolve("You are eligible");
+    } else {
+        reject("You are not eligible");
+    }
+});
+
+promise
+    .then(function (result) {
+        console.log(result);
+    })
+    .catch(function (error) {
+        console.log(error);
+    });
+```
+
+**Expected Output:**
+```text
+You are eligible
+```
+
+> **Important:** `resolve()` এবং `reject()` call করলে Promise settle হয়। Executor function-এর মধ্যে পরে চলা কোনো callback থেকে একাধিকবার `resolve`/`reject` call হলেও Promise প্রথম settlement-এর result-ই ধরে রাখে।
+
+---
+
+## 05. Promise Methods
+
+### 05.01 `then()`
+
+#### 🇬🇧 English Explanation
+`then()` is used to handle a Promise's fulfilled result and optionally its rejected result.
+
+#### 📌 Syntax
+```javascript
+promise.then(onFulfilled, onRejected);
+```
+
+#### 💡 Example
+```javascript
+const promise = Promise.resolve("Hello Promise");
+
+promise.then(function (result) {
+    console.log(result);
+});
+```
+
+**Expected Output:**
+```text
+Hello Promise
+```
+
+> **Important:** `then()` একটি নতুন Promise return করে, তাই এটি chaining-এর জন্য ব্যবহার করা যায়।
+
+---
+
+### 05.02 `catch()`
+
+#### 🇬🇧 English Explanation
+`catch()` handles a rejection or an error propagated through a Promise chain.
+
+#### 📌 Syntax
+```javascript
+promise.catch(errorHandler);
+```
+
+#### 💡 Example
+```javascript
+const promise = Promise.reject("Something went wrong");
+
+promise.catch(function (error) {
+    console.log(error);
+});
+```
+
+**Expected Output:**
+```text
+Something went wrong
+```
+
+---
+
+### 05.03 `finally()`
+
+#### 🇬🇧 English Explanation
+`finally()` executes when a Promise settles, whether it fulfills or rejects.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Promise success হোক বা fail হোক—settle হওয়ার পর cleanup বা common কাজ করার জন্য `finally()` ব্যবহার করা যায়।
 
 ---
