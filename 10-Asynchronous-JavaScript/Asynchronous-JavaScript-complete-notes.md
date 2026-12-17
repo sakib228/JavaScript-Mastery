@@ -743,3 +743,297 @@ function greet() {
 ```
 
 ---
+### 06.02 What is `await`?
+
+#### 🇬🇧 English Explanation
+The `await` keyword pauses the execution of the surrounding `async` function until the awaited Promise settles, then gives its fulfillment value or throws its rejection reason.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+`await` কোনো Promise-এর result-এর জন্য অপেক্ষা করে। যে `async` function-এর ভিতরে `await` ব্যবহার করা হয়, সেই function-এর execution ওই জায়গায় pause হয়। কিন্তু JavaScript-এর পুরো main thread block হয়ে যায় না।
+
+#### 📌 Syntax
+```javascript
+async function myFunction() {
+    const result = await somePromise;
+}
+```
+
+#### 💡 Example
+```javascript
+function getData() {
+    return new Promise(function (resolve) {
+        setTimeout(function () {
+            resolve("Data Loaded");
+        }, 2000);
+    });
+}
+
+async function showData() {
+    const result = await getData();
+
+    console.log(result);
+}
+
+showData();
+```
+
+**Expected Output:**
+```text
+Data Loaded
+```
+২ সেকেন্ড পরে output দেখা যাবে।
+
+---
+
+### 06.03 `async`/`await` Example
+```javascript
+function getUser() {
+    return new Promise(function (resolve) {
+        setTimeout(function () {
+            resolve({
+                name: "Sakib",
+                role: "Frontend Developer"
+            });
+        }, 1000);
+    });
+}
+
+async function displayUser() {
+    const user = await getUser();
+
+    console.log(user.name);
+    console.log(user.role);
+}
+
+displayUser();
+```
+
+**Expected Output:**
+```text
+Sakib
+Frontend Developer
+```
+
+#### 🔄 Execution Flow
+
+```text
+displayUser()
+      |
+      ↓
+await getUser()
+      |
+      ↓
+Promise Pending
+      |
+      ↓
+Async Function Paused
+      |
+      ↓
+Promise Fulfilled
+      |
+      ↓
+Function Resumes
+      |
+      ↓
+User Data Printed
+```
+
+---
+
+### 06.04 `try...catch`
+
+#### 🇬🇧 English Explanation
+`try...catch` is used to handle errors that occur while executing code.
+
+#### 📌 Syntax
+```javascript
+try {
+    // Code that may throw an error
+} catch (error) {
+    // Handle error
+}
+```
+
+#### 💡 Example
+```javascript
+try {
+    console.log(username);
+} catch (error) {
+    console.log("An error occurred");
+}
+```
+
+**Expected Output:**
+```text
+An error occurred
+```
+`username` declare করা না থাকলে `ReferenceError` হবে, যেটা `catch` handle করবে।
+
+---
+
+### 06.05 Error Handling with `async`/`await`
+
+#### 💡 Example
+```javascript
+function getData() {
+    return new Promise(function (resolve, reject) {
+        const success = false;
+
+        if (success) {
+            resolve("Data Loaded");
+        } else {
+            reject("Failed to load data");
+        }
+    });
+}
+
+async function fetchData() {
+    try {
+        const result = await getData();
+
+        console.log(result);
+    } catch (error) {
+        console.log("Error:", error);
+    }
+}
+
+fetchData();
+```
+
+**Expected Output:**
+```text
+Error: Failed to load data
+```
+
+> **Important:** `await` করা Promise reject হলে `await` সেই rejection reason throw করে। তাই `try...catch` দিয়ে error handle করা যায়।
+
+---
+
+## 07. JavaScript Event Loop
+
+### 07.01 What is the Event Loop?
+
+#### 🇬🇧 English Explanation
+The **Event Loop** coordinates execution between the JavaScript call stack and queued asynchronous callbacks in the host environment.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+JavaScript-এর synchronous code call stack-এ execute হয়। Timer, network request এবং browser events-এর মতো কাজের callback পরে execute হওয়ার জন্য queue-তে আসতে পারে। Event Loop দেখে call stack খালি হলে queued callback execute করার সুযোগ দেয়।
+
+#### 🔄 Simplified Flow
+
+```text
+JavaScript Code
+      |
+      ↓
+Call Stack
+      |
+      ↓
+Host APIs / Async Operations
+      |
+      ↓
+Queues
+      |
+      ↓
+Event Loop
+      |
+      ↓
+Call Stack
+```
+
+---
+
+### 07.02 Call Stack
+
+#### 🇬🇧 English Explanation
+The **Call Stack** tracks function execution in JavaScript.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+কোন function execute হচ্ছে এবং কোন function-এর ভিতর থেকে আরেকটি function call হয়েছে, তা track করার জন্য **Call Stack** ব্যবহৃত হয়।
+
+#### 💡 Example
+```javascript
+function first() {
+    second();
+}
+
+function second() {
+    console.log("Hello");
+}
+
+first();
+```
+
+#### 🔄 Execution Flow
+
+```text
+first()
+  ↓
+second()
+  ↓
+console.log()
+```
+
+**Expected Output:**
+```text
+Hello
+```
+
+---
+
+### 07.03 Web APIs
+
+Browser environment JavaScript-এর বাইরে কিছু কাজের জন্য APIs সরবরাহ করে।
+
+#### 📋 Examples
+- `setTimeout()`
+- `setInterval()`
+- DOM Events
+- Fetch API
+
+#### 💡 Example
+```javascript
+setTimeout(function () {
+    console.log("Timer Finished");
+}, 1000);
+```
+Timer-এর waiting browser environment handle করে। সময় শেষ হলে callback task queue-তে আসতে পারে।
+
+> **Note:** Web APIs browser environment-এর অংশ। Node.js-এ asynchronous কাজের জন্য আলাদা runtime APIs ও mechanisms রয়েছে।
+
+---
+
+### 07.04 Task Queue
+
+#### 🇬🇧 English Explanation
+The **Task Queue**, commonly associated with the macrotask queue, stores callbacks for tasks such as timer callbacks and certain browser events.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+যে asynchronous callback পরে execute হওয়ার জন্য অপেক্ষা করে, সেগুলো task queue-তে আসতে পারে। Call Stack খালি হলে Event Loop queued task execute করার সুযোগ দেয়।
+
+#### 📋 Examples
+- `setTimeout()` callback
+- `setInterval()` callback
+- কিছু browser event callbacks
+
+---
+
+### 07.05 Microtask Queue
+
+#### 🇬🇧 English Explanation
+The **Microtask Queue** stores microtasks such as Promise reaction callbacks and `queueMicrotask()` callbacks.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Promise-এর `then()`, `catch()`, `finally()` callback এবং `queueMicrotask()` দিয়ে তৈরি microtask—এগুলো microtask queue-তে execute হওয়ার জন্য অপেক্ষা করে। সাধারণভাবে current synchronous task শেষ হলে microtask queue-এর কাজগুলো আগে process হয়, তারপর পরবর্তী task শুরু হয়।
+
+#### 💡 Example
+```javascript
+console.log("Start");
+
+Promise.resolve().then(function () {
+    console.log("Promise Callback");
+});
+
+console.log("End");
+```
+
+---
