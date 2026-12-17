@@ -1037,3 +1037,362 @@ console.log("End");
 ```
 
 ---
+**Expected Output:**
+```text
+Start
+End
+Promise Callback
+```
+
+---
+
+### 07.06 Microtask vs Macrotask
+
+| Microtask | Macrotask / Task |
+| :--- | :--- |
+| Promise reaction callbacks | Timer callbacks |
+| `queueMicrotask()` callbacks | Certain browser event tasks |
+| Current task শেষে process হয় | Microtask processing শেষে পরবর্তী task চলে |
+| Usually higher scheduling priority | Runs after microtasks are drained |
+
+#### 💡 Example
+```javascript
+console.log("Start");
+
+setTimeout(function () {
+    console.log("setTimeout");
+}, 0);
+
+Promise.resolve().then(function () {
+    console.log("Promise");
+});
+
+console.log("End");
+```
+
+**Expected Output:**
+```text
+Start
+End
+Promise
+setTimeout
+```
+
+#### 🤔 Why?
+1. `Start` synchronous code।
+2. Timer callback task হিসেবে schedule হয় এবং Promise callback microtask হিসেবে schedule হয়।
+3. `End` synchronous code।
+4. Synchronous execution শেষ হয়।
+5. Microtask queue process হয়, তারপর timer task execute হয়।
+
+> **Important:** `setTimeout(callback, 0)` মানে callback সঙ্গে সঙ্গে execute হবে না। এটি minimum delay-এর পর callback schedule করার সুযোগ দেয়; exact timing browser/runtime scheduling-এর উপর নির্ভর করে।
+
+---
+
+### 07.07 Event Loop Execution Example
+```javascript
+console.log("1");
+
+setTimeout(function () {
+    console.log("2");
+}, 0);
+
+Promise.resolve().then(function () {
+    console.log("3");
+});
+
+console.log("4");
+```
+
+**Expected Output:**
+```text
+1
+4
+3
+2
+```
+
+#### 🔍 Execution Explanation
+
+| Step | Operation | Result |
+| :--- | :--- | :--- |
+| **1** | First `console.log` | `1` |
+| **2** | Timer scheduled | — |
+| **3** | Promise callback scheduled | — |
+| **4** | Last synchronous `console.log` | `4` |
+| **5** | Microtask executed | `3` |
+| **6** | Timer callback executed | `2` |
+
+---
+
+## 08. Complete Asynchronous Practice Project
+
+### Project: User Data Loader
+
+#### ✨ Features
+- Fetch user data from API
+- Show loading message
+- Handle errors
+- Display fetched data
+- Use `async`/`await`
+- Use `try...catch`
+
+#### 📄 HTML
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Async JavaScript Project</title>
+</head>
+<body>
+
+    <h1>User Data Loader</h1>
+
+    <button id="loadBtn">Load User</button>
+
+    <p id="status"></p>
+
+    <div id="user"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
+
+#### ⚙️ JavaScript
+```javascript
+const loadBtn = document.getElementById("loadBtn");
+const status = document.getElementById("status");
+const userContainer = document.getElementById("user");
+
+async function loadUser() {
+    status.textContent = "Loading...";
+    userContainer.textContent = "";
+
+    try {
+        const response = await fetch(
+            "[https://jsonplaceholder.typicode.com/users/1](https://jsonplaceholder.typicode.com/users/1)"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch user");
+        }
+
+        const user = await response.json();
+
+        status.textContent = "User Loaded Successfully";
+
+        userContainer.innerHTML = `
+            <h2>${user.name}</h2>
+            <p>Email: ${user.email}</p>
+            <p>Username: ${user.username}</p>
+        `;
+    } catch (error) {
+        status.textContent = "Error: " + error.message;
+    }
+}
+
+loadBtn.addEventListener("click", loadUser);
+```
+
+#### 🧩 Concepts Used
+
+| Concept | Purpose |
+| :--- | :--- |
+| `async` | Makes function return a Promise |
+| `await` | Waits for Promise result inside `async` function |
+| `fetch()` | Sends HTTP request |
+| `response.ok` | Checks HTTP success status |
+| `response.json()` | Parses JSON response |
+| `try...catch` | Handles errors |
+| `addEventListener()` | Handles button click |
+
+> **Security Note:** Real applications should avoid inserting untrusted API text using `innerHTML`. Use `textContent` or create DOM elements when rendering user-controlled data.
+
+---
+## 09. Common Mistakes
+
+| Mistake | Problem | Solution |
+| :--- | :--- | :--- |
+| Forgetting `return` in Promise chain | Next step may receive `undefined` | Return the result |
+| Forgetting `await` | Promise object may be used instead of its value | Use `await` when needed |
+| Using `await` outside allowed context | Syntax error in ordinary scripts | Use `async` function or supported top-level `await` |
+| Ignoring Promise rejection | Unhandled rejection may occur | Use `catch()` or `try...catch` |
+| Thinking all callbacks are async | Incorrect understanding | Callbacks can be sync or async |
+| Thinking `setTimeout(0)` runs immediately | Callback still waits for scheduling | Understand Event Loop |
+| Using `Promise.all()` for independent error reporting | One rejection short-circuits result | Use `Promise.allSettled()` if all outcomes are needed |
+| Assuming `Promise.race()` returns first success | It returns first settled result | Use `Promise.any()` for first fulfillment |
+| Sequentially awaiting independent tasks | Slower than necessary | Start tasks together and use `Promise.all()` |
+| Forgetting API status check | HTTP error may not reject `fetch` Promise | Check `response.ok` |
+
+---
+
+## 10. Interview Questions
+
+### 🟢 Beginner Level
+
+**Q1. What is Asynchronous JavaScript?**
+> **Answer:** It allows certain operations to complete later without blocking other JavaScript execution while waiting.
+
+**Q2. What is a Callback Function?**
+> **Answer:** A function passed to another function to be called later or at a specific point.
+
+**Q3. What is Callback Hell?**
+> **Answer:** Deeply nested callbacks that make asynchronous code difficult to read and maintain.
+
+**Q4. What is a Promise?**
+> **Answer:** A JavaScript object representing the eventual success or failure of an operation.
+
+**Q5. What are the three Promise states?**
+> **Answer:** Pending, Fulfilled and Rejected.
+
+---
+
+### 🟡 Intermediate Level
+
+**Q6. What is the difference between `then()` and `catch()`?**
+> **Answer:** `then()` handles fulfillment and can optionally handle rejection; `catch()` handles rejection.
+
+**Q7. What is `finally()`?**
+> **Answer:** It executes after a Promise settles, regardless of fulfillment or rejection.
+
+**Q8. What is Promise Chaining?**
+> **Answer:** Connecting multiple Promise processing steps using successive `then()` calls.
+
+**Q9. What is the difference between `Promise.all()` and `Promise.allSettled()`?**
+> **Answer:** `Promise.all()` rejects when an input rejects; `Promise.allSettled()` waits for all inputs to settle and returns each outcome.
+
+**Q10. What is the difference between `Promise.race()` and `Promise.any()`?**
+> **Answer:** `race()` returns the first settled result, while `any()` returns the first fulfilled result.
+
+**Q11. What does `async` do?**
+> **Answer:** It makes a function return a Promise.
+
+**Q12. What does `await` do?**
+> **Answer:** It pauses the surrounding `async` function until the awaited Promise settles.
+
+---
+
+### 🔴 Advanced Level
+
+**Q13. What is the Event Loop?**
+> **Answer:** It coordinates execution between the call stack and queued tasks in the JavaScript host environment.
+
+**Q14. What is the Call Stack?**
+> **Answer:** It tracks currently executing functions.
+
+**Q15. What is a Microtask?**
+> **Answer:** A queued unit of work such as a Promise reaction callback or `queueMicrotask()` callback.
+
+**Q16. What is a Macrotask?**
+> **Answer:** A common informal term for a task such as a timer callback or certain browser event callbacks.
+
+**Q17. Which runs first after synchronous code: Promise callback or `setTimeout` callback?**
+> **Answer:** Typically the Promise reaction microtask runs before the timer task.
+
+**Q18. Does `await` block the whole JavaScript thread?**
+> **Answer:** No. It pauses the surrounding `async` function while other JavaScript work can continue.
+
+**Q19. Why is `async`/`await` easier to read than nested callbacks?**
+> **Answer:** It allows asynchronous code to be written in a sequential style and makes error handling easier with `try...catch`.
+
+**Q20. What is the difference between synchronous and asynchronous callbacks?**
+> **Answer:** A synchronous callback executes during the current function call; an asynchronous callback executes later through scheduling.
+
+---
+
+## 11. Practice Problems
+
+Try solving these problems without looking at the solution.
+
+### 🟢 Beginner Level
+1. Print three messages synchronously.
+2. Use `setTimeout()` to print a message after two seconds.
+3. Create a callback function that prints your name.
+4. Pass a callback into a greeting function.
+5. Create a Promise that resolves successfully.
+6. Create a Promise that rejects with an error.
+7. Handle a Promise using `then()`.
+8. Handle a rejected Promise using `catch()`.
+
+### 🟡 Intermediate Level
+1. Use `finally()` to print a completion message.
+2. Create a Promise chain that doubles a number and adds five.
+3. Demonstrate Callback Hell with three nested timers.
+4. Rewrite Callback Hell using Promises.
+5. Rewrite Promise chaining using `async`/`await`.
+6. Use `Promise.all()` to combine three Promises.
+7. Use `Promise.race()` to compare two timer Promises.
+8. Use `Promise.allSettled()` to handle success and failure.
+9. Use `Promise.any()` to return the first successful result.
+10. Handle async errors using `try...catch`.
+
+### 🔴 Advanced Level
+1. Predict the output of a mixed Promise and `setTimeout` example.
+2. Create a function that fetches data from an API using `async`/`await`.
+3. Handle HTTP errors using `response.ok`.
+4. Fetch two independent API resources concurrently using `Promise.all()`.
+5. Create a loading indicator that appears while data is being fetched.
+6. Create a timeout wrapper using `Promise.race()`.
+7. Build a retry mechanism for a failed async operation.
+8. Create a sequential async task runner.
+9. Demonstrate the difference between Promise microtasks and timer tasks.
+10. Build a complete API Data Loader with error handling.
+
+---
+
+## 12. Revision Checklist
+
+Before moving to the next phase, make sure you understand these topics:
+
+- [ ] Synchronous JavaScript
+- [ ] Asynchronous JavaScript
+- [ ] Synchronous vs Asynchronous
+- [ ] Callback Functions
+- [ ] Asynchronous Callbacks
+- [ ] Callback Hell
+- [ ] Promises
+- [ ] Promise States
+- [ ] `resolve()`
+- [ ] `reject()`
+- [ ] `then()`
+- [ ] `catch()`
+- [ ] `finally()`
+- [ ] Promise Chaining
+- [ ] `Promise.all()`
+- [ ] `Promise.race()`
+- [ ] `Promise.allSettled()`
+- [ ] `Promise.any()`
+- [ ] `async`
+- [ ] `await`
+- [ ] `try...catch`
+- [ ] Async Error Handling
+- [ ] Event Loop
+- [ ] Call Stack
+- [ ] Web APIs
+- [ ] Task Queue
+- [ ] Microtask Queue
+- [ ] Microtask vs Macrotask
+- [ ] API Fetch Practice Project
+
+---
+
+<h2 align="center">🚀 Phase 06 Completed!</h2>
+
+<p align="center">
+  <b>You now understand the foundations of asynchronous JavaScript, Promises, async/await and the Event Loop.</b>
+</p>
+
+<p align="center">
+  Keep Practicing • Keep Building • Keep Pushing to GitHub 🚀
+</p>
+
+---
+
+**Previous Phase:** Phase 05 — JavaScript Events  
+**Next Phase:** Phase 07 — Fetch API, JSON & HTTP Requests  
+**⬅ Back to JavaScript Mastery**
