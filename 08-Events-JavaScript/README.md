@@ -1,10 +1,4 @@
-<h1 align="center">⚡ JS-Master — JavaScript Events</h1>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Format-Markdown%20Notes-success?style=for-the-badge" alt="Markdown Notes">
-  <img src="https://img.shields.io/badge/Language-English%20%2B%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-orange?style=for-the-badge" alt="English + বাংলা">
-</p>
+<h1 align="left">⚡ JS-Master — JavaScript Events</h1>
 
 <p align="center">
   <b>A structured, practical guide to browser events, DOM event flow, user interactions, and real-world event patterns in JavaScript.</b>
