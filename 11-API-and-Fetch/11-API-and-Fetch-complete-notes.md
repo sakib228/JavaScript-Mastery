@@ -1,8 +1,7 @@
-<h1 align="center">🌐 Phase 07 — API & Fetch</h1>
+<h1 align="center">🌐 — API & Fetch</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-API%20%26%20Fetch-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript API Fetch">
-  <img src="https://img.shields.io/badge/Phase-07-blue?style=for-the-badge" alt="Phase 07">
   <img src="https://img.shields.io/badge/Level-Intermediate-green?style=for-the-badge" alt="Level">
 </p>
 
@@ -250,6 +249,263 @@ Content-Type: application/json
   "age": 22,
   "isStudent": true,
   "skills": ["HTML", "CSS", "JavaScript"]
+}
+```
+
+---
+#### 📋 JSON Data Types
+JSON supports:
+- String
+- Number
+- Boolean
+- Array
+- Object
+- Null
+
+#### 💡 Example
+```json
+{
+  "name": "Sakib",
+  "age": 22,
+  "isStudent": true,
+  "skills": ["HTML", "CSS", "JavaScript"],
+  "address": {
+    "city": "Dhaka",
+    "country": "Bangladesh"
+  },
+  "nickname": null
+}
+```
+
+---
+
+### 02.02 JSON Data Structure
+
+#### JSON Object
+```json
+{
+  "name": "Sakib",
+  "age": 22
+}
+```
+> **Note:** JSON object-এর key অবশ্যই double quotes-এর মধ্যে string হতে হবে।
+
+#### JSON Array
+```json
+[
+  "HTML",
+  "CSS",
+  "JavaScript"
+]
+```
+
+#### Array of Objects
+```json
+[
+  {
+    "id": 1,
+    "name": "Sakib"
+  },
+  {
+    "id": 2,
+    "name": "Maruf"
+  },
+  {
+    "id": 3,
+    "name": "Tamim"
+  }
+]
+```
+
+#### 💡 Accessing JavaScript Data
+```javascript
+const users = [
+    {
+        id: 1,
+        name: "Sakib"
+    },
+    {
+        id: 2,
+        name: "Maruf"
+    }
+];
+
+console.log(users[0].name);
+console.log(users[1].name);
+```
+
+**Expected Output:**
+```text
+Sakib
+Maruf
+```
+
+---
+
+### 02.03 `JSON.stringify()`
+
+#### 🇬🇧 English Explanation
+`JSON.stringify()` converts a JavaScript value into a JSON string.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+JavaScript object বা array-কে JSON string-এ convert করতে `JSON.stringify()` ব্যবহার করা হয়।
+
+#### 📌 Syntax
+```javascript
+JSON.stringify(value);
+```
+
+#### 💡 Basic Example
+```javascript
+const user = {
+    name: "Sakib",
+    age: 22
+};
+
+const jsonData = JSON.stringify(user);
+
+console.log(jsonData);
+console.log(typeof jsonData);
+```
+
+**Expected Output:**
+```text
+{"name":"Sakib","age":22}
+string
+```
+
+#### 🎯 Why Do We Use It?
+- API-তে JSON data পাঠাতে
+- Data text format-এ convert করতে
+- JSON-compatible data serialize করতে
+
+#### 💡 Example: Sending Data
+```javascript
+const user = {
+    name: "Sakib",
+    role: "Frontend Developer"
+};
+
+const jsonData = JSON.stringify(user);
+
+console.log(jsonData);
+```
+
+**Expected Output:**
+```text
+{"name":"Sakib","role":"Frontend Developer"}
+```
+
+#### ✨ Pretty JSON
+```javascript
+const user = {
+    name: "Sakib",
+    age: 22,
+    skills: ["HTML", "CSS", "JavaScript"]
+};
+
+const jsonData = JSON.stringify(user, null, 2);
+
+console.log(jsonData);
+```
+
+**Expected Output:**
+```json
+{
+  "name": "Sakib",
+  "age": 22,
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ]
+}
+```
+
+---
+
+### 02.04 `JSON.parse()`
+
+#### 🇬🇧 English Explanation
+`JSON.parse()` converts a valid JSON string into a JavaScript value.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+JSON string-কে JavaScript object বা array-এ convert করতে `JSON.parse()` ব্যবহার করা হয়।
+
+#### 📌 Syntax
+```javascript
+JSON.parse(jsonString);
+```
+
+#### 💡 Basic Example
+```javascript
+const jsonData = '{"name":"Sakib","age":22}';
+
+const user = JSON.parse(jsonData);
+
+console.log(user);
+console.log(user.name);
+console.log(user.age);
+console.log(typeof user);
+```
+
+**Expected Output:**
+```text
+{ name: "Sakib", age: 22 }
+Sakib
+22
+object
+```
+
+> **Important:** Invalid JSON string দিলে `JSON.parse()` `SyntaxError` throw করবে।
+
+#### ⚠️ Error Example
+```javascript
+const jsonData = "{name: Sakib}";
+
+try {
+    const user = JSON.parse(jsonData);
+
+    console.log(user);
+} catch (error) {
+    console.log("Invalid JSON");
+}
+```
+
+**Expected Output:**
+```text
+Invalid JSON
+```
+
+---
+
+### 02.05 JavaScript Object vs JSON
+
+| JavaScript Object | JSON |
+| :--- | :--- |
+| JavaScript-এর data structure | Text-based data format |
+| Key-তে quotes optional হতে পারে | Key double quotes-এ থাকতে হয় |
+| String value single/double quote হতে পারে | String double quotes-এ হতে হয় |
+| Function থাকতে পারে | Function রাখা যায় না |
+| `undefined` থাকতে পারে | `undefined` JSON value নয় |
+| Direct JavaScript-এ ব্যবহার হয় | Data exchange-এর জন্য ব্যবহৃত হয় |
+
+#### 💡 Example: JavaScript Object
+```javascript
+const user = {
+    name: "Sakib",
+    age: 22,
+    greet() {
+        console.log("Hello");
+    }
+};
+```
+
+#### 📄 JSON Equivalent
+```json
+{
+  "name": "Sakib",
+  "age": 22
 }
 ```
 
