@@ -760,3 +760,202 @@ DOM Update
 ```
 
 ---
+### 04.04 Understanding Response Object
+
+| Method / Property | Purpose |
+| :--- | :--- |
+| `response.json()` | JSON body parse করে |
+| `response.text()` | Body text হিসেবে read করে |
+| `response.blob()` | Body Blob হিসেবে read করে |
+
+#### 💡 Example
+```javascript
+fetch("[https://jsonplaceholder.typicode.com/users/1](https://jsonplaceholder.typicode.com/users/1)")
+    .then(function (response) {
+        console.log(response.status);
+        console.log(response.ok);
+        console.log(response.statusText);
+
+        return response.json();
+    })
+    .then(function (data) {
+        console.log(data);
+    });
+```
+
+**Expected Output:**
+```text
+200
+true
+OK
+```
+এরপর user data object print হবে।
+
+> **Important (Response Body):** Response body সাধারণত একবার consume করা যায়। একই response-এর body বারবার `json()` বা `text()` দিয়ে read করার চেষ্টা করলে error হতে পারে।
+
+---
+
+## 05. GET Request
+
+### 05.01 What is GET Request?
+
+#### 🇬🇧 English Explanation
+**GET** is an HTTP method used to retrieve data from a server.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Server থেকে data নেওয়ার জন্য `GET` request ব্যবহার করা হয়। যেমন:
+- User list
+- Product list
+- Country list
+- News
+- Weather data
+
+---
+
+### 05.02 Basic GET Request
+
+#### 💡 Example
+```javascript
+fetch("[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)")
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (users) {
+        console.log(users);
+    })
+    .catch(function (error) {
+        console.log("Error:", error);
+    });
+```
+
+**Expected Output:**
+Array of users:
+```json
+[
+    {
+        "id": 1,
+        "name": "Leanne Graham",
+        "username": "Bret",
+        "email": "Sincere@april.biz"
+    }
+]
+```
+Actual API response-এ আরও user থাকবে।
+
+---
+
+### 05.03 GET with Async Await
+
+#### 💡 Example
+```javascript
+async function getUsers() {
+    const response = await fetch(
+        "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+    );
+
+    const users = await response.json();
+
+    console.log(users);
+}
+
+getUsers();
+```
+
+#### 🔄 Execution Flow
+```text
+getUsers()
+    |
+    ↓
+await fetch()
+    |
+    ↓
+Response Object
+    |
+    ↓
+await response.json()
+    |
+    ↓
+Users Array
+    |
+    ↓
+console.log(users)
+```
+
+> **Important:** এখানে `fetch()` এবং `response.json()` দুই জায়গাতেই `await` ব্যবহার করা হয়েছে, কারণ দুটোই Promise return করে।
+
+---
+
+### 05.04 Display API Data in DOM
+
+#### 📄 HTML
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Users</title>
+</head>
+<body>
+
+    <h1>User List</h1>
+
+    <div id="usersContainer"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
+
+#### ⚙️ JavaScript
+```javascript
+const usersContainer = document.getElementById("usersContainer");
+
+async function getUsers() {
+    const response = await fetch(
+        "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch users");
+    }
+
+    const users = await response.json();
+
+    users.forEach(function (user) {
+        const userCard = document.createElement("div");
+
+        const name = document.createElement("h2");
+        const email = document.createElement("p");
+
+        name.textContent = user.name;
+        email.textContent = user.email;
+
+        userCard.append(name, email);
+
+        usersContainer.appendChild(userCard);
+    });
+}
+
+getUsers().catch(function (error) {
+    usersContainer.textContent = error.message;
+});
+```
+
+#### 🖥️ Expected UI
+```text
+User List
+
+Leanne Graham
+Sincere@april.biz
+
+Ervin Howell
+Shanna@melissa.tv
+
+Clementine Bauch
+Nathan@yesenia.net
+```
+Actual API থেকে আরও user display হবে।
+
+---
