@@ -1,4 +1,4 @@
-<h1 align="center">⚡— Asynchronous JavaScript ⚡— </h1>
+<h1 align="center">⚡— Asynchronous JavaScript —⚡ </h1> 
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-Asynchronous-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript Asynchronous">
