@@ -1,4 +1,4 @@
-<h1 align="center">🌐 — API & Fetch</h1>
+<h1 align="left">🌐 — API & Fetch</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-API%20%26%20Fetch-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript API Fetch">
@@ -507,6 +507,256 @@ const user = {
   "name": "Sakib",
   "age": 22
 }
+```
+
+---
+## 03. HTTP Fundamentals
+
+### 03.01 What is HTTP?
+
+#### 🇬🇧 English Explanation
+**HTTP** stands for **Hypertext Transfer Protocol**. HTTP is a protocol used for communication between clients and servers on the web.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Browser বা frontend application server-এর সঙ্গে কীভাবে request এবং response exchange করবে, তার নিয়মগুলোর মধ্যে HTTP একটি গুরুত্বপূর্ণ protocol।
+
+#### 🔒 HTTPS
+**HTTPS** হলো HTTP-এর secure version, যেখানে TLS ব্যবহার করে communication encrypt করা হয়। Sensitive data transfer করার সময় HTTPS ব্যবহার করা অত্যন্ত গুরুত্বপূর্ণ।
+
+---
+
+### 03.02 HTTP Methods
+
+HTTP Method request-এর intended action নির্দেশ করে।
+
+| Method | Purpose | Example |
+| :--- | :--- | :--- |
+| **GET** | Data retrieve করা | Get all users |
+| **POST** | Data submit/create করা | Create a user |
+| **PUT** | Resource পুরোপুরি replace করা | Replace user |
+| **PATCH** | Resource-এর অংশ update করা | Update user email |
+| **DELETE** | Resource delete করা | Delete user |
+
+- **GET Example:** `GET /users` — Users data retrieve করবে।
+- **POST Example:** `POST /users` — নতুন user create করার request পাঠাবে।
+- **PUT Example:** `PUT /users/1` — User 1-এর resource পুরোপুরি update বা replace করতে পারে।
+- **PATCH Example:** `PATCH /users/1` — User 1-এর নির্দিষ্ট field update করতে পারে।
+- **DELETE Example:** `DELETE /users/1` — User 1 delete করার request পাঠাবে।
+
+> **Important:** HTTP method-এর behavior server API-এর implementation-এর উপরও নির্ভর করে। `GET` request সাধারণত data retrieve করার জন্য ব্যবহৃত হয় এবং intended to be safe; `GET` দিয়ে server-side data change করা উচিত নয়।
+
+---
+
+### 03.03 HTTP Status Codes
+
+#### 🇬🇧 English Explanation
+**HTTP Status Code** is a numeric code returned by a server to indicate the result of an HTTP request.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Server request process করার পর request success হয়েছে, redirect হয়েছে, client-side error হয়েছে নাকি server-side error হয়েছে—তা Status Code দিয়ে বোঝায়।
+
+#### 📂 Status Code Categories
+
+| Range | Category |
+| :--- | :--- |
+| **1xx** | Informational |
+| **2xx** | Success |
+| **3xx** | Redirection |
+| **4xx** | Client Error |
+| **5xx** | Server Error |
+
+#### 📋 Common Status Codes
+
+| Status Code | Meaning |
+| :--- | :--- |
+| **200 OK** | Request successful |
+| **201 Created** | Resource created |
+| **202 Accepted** | Request accepted for processing |
+| **204 No Content** | Successful response with no content |
+| **301 Moved Permanently** | Permanent redirect |
+| **302 Found** | Temporary redirect |
+| **304 Not Modified** | Cached resource can be reused |
+| **400 Bad Request** | Invalid request |
+| **401 Unauthorized** | Authentication required or failed |
+| **403 Forbidden** | Access not allowed |
+| **404 Not Found** | Resource not found |
+| **405 Method Not Allowed** | Method not supported for resource |
+| **409 Conflict** | Request conflicts with current resource state |
+| **422 Unprocessable Content** | Request content cannot be processed |
+| **429 Too Many Requests** | Rate limit exceeded |
+| **500 Internal Server Error** | Server encountered an error |
+| **502 Bad Gateway** | Gateway received an invalid response |
+| **503 Service Unavailable** | Server temporarily unavailable |
+| **504 Gateway Timeout** | Gateway timed out waiting for upstream |
+
+#### 💡 Example
+```javascript
+fetch("[https://jsonplaceholder.typicode.com/users/1](https://jsonplaceholder.typicode.com/users/1)")
+    .then(function (response) {
+        console.log(response.status);
+    });
+```
+
+**Expected Output:**
+```text
+200
+```
+
+---
+
+### 03.04 Request Headers
+
+#### 🇬🇧 English Explanation
+**HTTP Headers** provide additional information about the request or response.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Request Header দিয়ে server-কে request সম্পর্কে অতিরিক্ত information দেওয়া হয়।
+
+#### 📋 Common Headers
+
+| Header | Purpose |
+| :--- | :--- |
+| **Content-Type** | Request body-এর format |
+| **Accept** | Client কোন response format আশা করছে |
+| **Authorization** | Authentication credentials/token |
+| **Cache-Control** | Caching behavior |
+| **User-Agent** | Client software information |
+
+#### 💡 Example
+```javascript
+fetch("[https://example.com/api/users](https://example.com/api/users)", {
+    method: "GET",
+    headers: {
+        Accept: "application/json"
+    }
+});
+```
+
+---
+
+### 03.05 Request Body
+
+#### 🇬🇧 English Explanation
+A **Request Body** contains data sent by the client to the server. It is commonly used with `POST`, `PUT` and `PATCH` requests.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Client যখন server-এ নতুন data পাঠায় বা existing data update করে, তখন সেই data request body-তে পাঠানো হয়।
+
+#### 💡 Example
+```javascript
+const user = {
+    name: "Sakib",
+    email: "sakib@example.com"
+};
+
+fetch("[https://example.com/api/users](https://example.com/api/users)", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify(user)
+});
+```
+এখানে object-টি JSON string হিসেবে request body-তে পাঠানো হচ্ছে।
+
+---
+
+## 04. Fetch API
+
+### 04.01 What is Fetch API?
+
+#### 🇬🇧 English Explanation
+**Fetch API** is a browser interface for making HTTP requests and handling responses asynchronously. It returns a Promise that fulfills with a `Response` object when the response becomes available.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+JavaScript থেকে API-তে HTTP request পাঠানোর জন্য `fetch()` ব্যবহার করা হয়। Fetch API দিয়ে:
+- Data retrieve করা
+- Data send করা
+- API response handle করা
+- JSON data process করা
+- Error handle করা যায়
+
+#### 📌 Syntax
+```javascript
+fetch(url);
+```
+
+#### 💡 Example
+```javascript
+fetch("[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)")
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (data) {
+        console.log(data);
+    })
+    .catch(function (error) {
+        console.log(error);
+    });
+```
+
+---
+
+### 04.02 Fetch Syntax
+```javascript
+fetch(url, options);
+```
+
+#### 📋 Parameters
+
+| Parameter | Description |
+| :--- | :--- |
+| **url** | API endpoint |
+| **options** | Method, headers, body ইত্যাদি request configuration |
+
+#### 💡 Example
+```javascript
+fetch("[https://example.com/api/users](https://example.com/api/users)", {
+    method: "GET",
+    headers: {
+        Accept: "application/json"
+    }
+});
+```
+
+#### ⚙️ Default Behavior
+```javascript
+fetch(url);
+```
+Default method হলো: **`GET`**
+
+---
+
+### 04.03 How Fetch Works
+
+#### 🔄 Step-by-Step
+1. `fetch()` request শুরু করে।
+2. Fetch Promise return করে।
+3. Server response আসলে Promise fulfill হয় এবং `Response` object পাওয়া যায়।
+4. `response.json()` body read করে JSON parse করে।
+5. Parsed data JavaScript value হিসেবে পাওয়া যায় এবং সেই data দিয়ে UI update করা যায়।
+
+#### 🔀 Flow
+```text
+fetch(url)
+    |
+    ↓
+Promise<Response>
+    |
+    ↓
+HTTP Response Received
+    |
+    ↓
+response.json()
+    |
+    ↓
+Promise<Data>
+    |
+    ↓
+JavaScript Data
+    |
+    ↓
+DOM Update
 ```
 
 ---
