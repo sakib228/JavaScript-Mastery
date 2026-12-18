@@ -1,0 +1,256 @@
+<h1 align="center">🌐 Phase 07 — API & Fetch</h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-API%20%26%20Fetch-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript API Fetch">
+  <img src="https://img.shields.io/badge/Phase-07-blue?style=for-the-badge" alt="Phase 07">
+  <img src="https://img.shields.io/badge/Level-Intermediate-green?style=for-the-badge" alt="Level">
+</p>
+
+<p align="center">
+  <b>Learn how to communicate with APIs, work with JSON data, send HTTP requests and build dynamic web applications using Fetch API.</b>
+</p>
+
+---
+
+## 📚 Table of Contents
+
+- [01. Introduction to API](#01-introduction-to-api)
+  - [01.01 What is API?](#0101-what-is-api)
+  - [01.02 Why Do We Use API?](#0102-why-do-we-use-api)
+  - [01.03 How API Works](#0103-how-api-works)
+  - [01.04 API Request and Response](#0104-api-request-and-response)
+- [02. JSON](#02-json)
+  - [02.01 What is JSON?](#0201-what-is-json)
+  - [02.02 JSON Data Structure](#0202-json-data-structure)
+  - [02.03 JSON.stringify()](#0203-jsonstringify)
+  - [02.04 JSON.parse()](#0204-jsonparse)
+  - [02.05 JavaScript Object vs JSON](#0205-javascript-object-vs-json)
+- [03. HTTP Fundamentals](#03-http-fundamentals)
+  - [03.01 What is HTTP?](#0301-what-is-http)
+  - [03.02 HTTP Methods](#0302-http-methods)
+  - [03.03 HTTP Status Codes](#0303-http-status-codes)
+  - [03.04 Request Headers](#0304-request-headers)
+  - [03.05 Request Body](#0305-request-body)
+- [04. Fetch API](#04-fetch-api)
+  - [04.01 What is Fetch API?](#0401-what-is-fetch-api)
+  - [04.02 Fetch Syntax](#0402-fetch-syntax)
+  - [04.03 How Fetch Works](#0403-how-fetch-works)
+  - [04.04 Understanding Response Object](#0404-understanding-response-object)
+- [05. GET Request](#05-get-request)
+  - [05.01 What is GET Request?](#0501-what-is-get-request)
+  - [05.02 Basic GET Request](#0502-basic-get-request)
+  - [05.03 GET with Async Await](#0503-get-with-async-await)
+  - [05.04 Display API Data in DOM](#0504-display-api-data-in-dom)
+- [06. POST Request](#06-post-request)
+  - [06.01 What is POST Request?](#0601-what-is-post-request)
+  - [06.02 POST Request Syntax](#0602-post-request-syntax)
+  - [06.03 POST with Fetch API](#0603-post-with-fetch-api)
+  - [06.04 Sending JSON Data](#0604-sending-json-data)
+- [07. API Error Handling](#07-api-error-handling)
+  - [07.01 What is API Error?](#0701-what-is-api-error)
+  - [07.02 Network Error](#0702-network-error)
+  - [07.03 HTTP Error](#0703-http-error)
+  - [07.04 response.ok](#0704-responseok)
+  - [07.05 try...catch with Fetch](#0705-trycatch-with-fetch)
+- [08. Loading State](#08-loading-state)
+  - [08.01 What is Loading State?](#0801-what-is-loading-state)
+  - [08.02 Managing Loading State](#0802-managing-loading-state)
+  - [08.03 Loading, Success and Error UI](#0803-loading-success-and-error-ui)
+- [09. Async Await with Fetch](#09-async-await-with-fetch)
+  - [09.01 Fetch using async/await](#0901-fetch-using-asyncawait)
+  - [09.02 Sequential API Requests](#0902-sequential-api-requests)
+  - [09.03 Parallel API Requests](#0903-parallel-api-requests)
+- [10. Working with External APIs](#10-working-with-external-apis)
+  - [10.01 What is an External API?](#1001-what-is-an-external-api)
+  - [10.02 API Endpoint](#1002-api-endpoint)
+  - [10.03 API Parameters](#1003-api-parameters)
+  - [10.04 API Documentation](#1004-api-documentation)
+  - [10.05 CORS](#1005-cors)
+  - [10.06 Working with API Data](#1006-working-with-api-data)
+- [11. Complete API Practice Project](#11-complete-api-practice-project)
+- [12. Common API & Fetch Mistakes](#12-common-api--fetch-mistakes)
+- [13. Interview Questions](#13-interview-questions)
+- [14. Practice Problems](#14-practice-problems)
+- [15. Revision Checklist](#15-revision-checklist)
+
+---
+
+## 01. Introduction to API
+
+### 01.01 What is API?
+
+#### 🇬🇧 English Explanation
+**API** stands for **Application Programming Interface**. An API is a defined interface that allows different software applications or components to communicate and exchange data or functionality. A web API allows a client application to communicate with a server over a network.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+**API** হলো এমন একটি interface যার মাধ্যমে এক software অন্য software-এর সঙ্গে communication করতে পারে। ধরো, তুমি একটি Weather App তৈরি করছো। তোমার app নিজে আবহাওয়ার তথ্য সংগ্রহ করছে না। এটি কোনো Weather API থেকে temperature, humidity, location-এর data নিয়ে user-কে দেখাচ্ছে।
+
+#### 🌍 Real-Life Examples
+
+| Application | API Usage |
+| :--- | :--- |
+| **Weather App** | Weather data |
+| **E-commerce Website** | Product and order data |
+| **Facebook Login** | Authentication service |
+| **Google Maps** | Location and map data |
+| **Currency Converter** | Exchange rate data |
+| **News Website** | Latest news |
+| **React Country App** | Country information |
+
+#### 💡 Example
+তোমার frontend request পাঠাতে পারে:
+```text
+[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)
+```
+API response হিসেবে user information দিতে পারে:
+```json
+[
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "email": "leanne@example.com"
+  },
+  {
+    "id": 2,
+    "name": "Ervin Howell",
+    "email": "ervin@example.com"
+  }
+]
+```
+JavaScript এই data ব্যবহার করে webpage-এ user list display করতে পারে।
+
+---
+
+### 01.02 Why Do We Use API?
+
+API ব্যবহার করার কারণ:
+- External data access করা
+- Frontend ও Backend-এর মধ্যে communication করা
+- Database থেকে data retrieve করা
+- Data create, update এবং delete করা
+- Third-party services ব্যবহার করা
+- Dynamic web applications তৈরি করা
+- Application-এর বিভিন্ন component আলাদা রাখা
+
+#### 💡 Real-Life Example
+একটি E-commerce website-এ:
+```text
+Frontend
+   |
+   | Fetch Product Data
+   ↓
+Backend API
+   |
+   | Database Query
+   ↓
+Database
+```
+- Frontend API request পাঠায়।
+- Backend database থেকে data নিয়ে response পাঠায়।
+- Frontend response থেকে product card তৈরি করে।
+
+---
+
+### 01.03 How API Works
+
+#### 🔄 Step-by-Step Process
+1. User website open করে।
+2. JavaScript API endpoint select করে।
+3. Fetch API দিয়ে HTTP request পাঠায়।
+4. Server request receive করে।
+5. Server প্রয়োজনীয় data process করে।
+6. Server HTTP response পাঠায়।
+7. JavaScript response data receive করে।
+8. JSON data JavaScript object বা array-এ convert হয়।
+9. DOM update করে data display করা হয়।
+
+#### 🔀 Flowchart
+```text
+User
+  |
+  ↓
+Frontend Application
+  |
+  ↓
+Fetch API Request
+  |
+  ↓
+Backend Server
+  |
+  ↓
+Database / Service
+  |
+  ↓
+API Response
+  |
+  ↓
+JavaScript Data Processing
+  |
+  ↓
+DOM Update
+  |
+  ↓
+User Sees Data
+```
+
+---
+
+### 01.04 API Request and Response
+
+#### What is Request?
+A **Request** is a message sent from a client to a server asking for data or requesting an action.
+
+#### What is Response?
+A **Response** is the message sent by the server back to the client after processing the request.
+
+#### 📤 Request Example
+```http
+GET /users/1 HTTP/1.1
+Host: example.com
+Accept: application/json
+```
+
+#### 📥 Response Example
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Sakib",
+  "role": "Frontend Developer"
+}
+```
+
+#### 📊 Comparison
+
+| Request | Response |
+| :--- | :--- |
+| Client sends it | Server sends it |
+| Contains request information | Contains result information |
+| Can include method and headers | Contains status and headers |
+| May include a body | May include a body |
+
+---
+
+## 02. JSON
+
+### 02.01 What is JSON?
+
+#### 🇬🇧 English Explanation
+**JSON** stands for **JavaScript Object Notation**. JSON is a lightweight text-based data format used to store and exchange structured data.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+**JSON** হলো data store এবং exchange করার একটি text-based format। API থেকে সাধারণত JSON format-এ data পাওয়া যায়।
+
+#### 💡 Example
+```json
+{
+  "name": "Sakib",
+  "age": 22,
+  "isStudent": true,
+  "skills": ["HTML", "CSS", "JavaScript"]
+}
+```
+
+---
