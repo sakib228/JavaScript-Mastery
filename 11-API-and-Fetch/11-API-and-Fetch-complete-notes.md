@@ -1334,3 +1334,279 @@ loadBtn.addEventListener("click", loadUsers);
 - DOM Manipulation
 
 ---
+## 09. Async Await with Fetch
+
+### 09.01 Fetch using `async`/`await`
+
+#### 💡 Example
+```javascript
+async function getPosts() {
+    const response = await fetch(
+        "[https://jsonplaceholder.typicode.com/posts](https://jsonplaceholder.typicode.com/posts)"
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch posts");
+    }
+
+    const posts = await response.json();
+
+    console.log(posts);
+}
+
+getPosts().catch(function (error) {
+    console.log(error.message);
+});
+```
+
+#### 🔍 Explanation
+
+| Code | Purpose |
+| :--- | :--- |
+| `async function` | Function returns Promise |
+| `await fetch()` | Waits for response |
+| `response.ok` | Checks HTTP success |
+| `await response.json()` | Parses response body |
+| `console.log(posts)` | Displays parsed data |
+
+---
+
+### 09.02 Sequential API Requests
+
+#### 🇬🇧 English Explanation
+**Sequential API requests** are executed one after another, where the next request depends on the previous result or is intentionally started later.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি API request-এর result পাওয়ার পর অন্য request করতে চাইলে sequential request ব্যবহার করা যায়।
+
+#### 💡 Example
+```javascript
+async function getUserAndPosts() {
+    const userResponse = await fetch(
+        "[https://jsonplaceholder.typicode.com/users/1](https://jsonplaceholder.typicode.com/users/1)"
+    );
+
+    if (!userResponse.ok) {
+        throw new Error("Failed to fetch user");
+    }
+
+    const user = await userResponse.json();
+
+    const postsResponse = await fetch(
+        `[https://jsonplaceholder.typicode.com/posts?userId=$](https://jsonplaceholder.typicode.com/posts?userId=$){user.id}`
+    );
+
+    if (!postsResponse.ok) {
+        throw new Error("Failed to fetch posts");
+    }
+
+    const posts = await postsResponse.json();
+
+    console.log("User:", user);
+    console.log("Posts:", posts);
+}
+
+getUserAndPosts().catch(function (error) {
+    console.log(error.message);
+});
+```
+
+#### 🔄 Execution Flow
+```text
+Fetch User
+    |
+    ↓
+User Data Received
+    |
+    ↓
+Get User ID
+    |
+    ↓
+Fetch User Posts
+    |
+    ↓
+Posts Data Received
+```
+এখানে দ্বিতীয় request প্রথম request-এর result-এর উপর depend করছে।
+
+---
+
+### 09.03 Parallel API Requests
+
+#### 🇬🇧 English Explanation
+**Parallel requests** allow independent API requests to start without waiting for one another.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+দুটি API request যদি একে অন্যের result-এর উপর depend না করে, তাহলে দুটো request একসঙ্গে start করা যায়। এতে overall waiting time কমতে পারে।
+
+#### 💡 Example
+```javascript
+async function getData() {
+    const usersPromise = fetch(
+        "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+    );
+
+    const postsPromise = fetch(
+        "[https://jsonplaceholder.typicode.com/posts](https://jsonplaceholder.typicode.com/posts)"
+    );
+
+    const [usersResponse, postsResponse] = await Promise.all([
+        usersPromise,
+        postsPromise
+    ]);
+
+    if (!usersResponse.ok || !postsResponse.ok) {
+        throw new Error("Failed to fetch data");
+    }
+
+    const users = await usersResponse.json();
+    const posts = await postsResponse.json();
+
+    console.log("Users:", users);
+    console.log("Posts:", posts);
+}
+
+getData().catch(function (error) {
+    console.log(error.message);
+});
+```
+
+#### 🔀 Execution Flow
+```text
+              Start
+                |
+        ┌───────┴───────┐
+        ↓               ↓
+    Fetch Users     Fetch Posts
+        ↓               ↓
+        └───────┬───────┘
+                ↓
+           Promise.all
+                ↓
+           Parse JSON
+                ↓
+           Display Data
+```
+
+#### 📊 Sequential vs Parallel
+
+| Sequential | Parallel |
+| :--- | :--- |
+| Request one starts after another | Independent requests start together |
+| Useful when next request depends on previous data | Useful when requests are independent |
+| Can take longer | Can reduce waiting time |
+| Uses multiple `await` steps | Often uses `Promise.all()` |
+
+---
+
+## 10. Working with External APIs
+
+### 10.01 What is an External API?
+
+#### 🇬🇧 English Explanation
+An **External API** is an API provided by another service or organization that your application can access.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+তোমার project-এর বাইরে অন্য কোনো service data বা functionality দেওয়ার জন্য API provide করলে সেটাকে **External API** বলে।
+
+#### 📋 Examples
+- Weather API
+- Country API
+- News API
+- GitHub API
+- Currency API
+- Movie API
+- Product API
+
+---
+
+### 10.02 API Endpoint
+
+#### 🇬🇧 English Explanation
+An **API Endpoint** is a specific URL where an API resource or operation can be accessed.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+API থেকে কোন data নিতে হবে, তার নির্দিষ্ট URL-কে **Endpoint** বলে।
+
+#### 💡 Example
+```text
+[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)
+```
+এখানে:
+- `https://jsonplaceholder.typicode.com` — Base URL
+- `/users` — Endpoint path
+
+#### 📋 More Examples
+- `/users`
+- `/users/1`
+- `/posts`
+- `/posts/1`
+- `/comments`
+
+#### 💡 Fetch Example
+```javascript
+fetch("[https://jsonplaceholder.typicode.com/users/1](https://jsonplaceholder.typicode.com/users/1)")
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (user) {
+        console.log(user);
+    });
+```
+
+---
+
+### 10.03 API Parameters
+
+#### 🇬🇧 English Explanation
+**API Parameters** allow clients to specify additional information about the requested data or operation.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+API request-এর মাধ্যমে অতিরিক্ত condition বা value পাঠাতে Parameters ব্যবহার করা হয়।
+
+#### 🔗 Query Parameters
+Example:
+```text
+[https://jsonplaceholder.typicode.com/posts?userId=1](https://jsonplaceholder.typicode.com/posts?userId=1)
+```
+এখানে `userId=1` একটি Query Parameter।
+
+#### 🔗 Multiple Query Parameters
+```text
+[https://example.com/api/products?category=electronics&limit=10](https://example.com/api/products?category=electronics&limit=10)
+```
+
+#### 💡 Fetch Example
+```javascript
+const url =
+    "[https://jsonplaceholder.typicode.com/posts?userId=1](https://jsonplaceholder.typicode.com/posts?userId=1)";
+
+fetch(url)
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (posts) {
+        console.log(posts);
+    });
+```
+
+#### ⚙️ Dynamic Query Parameters
+```javascript
+const userId = 1;
+
+const url = new URL(
+    "[https://jsonplaceholder.typicode.com/posts](https://jsonplaceholder.typicode.com/posts)"
+);
+
+url.searchParams.set("userId", userId);
+
+fetch(url)
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (posts) {
+        console.log(posts);
+    });
+```
+
+---
