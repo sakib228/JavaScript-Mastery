@@ -959,3 +959,378 @@ Nathan@yesenia.net
 Actual API থেকে আরও user display হবে।
 
 ---
+## 06. POST Request
+
+### 06.01 What is POST Request?
+
+#### 🇬🇧 English Explanation
+**POST** is an HTTP method used to send data to a server to create a new resource.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Server-এ নতুন data পাঠানো বা resource create করার জন্য `POST` request ব্যবহার করা হয়। যেমন:
+- New user registration
+- Create a product
+- Submit a comment
+- Create a post
+
+---
+
+### 06.02 POST Request Syntax
+```javascript
+fetch(url, {
+    method: "POST",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify(data)
+});
+```
+
+#### 📋 Important Parts
+
+| Property / Helper | Purpose |
+| :--- | :--- |
+| `method` | HTTP method specify করে |
+| `headers` | Request information দেয় |
+| `Content-Type` | Body JSON format জানায় |
+| `body` | Server-এ data পাঠায় |
+| `JSON.stringify()` | Object-কে JSON string করে |
+
+---
+
+### 06.03 POST with Fetch API
+
+#### 💡 Example
+```javascript
+const newUser = {
+    name: "Sakib",
+    email: "sakib@example.com"
+};
+
+fetch("[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)", {
+    method: "POST",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify(newUser)
+})
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (data) {
+        console.log(data);
+    })
+    .catch(function (error) {
+        console.log("Error:", error);
+    });
+```
+
+**Expected Output:**
+JSONPlaceholder-এর mock API সাধারণত submitted data-এর সঙ্গে একটি generated ID দিয়ে response দেয়:
+```json
+{
+  "name": "Sakib",
+  "email": "sakib@example.com",
+  "id": 101
+}
+```
+
+> **Important:** JSONPlaceholder একটি testing API। `POST` request-এর response successful দেখালেও data permanent database-এ save হয় না।
+
+---
+
+### 06.04 Sending JSON Data
+
+#### JavaScript Object
+```javascript
+const product = {
+    title: "Laptop",
+    price: 50000,
+    category: "Electronics"
+};
+```
+
+#### Convert to JSON
+```javascript
+const jsonData = JSON.stringify(product);
+
+console.log(jsonData);
+```
+
+**Expected Output:**
+```text
+{"title":"Laptop","price":50000,"category":"Electronics"}
+```
+
+#### Send to Server
+```javascript
+fetch("[https://example.com/api/products](https://example.com/api/products)", {
+    method: "POST",
+
+    headers: {
+        "Content-Type": "application/json"
+    },
+
+    body: JSON.stringify(product)
+});
+```
+
+---
+
+## 07. API Error Handling
+
+### 07.01 What is API Error?
+
+#### 🇬🇧 English Explanation
+An **API Error** occurs when a request fails, the server returns an unsuccessful status, or the response cannot be processed as expected.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+API request করার সময় বিভিন্ন কারণে error হতে পারে। যেমন:
+- Internet connection problem
+- Invalid URL
+- Server unavailable
+- Unauthorized request
+- Resource not found
+- Invalid response data
+
+---
+
+### 07.02 Network Error
+Network error হতে পারে যখন:
+- Internet connection নেই
+- DNS resolution failure হয় এবং server-এর সঙ্গে connection তৈরি করা যায় না
+- Browser CORS policy-এর কারণে response access করতে পারে না
+
+#### 💡 Example
+```javascript
+fetch("[https://invalid-domain-example.com](https://invalid-domain-example.com)")
+    .then(function (response) {
+        return response.json();
+    })
+    .catch(function (error) {
+        console.log("Network Error:", error.message);
+    });
+```
+
+**Expected Behavior:**
+Request fail করলে `catch` block execute হতে পারে:
+```text
+Network Error: Failed to fetch
+```
+Error message browser অনুযায়ী ভিন্ন হতে পারে।
+
+---
+
+### 07.03 HTTP Error
+
+#### 🇬🇧 English Explanation
+An **HTTP Error** occurs when the server returns an unsuccessful HTTP status code, such as `404` or `500`.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Server response পাঠালেও response status error হতে পারে। যেমন:
+- `404 Not Found`
+- `500 Internal Server Error`
+
+> **Important Fetch Behavior:** Fetch API সাধারণত HTTP error status-এর জন্য Promise reject করে না। যেমন `404` response পেলেও `fetch` Promise fulfilled হতে পারে। তাই `response.ok` check করা প্রয়োজন।
+
+---
+
+### 07.04 `response.ok`
+
+#### 🇬🇧 English Explanation
+`response.ok` is a boolean property that is `true` when the HTTP status code is in the `200–299` range.
+
+#### 💡 Example
+```javascript
+async function getData() {
+    const response = await fetch(
+        "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+    );
+
+    if (!response.ok) {
+        throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    console.log(data);
+}
+
+getData();
+```
+
+#### 🔀 How It Works
+```text
+fetch()
+   |
+   ↓
+Response Received
+   |
+   ↓
+Check response.ok
+   |
+   ├── true  → Parse JSON
+   |
+   └── false → Throw Error
+```
+
+---
+
+### 07.05 `try...catch` with Fetch
+
+#### 💡 Complete Example
+```javascript
+async function getUsers() {
+    try {
+        const response = await fetch(
+            "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const users = await response.json();
+
+        console.log(users);
+    } catch (error) {
+        console.log("Something went wrong:", error.message);
+    }
+}
+
+getUsers();
+```
+
+#### 🔄 Error Handling Process
+1. Request পাঠানো হয়।
+2. Network failure হলে `catch` block execute হয়; HTTP error status হলে `response.ok` `false` হয়।
+3. Custom `Error` throw করা হয় এবং `catch` block error handle করে।
+
+> **Important:** `try...catch`-এর ভিতরে `await` করা Promise rejection catch করতে পারে। কিন্তু কোনো Promise `await` না করে return করলে outer `try...catch` সেটার rejection সরাসরি catch করবে না।
+
+---
+
+## 08. Loading State
+
+### 08.01 What is Loading State?
+
+#### 🇬🇧 English Explanation
+**Loading State** represents the period when an application is waiting for data or an operation to complete.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+API request পাঠানোর পর response আসতে কিছু সময় লাগে। এই সময় user-কে জানানো হয় যে data load হচ্ছে। এটাকে **Loading State** বলে।
+
+#### 📊 Common UI States
+
+| State | Meaning |
+| :--- | :--- |
+| **Loading** | Data is being requested |
+| **Success** | Data loaded successfully |
+| **Error** | Request failed |
+| **Empty** | Request successful but no data found |
+
+---
+
+### 08.02 Managing Loading State
+
+#### 💡 Example
+```javascript
+const status = document.getElementById("status");
+
+async function getUsers() {
+    status.textContent = "Loading...";
+
+    try {
+        const response = await fetch(
+            "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load users");
+        }
+
+        const users = await response.json();
+
+        status.textContent = "Users Loaded";
+
+        console.log(users);
+    } catch (error) {
+        status.textContent = error.message;
+    }
+}
+
+getUsers();
+```
+
+#### 🔀 Execution Flow
+```text
+Start Request
+     |
+     ↓
+Loading...
+     |
+     ↓
+Fetch Data
+     |
+     ├── Success → Users Loaded
+     |
+     └── Error → Error Message
+```
+
+---
+
+### 08.03 Loading, Success and Error UI
+
+#### 📄 HTML
+```html
+<h1>API Data</h1>
+
+<button id="loadBtn">Load Users</button>
+
+<p id="status"></p>
+
+<div id="usersContainer"></div>
+```
+
+#### ⚙️ JavaScript
+```javascript
+const loadBtn = document.getElementById("loadBtn");
+const status = document.getElementById("status");
+const usersContainer = document.getElementById("usersContainer");
+
+async function loadUsers() {
+    status.textContent = "Loading...";
+    usersContainer.textContent = "";
+
+    loadBtn.disabled = true;
+
+    try {
+        const response = await fetch(
+            "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+        );
+
+        if (!response.ok) {
+            throw new Error(`Failed: ${response.status}`); }  const users = await response.json();  if (users.length === 0) { status.textContent = "No users found"; return; }  users.forEach(function (user) { const userCard = document.createElement("div");  userCard.textContent = `${user.name} - ${user.email}`;  usersContainer.appendChild(userCard); });  status.textContent = "Data Loaded Successfully"; } catch (error) { status.textContent = `Error: ${error.message}`;
+    } finally {
+        loadBtn.disabled = false;
+    }
+}
+
+loadBtn.addEventListener("click", loadUsers);
+```
+
+#### 🧩 Concepts Used
+- Loading State
+- Success State
+- Error State
+- Empty State
+- Fetch API
+- Async/Await
+- `try...catch...finally`
+- DOM Manipulation
+
+---
