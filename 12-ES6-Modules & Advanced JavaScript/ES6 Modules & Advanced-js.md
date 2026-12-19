@@ -2075,3 +2075,123 @@ renderUsers();
   **Answer:** An iterable provides a `Symbol.iterator` method; an iterator provides a `next()` method that returns iteration results.
 
 ---
+## 13. Practice Problems
+
+### Beginner Level
+1. Create a `Student` class with `name` and `department`.
+2. Create a constructor that initializes `name`, `age` and `role`.
+3. Create three objects from the same class.
+4. Create a class with a `display` method.
+5. Create a parent class and child class using inheritance.
+6. Override a parent method in the child class.
+7. Create a static method that adds two numbers.
+8. Create a getter and setter for a user's `name`.
+9. Use a private field to store account balance.
+10. Create a class with a `deposit` method.
+
+### Intermediate Level
+1. Store user data in a `Map`.
+2. Use an object as a `Map` key.
+3. Remove duplicate values from an array using `Set`.
+4. Create a `WeakMap` that stores metadata for objects.
+5. Create a `WeakSet` to track processed objects.
+6. Create unique IDs using `Symbol`.
+7. Use an Array Iterator and inspect `next()` results.
+8. Build a custom iterable object.
+9. Create a Generator that produces numbers one at a time.
+10. Use a Generator to create a sequence of even numbers.
+
+### Advanced Level
+1. Save a user's theme preference in Local Storage.
+2. Save temporary form progress in Session Storage.
+3. Create and read a cookie.
+4. Build a debounced search input.
+5. Build a throttled scroll event handler.
+6. Compare Debouncing and Throttling with a live example.
+7. Validate a username using RegExp.
+8. Extract all numbers from a string using RegExp.
+9. Split JavaScript code into multiple ES6 modules.
+10. Use named and default exports in one module.
+11. Create a Dynamic Import example.
+12. Build a class-based User Manager.
+13. Use `Map` and `Set` to manage users and roles.
+14. Persist users to Local Storage.
+15. Build a modular search application using Debouncing and RegExp.
+
+### 🎯 Mini Project Challenges
+
+| Project | Concepts |
+| :--- | :--- |
+| **Student Management** | Classes, Constructor |
+| **Bank Account** | Encapsulation, Getters |
+| **User Role Manager** | `Map`, `Set` |
+| **Object Metadata Tracker** | `WeakMap` |
+| **Unique ID Generator** | `Symbol` |
+| **Lazy Number Sequence** | Generator |
+| **Theme Switcher** | Local Storage |
+| **Multi-Step Form** | Session Storage |
+| **Search Suggestions** | Debouncing |
+| **Scroll Tracker** | Throttling |
+| **Username Validator** | RegExp |
+| **Modular Calculator** | ES6 Modules |
+| **Lazy Feature Loader** | Dynamic Import |
+| **Advanced User Manager** | Classes, `Map`, `Set`, Storage, Modules |
+
+---
+
+## 14. Revision Checklist
+
+- [ ] Advanced JavaScript Introduction
+- [ ] Classes
+- [ ] Constructor
+- [ ] Inheritance
+- [ ] `extends`
+- [ ] `super()`
+- [ ] Method Overriding
+- [ ] Encapsulation
+- [ ] Private Fields
+- [ ] Static Methods
+- [ ] Getters and Setters
+- [ ] `Map`
+- [ ] `Set`
+- [ ] `WeakMap`
+- [ ] `WeakSet`
+- [ ] `Symbol`
+- [ ] Well-Known Symbols
+- [ ] Iterators
+- [ ] Iterable Protocol
+- [ ] Generators
+- [ ] `yield`
+- [ ] `next()`
+- [ ] Local Storage
+- [ ] Session Storage
+- [ ] Cookies
+- [ ] Storage Comparison
+- [ ] Debouncing
+- [ ] Throttling
+- [ ] Debouncing vs Throttling
+- [ ] Regular Expressions
+- [ ] Regex Syntax and Flags
+- [ ] `test()`
+- [ ] `match()`
+- [ ] `replace()`
+- [ ] ES6 Modules
+- [ ] Named Export
+- [ ] Default Export
+- [ ] Module Scope
+- [ ] Dynamic Import
+- [ ] Complete Advanced JavaScript Project
+
+---
+
+<h2 align="center">🚀 Phase 08 Completed!</h2>
+<p align="center">
+  <b>You now understand important advanced JavaScript concepts, browser storage, performance techniques and modular application structure.</b>
+</p>
+<p align="center">
+  Keep Practicing • Keep Building • Keep Pushing to GitHub 🚀
+</p>
+
+- **Previous Phase:** Phase 07 — API & Fetch
+- **Next Phase:** Phase 09 — Advanced JavaScript Problem Solving & Projects
+- ⬅ [Back to JavaScript Mastery](../README.md)
