@@ -332,3 +332,470 @@ console.log(student1.name, student1.course);
 ```
 
 ---
+```javascript
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+class Student extends Person {
+    constructor(name, department) {
+        super(name);
+
+        this.department = department;
+    }
+
+    display() {
+        console.log(this.name);
+        console.log(this.department);
+    }
+}
+
+const student1 = new Student("Sakib", "CSE");
+
+student1.display();
+```
+
+**Expected Output:**
+```text
+Sakib
+CSE
+```
+
+#### 🔁 Method Overriding
+Child class parent-এর method নিজের মতো করে redefine করতে পারে।
+
+```javascript
+class Animal {
+    sound() {
+        console.log("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal {
+    sound() {
+        console.log("Dog barks");
+    }
+}
+
+const dog = new Dog();
+
+dog.sound();
+```
+
+**Expected Output:**
+```text
+Dog barks
+```
+
+---
+
+### 02.04 Encapsulation
+
+#### 🇬🇧 English Explanation
+**Encapsulation** means keeping an object's internal state and implementation details controlled behind a public interface. JavaScript supports private class fields using the `#` prefix.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+কোনো object-এর internal data সরাসরি বাইরে থেকে access বা modify করা বন্ধ করে controlled method দিয়ে ব্যবহার করাকে **Encapsulation** বলে।
+
+#### 💡 Example
+```javascript
+class BankAccount {
+    #balance = 0;
+
+    deposit(amount) {
+        if (amount <= 0) {
+            console.log("Invalid amount");
+            return;
+        }
+
+        this.#balance += amount;
+    }
+
+    getBalance() {
+        return this.#balance;
+    }
+}
+
+const account = new BankAccount();
+
+account.deposit(1000);
+
+console.log(account.getBalance());
+```
+
+**Expected Output:**
+```text
+1000
+```
+
+#### ⚠️ Trying to Access Private Field
+```javascript
+console.log(account.#balance);
+```
+এটি class-এর বাইরে private field access করার চেষ্টা। ফলে `SyntaxError` হবে।
+
+#### 🎯 Benefits
+- Internal data protected থাকে
+- Controlled access পাওয়া যায়
+- Invalid state তৈরি হওয়ার সম্ভাবনা কমে
+- Code maintain করা সহজ হয়
+
+#### 🌍 Real-Life Example
+Bank account-এর balance সরাসরি user পরিবর্তন করতে পারবে না। Deposit বা withdraw method দিয়ে balance update করতে হবে।
+
+---
+
+### 02.05 Static Methods
+
+#### 🇬🇧 English Explanation
+**Static methods** belong to the class itself rather than individual instances. They are called using the class name.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Static method object তৈরি না করেই class থেকে call করা যায়।
+
+#### 📌 Syntax
+```javascript
+class ClassName {
+    static methodName() {
+        // Logic
+    }
+}
+
+ClassName.methodName();
+```
+
+#### 💡 Example
+```javascript
+class MathHelper {
+    static add(a, b) {
+        return a + b;
+    }
+}
+
+console.log(MathHelper.add(10, 20));
+```
+
+**Expected Output:**
+```text
+30
+```
+
+> **Important:**
+> ```javascript
+> const helper = new MathHelper();
+> helper.add(10, 20);
+> ```
+> এভাবে call করলে error হবে, কারণ `add()` static method।
+
+#### 🌍 Real-Life Use Cases
+- Utility methods
+- Data validation helpers
+- Factory methods
+- Shared calculations
+
+---
+
+### 02.06 Getters and Setters
+
+#### 🇬🇧 English Explanation
+**Getters and setters** provide controlled access to object properties:
+- **Getter** reads a value.
+- **Setter** updates a value.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+কোনো property-এর value read বা update করার সময় custom logic ব্যবহার করতে getter এবং setter ব্যবহার করা যায়।
+
+#### 💡 Example
+```javascript
+class User {
+    constructor(name) {
+        this._name = name;
+    }
+
+    get name() {
+        return this._name;
+    }
+
+    set name(newName) {
+        if (newName.trim() === "") {
+            console.log("Name cannot be empty");
+            return;
+        }
+
+        this._name = newName;
+    }
+}
+
+const user = new User("Sakib");
+
+console.log(user.name);
+
+user.name = "Tuhin";
+
+console.log(user.name);
+```
+
+**Expected Output:**
+```text
+Sakib
+Tuhin
+```
+
+> **Important:** Getter এবং Setter property-এর মতো ব্যবহার হয়। `user.name` লিখলে getter call হয় এবং `user.name = "Tuhin";` লিখলে setter call হয়। `_name` শুধু naming convention অনুযায়ী internal property বোঝায়; এটি নিজে থেকে private নয়। Actual private field চাইলে `#name` ব্যবহার করতে হবে।
+
+---
+
+## 03. Map and Set Collections
+
+### 03.01 Map
+
+#### 🇬🇧 English Explanation
+A **Map** is a collection of key-value pairs where keys can be values of any type.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+সাধারণ object-এ key সাধারণত string বা symbol হয়। `Map`-এ key হিসেবে string, number, object, function এমনকি অন্য `Map`-ও ব্যবহার করা যায়।
+
+#### 📌 Syntax
+```javascript
+const map = new Map();
+```
+
+#### 💡 Example
+```javascript
+const userMap = new Map();
+
+userMap.set("name", "Sakib");
+userMap.set("age", 22);
+userMap.set("role", "Developer");
+
+console.log(userMap.get("name"));
+console.log(userMap.get("age"));
+console.log(userMap.size);
+```
+
+**Expected Output:**
+```text
+Sakib
+22
+3
+```
+
+#### 📋 Important Map Methods
+
+| Method / Property | Purpose |
+| :--- | :--- |
+| `set(key, value)` | Add or update entry |
+| `get(key)` | Get value |
+| `has(key)` | Check key exists |
+| `delete(key)` | Delete entry |
+| `clear()` | Remove all entries |
+| `size` | Number of entries |
+
+#### 🔄 Iterating Map
+```javascript
+const map = new Map([
+    ["name", "Sakib"],
+    ["role", "Developer"]
+]);
+
+for (const [key, value] of map) {
+    console.log(key, value);
+}
+```
+
+**Expected Output:**
+```text
+name Sakib
+role Developer
+```
+
+#### 🧩 Object as Map Key
+```javascript
+const user1 = { id: 1 };
+const user2 = { id: 2 };
+
+const userMap = new Map();
+
+userMap.set(user1, "Sakib");
+userMap.set(user2, "Tuhin");
+
+console.log(userMap.get(user1));
+console.log(userMap.get(user2));
+```
+
+**Expected Output:**
+```text
+Sakib
+Tuhin
+```
+
+#### 🌍 Real-Life Use Cases
+- User session data
+- Cache
+- Lookup tables
+- Object-based keys
+- Counting repeated items
+
+---
+
+### 03.02 Set
+
+#### 🇬🇧 English Explanation
+A **Set** is a collection of unique values. Duplicate values are automatically ignored.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Array-তে duplicate value থাকতে পারে। `Set`-এ একই value একাধিকবার add করলে একবারই থাকবে।
+
+#### 💡 Example
+```javascript
+const numbers = new Set();
+
+numbers.add(10);
+numbers.add(20);
+numbers.add(10);
+numbers.add(30);
+
+console.log(numbers);
+console.log(numbers.size);
+```
+
+**Expected Output:**
+```text
+Set(3) {10, 20, 30}
+3
+```
+
+#### 🧹 Array থেকে Duplicate Remove
+```javascript
+const numbers = [10, 20, 10, 30, 20, 40];
+
+const uniqueNumbers = [...new Set(numbers)];
+
+console.log(uniqueNumbers);
+```
+
+**Expected Output:**
+```text
+[10, 20, 30, 40]
+```
+
+#### 📋 Set Methods
+
+| Method / Property | Purpose |
+| :--- | :--- |
+| `add(value)` | Add value |
+| `has(value)` | Check value |
+| `delete(value)` | Delete value |
+| `clear()` | Remove all |
+| `size` | Number of values |
+
+#### 🌍 Real-Life Use Cases
+- Remove duplicate data
+- Store unique tags
+- Track visited IDs
+- Store selected categories
+
+---
+
+### 03.03 WeakMap
+
+#### 🇬🇧 English Explanation
+A **WeakMap** stores key-value pairs where keys must be objects or non-registered symbols. Object keys are held weakly, meaning the WeakMap does not keep an otherwise unreachable object alive solely because it is a key.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+`WeakMap`-এর key হিসেবে object ব্যবহার করা যায়। Object-এর অন্য কোনো strong reference না থাকলে garbage collector সেটিকে remove করতে পারে, যদিও সেটি `WeakMap`-এর key ছিল।
+
+#### 💡 Example
+```javascript
+let user = {
+    name: "Sakib"
+};
+
+const weakMap = new WeakMap();
+
+weakMap.set(user, {
+    loginTime: "10:00 AM"
+});
+
+console.log(weakMap.get(user));
+```
+
+**Expected Output:**
+```text
+{
+    loginTime: "10:00 AM"
+}
+```
+
+> **Important:** `WeakMap` সাধারণভাবে object key ব্যবহার করে, এর `size` property নেই, এটি iterable নয় (`keys()`, `values()`, বা `entries()` method নেই), এবং garbage collection-এর সঙ্গে compatible weak references ব্যবহার করে।
+
+#### 🌍 Use Cases
+- Object metadata
+- Private data association
+- DOM element metadata
+- Caching tied to object lifetime
+
+---
+
+### 03.04 WeakSet
+
+#### 🇬🇧 English Explanation
+A **WeakSet** stores unique object references weakly.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+`WeakSet`-এ object রাখা যায়, কিন্তু object reference অন্য কোথাও না থাকলে garbage collector সেটিকে collect করতে পারে।
+
+#### 💡 Example
+```javascript
+let user1 = {
+    name: "Sakib"
+};
+
+const weakSet = new WeakSet();
+
+weakSet.add(user1);
+
+console.log(weakSet.has(user1));
+```
+
+**Expected Output:**
+```text
+true
+```
+
+> **Important:** `WeakSet` object বা non-registered symbol value support করে, iterable নয়, `size` property নেই এবং primitive values store করতে পারে না।
+
+#### 🌍 Use Case
+কোন object আগে process হয়েছে, সেটা track করতে `WeakSet` ব্যবহার করা যায়।
+
+---
+
+## 04. Symbol
+
+### 04.01 What is Symbol?
+
+#### 🇬🇧 English Explanation
+**Symbol** is a primitive data type used to create unique identifiers.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+`Symbol` এমন একটি primitive value, যা unique identifier হিসেবে ব্যবহার করা যায়।
+
+#### 💡 Example
+```javascript
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+
+console.log(id1 === id2);
+```
+
+**Expected Output:**
+```text
+false
+```
+
+#### 🤔 Why?
+দুটো `Symbol`-এর description একই হলেও Symbol value আলাদা।
+
+---
