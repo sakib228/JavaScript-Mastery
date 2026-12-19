@@ -3,7 +3,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/JavaScript-Advanced-yellow?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript Advanced">
   <img src="https://img.shields.io/badge/Level-Advanced-green?style=for-the-badge" alt="Advanced Level">
-  <img src="https://img.shields.io/badge/Language-English%20%2B%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-orange?style=for-the-badge" alt="English + বাংলা">
 </p>
 
 <p align="center">
@@ -202,5 +201,134 @@ A **constructor** is a special method inside a class that runs when a new object
 
 #### 🇧🇩 সহজ বাংলা Explanation
 `new` দিয়ে কোনো class থেকে নতুন object তৈরি করলে ভেতরের `constructor` method স্বয়ংক্রিয়ভাবে চলে এবং object-এর initial property গুলো set করে।
+
+---
+```javascript
+student1.introduce();
+```
+
+**Expected Output:**
+```text
+My name is Sakib
+I am 22 years old
+```
+
+#### 🔍 Line-by-Line Explanation
+- `class Student {` — একটি `Student` class তৈরি করা হচ্ছে।
+- `constructor(name, age) {` — Object তৈরি করার সময় `name` এবং `age` receive করবে।
+- `this.name = name;` — Current object-এর `name` property set করছে।
+- `this.age = age;` — Current object-এর `age` property set করছে।
+- `const student1 = new Student("Sakib", 22);` — `Student` class থেকে নতুন object তৈরি হচ্ছে।
+
+#### 💡 Multiple Objects
+```javascript
+class User {
+    constructor(name, role) {
+        this.name = name;
+        this.role = role;
+    }
+}
+
+const user1 = new User("Sakib", "Frontend Developer");
+const user2 = new User("Tuhin", "Backend Developer");
+
+console.log(user1);
+console.log(user2);
+```
+
+**Expected Output:**
+```text
+User {
+    name: "Sakib",
+    role: "Frontend Developer"
+}
+
+User {
+    name: "Tuhin",
+    role: "Backend Developer"
+}
+```
+
+> **Note:** Browser console object display environment অনুযায়ী ভিন্ন হতে পারে।
+
+---
+
+### 02.03 Inheritance
+
+#### 🇬🇧 English Explanation
+**Inheritance** allows one class to reuse and extend the properties and methods of another class. The class being inherited from is called the **parent** or **base class**. The class that inherits is called the **child** or **derived class**.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি class-এর feature অন্য class-এ ব্যবহার করার জন্য **Inheritance** ব্যবহার করা হয়। ধরো, `Person` class-এর `name` এবং `introduce` method আছে। `Student` class `Person` থেকে inherit করলে `Student`-এর object-ও `name` এবং `introduce` method পাবে।
+
+#### 📌 Syntax
+```javascript
+class Parent {
+    // Parent properties and methods
+}
+
+class Child extends Parent {
+    // Child properties and methods
+}
+```
+
+#### 💡 Basic Example
+```javascript
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+    introduce() {
+        console.log(`My name is ${this.name}`);
+    }
+}
+
+class Student extends Person {
+    study() {
+        console.log("I am studying JavaScript");
+    }
+}
+
+const student1 = new Student("Sakib");
+
+student1.introduce();
+student1.study();
+```
+
+**Expected Output:**
+```text
+My name is Sakib
+I am studying JavaScript
+```
+
+#### 🔍 Explanation
+- `Person` হলো Parent Class।
+- `Student` হলো Child Class।
+- `extends Person` দিয়ে inheritance করা হয়েছে।
+- `Student` parent-এর `introduce()` method ব্যবহার করছে।
+- `Student` নিজের `study()` method-ও ব্যবহার করছে।
+
+#### 🔑 `super()`
+`super()` parent class-এর constructor call করতে ব্যবহৃত হয়। Derived class-এ constructor লিখলে `this` ব্যবহার করার আগে `super()` call করতে হয়।
+
+#### 💡 Example
+```javascript
+class Person {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+class Student extends Person {
+    constructor(name, course) {
+        super(name);
+        this.course = course;
+    }
+}
+
+const student1 = new Student("Sakib", "JS-Master");
+console.log(student1.name, student1.course);
+```
 
 ---
