@@ -799,3 +799,328 @@ false
 দুটো `Symbol`-এর description একই হলেও Symbol value আলাদা।
 
 ---
+### 04.02 Symbol as Object Property
+```javascript
+const userId = Symbol("userId");
+
+const user = {
+    name: "Sakib",
+    [userId]: 101
+};
+
+console.log(user.name);
+console.log(user[userId]);
+```
+
+**Expected Output:**
+```text
+Sakib
+101
+```
+
+> **Important:** Symbol-keyed properties সাধারণত `Object.keys()` এবং `JSON.stringify()` দিয়ে পাওয়া যায় না। তবে `Object.getOwnPropertySymbols()` বা `Reflect.ownKeys()` দিয়ে Symbol property discover করা যায়।
+
+---
+
+### 04.03 Well-Known Symbols
+JavaScript কিছু built-in Symbol ব্যবহার করে language behavior customize করার সুযোগ দেয়।
+
+#### 📋 Examples
+- `Symbol.iterator`
+- `Symbol.toPrimitive`
+- `Symbol.toStringTag`
+- `Symbol.hasInstance`
+
+#### 💡 Example: `Symbol.iterator`
+```javascript
+const numbers = [10, 20, 30];
+
+const iterator = numbers[Symbol.iterator]();
+
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+```
+
+**Expected Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+---
+
+## 05. Iterators and Generators
+
+### 05.01 Iterators
+
+#### 🇬🇧 English Explanation
+An **Iterator** is an object that provides a sequence of values through its `next()` method. Each call to `next()` returns an object containing:
+- `value`
+- `done`
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Iterator এমন একটি object, যেটা একবারে একটি করে value দেয়। `next()` call করলে পরবর্তী value পাওয়া যায়।
+
+#### 💡 Example
+```javascript
+const numbers = [10, 20, 30];
+
+const iterator = numbers[Symbol.iterator]();
+
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+console.log(iterator.next());
+```
+
+**Expected Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+#### 📋 Iterator Result
+
+| Property | Meaning |
+| :--- | :--- |
+| `value` | Current value |
+| `done` | Whether iteration has finished |
+
+---
+
+### 05.02 Iterable Protocol
+
+#### 🇬🇧 English Explanation
+An **iterable** is an object that implements the `Symbol.iterator` method and returns an iterator.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+যে object-এর `Symbol.iterator` method আছে এবং সেটি iterator return করে, তাকে iterable বলে।
+
+#### 📋 Common Iterables
+- Array
+- String
+- Map
+- Set
+
+#### 💡 Example
+```javascript
+const name = "JS";
+
+for (const character of name) {
+    console.log(character);
+}
+```
+
+**Expected Output:**
+```text
+J
+S
+```
+
+#### 🧩 Custom Iterable
+```javascript
+const customIterable = {
+    values: [10, 20, 30],
+
+    [Symbol.iterator]() {
+        let index = 0;
+        const values = this.values;
+
+        return {
+            next() {
+                if (index < values.length) {
+                    return {
+                        value: values[index++],
+                        done: false
+                    };
+                }
+
+                return {
+                    value: undefined,
+                    done: true
+                };
+            }
+        };
+    }
+};
+
+for (const value of customIterable) {
+    console.log(value);
+}
+```
+
+**Expected Output:**
+```text
+10
+20
+30
+```
+
+---
+
+### 05.03 Generators
+
+#### 🇬🇧 English Explanation
+A **Generator Function** is a special function that can pause and resume its execution using the `yield` keyword.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Generator function একবারে সব value return না করে `yield` দিয়ে একটি করে value দিতে পারে। পরে আবার execution resume করা যায়।
+
+#### 📌 Syntax
+```javascript
+function* generatorName() {
+    yield value1;
+    yield value2;
+}
+```
+
+#### 💡 Example
+```javascript
+function* numbers() {
+    yield 10;
+    yield 20;
+    yield 30;
+}
+
+const generator = numbers();
+
+console.log(generator.next());
+console.log(generator.next());
+console.log(generator.next());
+console.log(generator.next());
+```
+
+**Expected Output:**
+```text
+{ value: 10, done: false }
+{ value: 20, done: false }
+{ value: 30, done: false }
+{ value: undefined, done: true }
+```
+
+---
+
+### 05.04 `yield` and `next()`
+- **`yield`**: Generator execution pause করে এবং value produce করে।
+- **`next()`**: Generator execution resume করে এবং পরবর্তী `yield` value return করে।
+
+#### 💡 Example
+```javascript
+function* generateNumbers() {
+    console.log("Start");
+
+    yield 1;
+
+    console.log("Continue");
+
+    yield 2;
+
+    console.log("Finish");
+}
+
+const generator = generateNumbers();
+
+console.log(generator.next());
+console.log(generator.next());
+console.log(generator.next());
+```
+
+**Expected Output:**
+```text
+Start
+{ value: 1, done: false }
+
+Continue
+{ value: 2, done: false }
+
+Finish
+{ value: undefined, done: true }
+```
+
+> **Important:** Generator function call করলে function body সঙ্গে সঙ্গে execute হয় না। এটি একটি Generator Object return করে।
+
+#### 🌍 Real-Life Use Cases
+- Lazy sequences
+- Large data processing
+- Custom iteration
+- Step-by-step execution
+- Infinite sequences
+
+---
+
+## 06. Browser Storage
+
+### 06.01 Local Storage
+
+#### 🇬🇧 English Explanation
+**Local Storage** is browser storage that allows websites to store string data across browser sessions.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Local Storage-এ data রাখলে browser বন্ধ করে আবার খুললেও সাধারণত data থেকে যায়।
+
+#### 💾 Save Data
+```javascript
+localStorage.setItem("username", "Sakib");
+```
+
+#### 📖 Get Data
+```javascript
+const username = localStorage.getItem("username");
+
+console.log(username);
+```
+
+**Expected Output:**
+```text
+Sakib
+```
+
+#### 🗑️ Remove Data
+```javascript
+localStorage.removeItem("username");
+```
+
+#### 🧹 Clear All Data
+```javascript
+localStorage.clear();
+```
+
+#### 🧩 Store Object
+Local Storage শুধু string store করে। Object store করতে JSON ব্যবহার করতে হয়।
+```javascript
+const user = {
+    name: "Sakib",
+    role: "Developer"
+};
+
+localStorage.setItem("user", JSON.stringify(user));
+```
+
+#### 📖 Read Object
+```javascript
+const storedUser = JSON.parse(localStorage.getItem("user"));
+
+console.log(storedUser.name);
+console.log(storedUser.role);
+```
+
+**Expected Output:**
+```text
+Sakib
+Developer
+```
+
+#### 🌍 Real-Life Use Cases
+- Dark Mode Preference
+- Language Preference
+- Shopping Cart Draft
+- User Settings
+- Simple Offline Data
+
+---
