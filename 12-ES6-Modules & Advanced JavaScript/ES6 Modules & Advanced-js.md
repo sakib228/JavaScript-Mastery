@@ -1771,3 +1771,307 @@ Button click করলে:
 - Run browser module projects through a local development server.
 
 ---
+## 10. Complete Advanced JavaScript Project
+
+### Project: Advanced User Manager
+
+#### ✨ Features
+- Create user objects using classes
+- Store users in a `Map`
+- Keep unique roles in a `Set`
+- Save user data in Local Storage
+- Use modules to organize code
+- Add debounced search
+- Validate usernames with RegExp
+- Display user information
+
+#### 📁 Project Structure
+```text
+advanced-user-manager/
+│
+├── index.html
+├── main.js
+├── User.js
+├── storage.js
+└── utils.js
+```
+
+#### `User.js`
+```javascript
+export class User {
+    constructor(id, name, role) {
+        this.id = id;
+        this.name = name;
+        this.role = role;
+    }
+
+    display() {
+        return `${this.name} - ${this.role}`;
+    }
+}
+```
+
+#### `storage.js`
+```javascript
+export function saveUsers(users) {
+    const userArray = Array.from(users.values());
+
+    localStorage.setItem("users", JSON.stringify(userArray));
+}
+
+export function loadUsers() {
+    const storedUsers = localStorage.getItem("users");
+
+    return storedUsers ? JSON.parse(storedUsers) : [];
+}
+```
+
+#### `utils.js`
+```javascript
+export function debounce(callback, delay) {
+    let timer;
+
+    return function (...args) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            callback.apply(this, args);
+        }, delay);
+    };
+}
+
+export const usernamePattern = /^[a-zA-Z0-9_]{3,16}$/;
+```
+
+#### `index.html`
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced User Manager</title>
+</head>
+<body>
+
+    <h1>Advanced User Manager</h1>
+
+    <form id="userForm">
+        <input id="username" placeholder="Username" required>
+        <input id="role" placeholder="Role" required>
+
+        <button type="submit">Add User</button>
+    </form>
+
+    <input id="search" placeholder="Search users">
+
+    <p id="message"></p>
+
+    <ul id="userList"></ul>
+
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>
+```
+
+#### `main.js`
+```javascript
+import { User } from "./User.js";
+
+import { saveUsers, loadUsers } from "./storage.js";
+
+import { debounce, usernamePattern } from "./utils.js";
+
+const userForm = document.getElementById("userForm");
+const usernameInput = document.getElementById("username");
+const roleInput = document.getElementById("role");
+
+const searchInput = document.getElementById("search");
+const message = document.getElementById("message");
+const userList = document.getElementById("userList");
+
+const users = new Map();
+const roles = new Set();
+
+let nextId = 1;
+
+// Load Stored Users
+loadUsers().forEach(function (userData) {
+    const user = new User(
+        userData.id,
+        userData.name,
+        userData.role
+    );
+
+    users.set(user.id, user);
+    roles.add(user.role);
+
+    nextId = Math.max(nextId, user.id + 1);
+});
+
+// Display Users
+function renderUsers(list = users.values()) {
+    userList.textContent = "";
+
+    for (const user of list) {
+        const li = document.createElement("li");
+
+        li.textContent = user.display();
+
+        userList.appendChild(li);
+    }
+}
+
+// Add User
+userForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const username = usernameInput.value.trim();
+    const role = roleInput.value.trim();
+
+    if (!usernamePattern.test(username)) {
+        message.textContent =
+            "Username must be 3-16 characters and contain only letters, numbers or underscore.";
+
+        return;
+    }
+
+    const user = new User(nextId++, username, role);
+
+    users.set(user.id, user);
+    roles.add(user.role);
+
+    saveUsers(users);
+
+    message.textContent = "User added successfully!";
+
+    userForm.reset();
+
+    renderUsers();
+});
+
+// Debounced Search
+const handleSearch = debounce(function () {
+    const searchValue = searchInput.value.toLowerCase();
+
+    const filteredUsers = [...users.values()].filter(function (user) {
+        return user.name.toLowerCase().includes(searchValue);
+    });
+
+    renderUsers(filteredUsers);
+}, 300);
+
+searchInput.addEventListener("input", handleSearch);
+
+// Initial Display
+renderUsers();
+```
+
+#### 🧩 Concepts Used
+
+| Concept | Purpose |
+| :--- | :--- |
+| **Class** | Create `User` objects |
+| **Constructor** | Initialize user properties |
+| **Map** | Store users by ID |
+| **Set** | Store unique roles |
+| **Local Storage** | Persist user data |
+| **JSON.stringify** | Convert array to JSON |
+| **JSON.parse** | Convert JSON back to data |
+| **ES6 Modules** | Organize project files |
+| **Dynamic imports** | Load modules when needed |
+| **Debouncing** | Optimize search |
+| **RegExp** | Validate username |
+| **DOM Manipulation** | Display user data |
+
+> **Important Project Notes:**
+> - This project stores demo user data in Local Storage.
+> - Do not store passwords or sensitive authentication data in Local Storage.
+> - Real applications should validate input on the server as well.
+> - A production project may need duplicate checks, error handling, accessibility improvements and a database.
+
+---
+
+## 11. Common Mistakes
+
+| Mistake | Problem | Solution |
+| :--- | :--- | :--- |
+| Calling static method on instance | Method is not available there | Call it using class name |
+| Accessing private field outside class | `SyntaxError` | Use public methods |
+| Forgetting `super()` in derived constructor | `this` cannot be used before `super()` | Call `super()` first |
+| Treating `_property` as private | It is only a naming convention | Use `#property` |
+| Using object as Map key without same reference | Key lookup fails | Reuse the same object reference |
+| Expecting WeakMap to be iterable | WeakMap has no iteration methods | Use `Map` when iteration is needed |
+| Storing object directly in Local Storage | Object becomes string incorrectly | Use `JSON.stringify()` |
+| Parsing invalid JSON | `SyntaxError` | Validate and handle errors |
+| Storing sensitive tokens in Local Storage | XSS can expose data | Use secure authentication design |
+| Using cookies without security attributes | Risky session behavior | Set suitable `Secure`, `HttpOnly`, `SameSite` attributes |
+| Debouncing without clearing timer | Multiple callbacks may run | Use `clearTimeout` |
+| Throttling without tracking time | Function may execute too frequently | Use timestamps or timer control |
+| Forgetting regex anchors | Pattern may match only part of input | Use `^` and `$` for whole-input validation |
+| Importing without module setup | Browser may fail to load modules | Use `type="module"` |
+| Wrong import path | Module loading error | Check relative path and file extension |
+| Confusing default and named exports | Import error | Match the export type |
+| Assuming Dynamic Import is synchronous | Module value unavailable immediately | Use `await` or `.then()` |
+
+---
+
+## 12. Interview Questions
+
+### Beginner Level
+- **Q1. What is a JavaScript Class?**  
+  **Answer:** A class is a template for creating objects with properties and methods.
+- **Q2. What is a Constructor?**  
+  **Answer:** A special class method that runs when an instance is created and initializes its properties.
+- **Q3. What is Inheritance?**  
+  **Answer:** A mechanism that allows one class to reuse and extend another class's properties and methods.
+- **Q4. What is a Static Method?**  
+  **Answer:** A method that belongs to the class itself rather than its instances.
+- **Q5. What are Getters and Setters?**  
+  **Answer:** Special methods that provide controlled property access and updates.
+
+### Intermediate Level
+- **Q6. What is Encapsulation?**  
+  **Answer:** Encapsulation keeps internal state and implementation details controlled behind an interface.
+- **Q7. What is the difference between Map and Object?**  
+  **Answer:** `Map` supports keys of any type and has built-in collection methods; ordinary object keys are generally strings or symbols.
+- **Q8. What is Set?**  
+  **Answer:** A collection of unique values.
+- **Q9. What is the difference between Map and WeakMap?**  
+  **Answer:** `Map` is iterable and strongly retains its keys; `WeakMap` weakly retains eligible object keys and is not iterable.
+- **Q10. What is Symbol?**  
+  **Answer:** A primitive type used to create unique identifiers.
+- **Q11. What is an Iterator?**  
+  **Answer:** An object that produces values through its `next()` method.
+- **Q12. What is a Generator?**  
+  **Answer:** A special function that can pause and resume execution using `yield`.
+
+### Advanced Level
+- **Q13. What is the difference between Local Storage and Session Storage?**  
+  **Answer:** Local Storage generally persists across sessions; Session Storage is associated with a particular browsing context and session.
+- **Q14. What is a Cookie?**  
+  **Answer:** Small browser-stored data associated with a website and potentially sent with matching HTTP requests.
+- **Q15. What is Debouncing?**  
+  **Answer:** Delaying a function until a specified period passes without another call.
+- **Q16. What is Throttling?**  
+  **Answer:** Limiting how frequently a function executes during repeated calls.
+- **Q17. What is a Regular Expression?**  
+  **Answer:** A pattern used to search, match, validate or replace text.
+- **Q18. What is an ES6 Module?**  
+  **Answer:** A JavaScript file that can encapsulate code and export values for other modules to import.
+- **Q19. What is the difference between Named Export and Default Export?**  
+  **Answer:** A module can have multiple named exports but only one default export.
+- **Q20. What is Dynamic Import?**  
+  **Answer:** A function-like `import()` expression that loads a module on demand and returns a Promise.
+- **Q21. Why are modules useful in large applications?**  
+  **Answer:** They organize code into reusable files with explicit dependencies and module scope.
+- **Q22. What is the difference between Debouncing and Throttling?**  
+  **Answer:** Debouncing waits for repeated calls to stop; throttling limits execution frequency.
+- **Q23. Why is Local Storage not suitable for sensitive authentication data?**  
+  **Answer:** JavaScript can access it, so an XSS vulnerability may expose stored data.
+- **Q24. What is the difference between Iterable and Iterator?**  
+  **Answer:** An iterable provides a `Symbol.iterator` method; an iterator provides a `next()` method that returns iteration results.
+
+---
