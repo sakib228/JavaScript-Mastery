@@ -1124,3 +1124,390 @@ Developer
 - Simple Offline Data
 
 ---
+> **Security Note:** Local Storage-এ password, session token বা sensitive personal information রাখা উচিত নয়। JavaScript access করতে পারে এমন storage XSS হলে exposed হতে পারে।
+
+---
+
+### 06.02 Session Storage
+
+#### 🇬🇧 English Explanation
+**Session Storage** stores string data for a particular browsing context, typically a browser tab.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Session Storage-এ রাখা data সাধারণত ওই tab-এর session চলাকালীন থাকে। Tab বন্ধ করলে session storage data clear হয়ে যায়।
+
+#### 💾 Save Data
+```javascript
+sessionStorage.setItem("currentStep", "2");
+```
+
+#### 📖 Get Data
+```javascript
+const step = sessionStorage.getItem("currentStep");
+
+console.log(step);
+```
+
+**Expected Output:**
+```text
+2
+```
+
+#### 🗑️ Remove Data
+```javascript
+sessionStorage.removeItem("currentStep");
+```
+
+#### 🧹 Clear Data
+```javascript
+sessionStorage.clear();
+```
+
+#### 🌍 Real-Life Use Cases
+- Multi-step form progress
+- Temporary tab-specific state
+- One-session UI state
+- Temporary filters
+
+---
+
+### 06.03 Cookies
+
+#### 🇬🇧 English Explanation
+**Cookies** are small pieces of data stored by the browser and associated with a website. They can be sent to the server with matching HTTP requests, depending on their attributes and browser rules.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Cookie হলো browser-এ রাখা ছোট data, যা website-এর সঙ্গে associated থাকে। কিছু cookie browser request-এর সঙ্গে server-এ পাঠায়।
+
+#### 🍪 Create Cookie
+```javascript
+document.cookie = "username=Sakib; path=/";
+```
+
+#### 📖 Read Cookies
+```javascript
+console.log(document.cookie);
+```
+
+**Expected Output:**
+```text
+username=Sakib
+```
+
+#### ⏳ Cookie Expiration
+```javascript
+document.cookie = "username=Sakib; max-age=3600; path=/";
+```
+`max-age=3600` মানে cookie প্রায় এক ঘণ্টা valid থাকবে।
+
+#### 📋 Cookie Attributes
+
+| Attribute | Purpose |
+| :--- | :--- |
+| `expires` | Expiration date |
+| `max-age` | Lifetime in seconds |
+| `path` | URL path scope |
+| `domain` | Domain scope |
+| `secure` | HTTPS connection-এ পাঠানো |
+| `samesite` | Cross-site request behavior control |
+| `httponly` | JavaScript access বন্ধ; server সেট করে |
+
+#### 🔒 Important Security Concepts
+- `HttpOnly` cookie JavaScript থেকে read করা যায় না।
+- `Secure` cookie HTTPS connection-এর জন্য সীমাবদ্ধ।
+- `SameSite` cross-site cookie behavior নিয়ন্ত্রণে সাহায্য করে।
+- Cookie authentication-এর ক্ষেত্রে server-side security এবং CSRF protection গুরুত্বপূর্ণ।
+
+#### 🌍 Real-Life Use Cases
+- Session Management
+- Authentication-related session identifiers
+- User Preferences
+- Server-side session systems
+
+---
+
+### 06.04 Storage Comparison
+
+| Feature | Local Storage | Session Storage | Cookies |
+| :--- | :--- | :--- | :--- |
+| **Storage type** | Browser storage | Browser storage | Browser cookie store |
+| **Data format** | String | String | String |
+| **Typical lifetime** | Persistent | Tab session | Configurable |
+| **Sent automatically with HTTP requests** | No | No | Matching cookies may be sent |
+| **Capacity** | Usually larger than cookies | Usually larger than cookies | Small |
+| **JavaScript access** | Yes | Yes | Usually, except `HttpOnly` |
+| **Common use** | Preferences | Temporary tab state | Server session and request state |
+
+> **Important:** Local Storage এবং Session Storage দুটোই synchronous API। বড় data বা heavy storage operation-এর জন্য এগুলো UI block করতে পারে। `IndexedDB` বেশি complex structured data-এর জন্য উপযুক্ত হতে পারে।
+
+---
+
+## 07. Performance Optimization
+
+### 07.01 Debouncing
+
+#### 🇬🇧 English Explanation
+**Debouncing** delays the execution of a function until a specified time has passed without another call.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+User বারবার event trigger করলে function সঙ্গে সঙ্গে প্রতিবার execute না করে, user কিছুক্ষণ থামার পর একবার execute করানোকে **Debouncing** বলে।
+
+#### 🌍 Real-Life Example
+Search input-এ user typing করছে। প্রতিটি character-এর জন্য API request না পাঠিয়ে, user typing বন্ধ করার `300ms` পরে request পাঠানো যায়।
+
+#### 💡 Basic Example
+```javascript
+function debounce(callback, delay) {
+    let timer;
+
+    return function (...args) {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            callback.apply(this, args);
+        }, delay);
+    };
+}
+```
+
+#### ⚙️ Usage
+```javascript
+function searchData(value) {
+    console.log("Searching:", value);
+}
+
+const debouncedSearch = debounce(searchData, 300);
+
+debouncedSearch("J");
+debouncedSearch("Ja");
+debouncedSearch("Java");
+debouncedSearch("JavaScript");
+```
+
+**Expected Output:**
+```text
+Searching: JavaScript
+```
+শেষ call-এর `300ms` পরে output হবে, যদি এর মধ্যে আর call না হয়।
+
+#### 🔍 Explanation
+- `clearTimeout(timer);` — আগের scheduled call cancel করে।
+- `setTimeout(...)` — নতুন delay schedule করে।
+
+#### 🌍 Real-Life Use Cases
+- Search Suggestions
+- API Search
+- Form Validation
+- Autosave
+- Window Resize Handling
+
+---
+
+### 07.02 Throttling
+
+#### 🇬🇧 English Explanation
+**Throttling** limits how frequently a function can execute during repeated calls.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+User event বারবার trigger করলেও function নির্দিষ্ট interval-এর আগে execute হতে দেয় না।
+
+#### 💡 Example
+```javascript
+function throttle(callback, delay) {
+    let lastCall = 0;
+
+    return function (...args) {
+        const now = Date.now();
+
+        if (now - lastCall >= delay) {
+            lastCall = now;
+
+            callback.apply(this, args);
+        }
+    };
+}
+```
+
+#### ⚙️ Usage
+```javascript
+function handleScroll() {
+    console.log("Scroll Event Handled");
+}
+
+const throttledScroll = throttle(handleScroll, 1000);
+
+window.addEventListener("scroll", throttledScroll);
+```
+
+#### 🔍 Behavior
+এক সেকেন্ডের মধ্যে অনেক scroll event হলেও function সর্বোচ্চ নির্দিষ্ট interval অনুযায়ী execute হবে।
+
+#### 🌍 Real-Life Use Cases
+- Scroll Event Handling
+- Resize Event Handling
+- Mouse Movement Tracking
+- Continuous UI Updates
+
+---
+
+### 07.03 Debouncing vs Throttling
+
+| Debouncing | Throttling |
+| :--- | :--- |
+| শেষ call-এর পরে delay দিয়ে execute করে | নির্দিষ্ট interval অনুযায়ী execute করে |
+| Repeated calls timer reset করে | Repeated calls execution rate limit করে |
+| Search input-এর জন্য useful | Scroll বা resize-এর জন্য useful |
+| User typing শেষ হলে কাজ করে | User action চলার সময় controlled update দেয় |
+
+> **Interview Tip:**
+> - Debouncing: "Wait until the user stops triggering the event."
+> - Throttling: "Limit how often the function can run."
+
+---
+
+## 08. Regular Expressions
+
+### 08.01 What is RegExp?
+
+#### 🇬🇧 English Explanation
+A **Regular Expression** is a pattern used to search, match, validate or replace text.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+Text-এর মধ্যে নির্দিষ্ট pattern খুঁজতে বা validate করতে Regular Expression ব্যবহার করা হয়।
+
+#### 💡 Example
+```javascript
+const pattern = /javascript/i;
+
+console.log(pattern.test("I am learning JavaScript"));
+```
+
+**Expected Output:**
+```text
+true
+```
+
+#### 🔍 Explanation
+- `/javascript/` — pattern
+- `i` flag — case-insensitive matching
+
+---
+
+### 08.02 Regex Syntax
+
+#### 📋 Common Characters
+
+| Pattern | Meaning |
+| :--- | :--- |
+| `.` | Any character except line terminators by default |
+| `\d` | Digit |
+| `\D` | Non-digit |
+| `\w` | Word character |
+| `\W` | Non-word character |
+| `\s` | Whitespace |
+| `\S` | Non-whitespace |
+| `^` | Start of input |
+| `$` | End of input |
+| `*` | Zero or more |
+| `+` | One or more |
+| `?` | Zero or one |
+| `{n}` | Exactly `n` times |
+| `{n,m}` | Between `n` and `m` times |
+| `[abc]` | One of `a`, `b` or `c` |
+| `[a-z]` | Character in range |
+| `[^abc]` | Not `a`, `b` or `c` |
+| `()` | Capture group |
+| `\|` | OR |
+
+#### 💡 Example: Digits Only
+```javascript
+const pattern = /^\d+$/;
+
+console.log(pattern.test("12345"));
+console.log(pattern.test("123abc"));
+```
+
+**Expected Output:**
+```text
+true
+false
+```
+
+#### 💡 Example: Starts With
+```javascript
+const pattern = /^Hello/;
+
+console.log(pattern.test("Hello World"));
+console.log(pattern.test("World Hello"));
+```
+
+**Expected Output:**
+```text
+true
+false
+```
+
+---
+
+### 08.03 Regex Methods
+
+#### `test()`
+Returns `true` or `false` depending on whether a match is found.
+```javascript
+const pattern = /\d+/;
+
+console.log(pattern.test("JavaScript 2026"));
+```
+**Expected Output:**
+```text
+true
+```
+
+#### `match()`
+Returns match information or `null`.
+```javascript
+const text = "I have 2 apples and 5 oranges";
+
+console.log(text.match(/\d+/g));
+```
+**Expected Output:**
+```text
+["2", "5"]
+```
+
+#### `replace()`
+Replaces matched text.
+```javascript
+const text = "Hello World";
+
+console.log(text.replace(/World/, "JavaScript"));
+```
+**Expected Output:**
+```text
+Hello JavaScript
+```
+
+#### `replaceAll()`
+```javascript
+const text = "cat cat cat";
+
+console.log(text.replaceAll("cat", "dog"));
+```
+**Expected Output:**
+```text
+dog dog dog
+```
+
+#### 📋 Important Flags
+
+| Flag | Meaning |
+| :--- | :--- |
+| `g` | Global matching |
+| `i` | Case-insensitive |
+| `m` | Multiline anchors |
+| `s` | Dot matches line terminators |
+| `u` | Unicode-aware mode |
+| `y` | Sticky matching |
+| `d` | Match indices |
+
+---
