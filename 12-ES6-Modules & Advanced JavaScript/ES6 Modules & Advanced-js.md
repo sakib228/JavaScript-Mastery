@@ -1511,3 +1511,263 @@ dog dog dog
 | `d` | Match indices |
 
 ---
+#### 🇧🇩 সহজ বাংলা Explanation
+বড় JavaScript project-এ সব code একটি file-এ না রেখে আলাদা file-এ ভাগ করা যায়। এক file থেকে function, variable বা class export করে অন্য file-এ import করা যায়।
+
+#### 📁 Example Project Structure
+```text
+12-ES6-Modules/
+│
+├── index.html
+├── main.js
+├── math.js
+├── user.js
+└── utils.js
+```
+
+#### 📄 HTML
+```html
+<script type="module" src="main.js"></script>
+```
+
+> **Important:** Browser-এ ES Modules ব্যবহার করলে সাধারণত project local server দিয়ে চালানো উচিত। `file://` দিয়ে সরাসরি open করলে module loading বা CORS-related সমস্যা হতে পারে।
+
+---
+
+### 09.02 Named Export and Import
+
+#### 🇬🇧 English Explanation
+**Named exports** allow a module to export multiple values by their names.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি file থেকে একাধিক function, variable বা class export করতে চাইলে Named Export ব্যবহার করা যায়।
+
+#### `math.js`
+```javascript
+export function add(a, b) {
+    return a + b;
+}
+
+export function subtract(a, b) {
+    return a - b;
+}
+```
+
+#### `main.js`
+```javascript
+import { add, subtract } from "./math.js";
+
+console.log(add(10, 5));
+console.log(subtract(10, 5));
+```
+
+**Expected Output:**
+```text
+15
+5
+```
+
+> **Important:** Named import-এ export-এর নাম match করতে হয়।
+
+---
+
+### 09.03 Default Export and Import
+
+#### 🇬🇧 English Explanation
+A module can have one **default export**.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি file থেকে প্রধান একটি value বা function export করতে Default Export ব্যবহার করা হয়।
+
+#### `user.js`
+```javascript
+export default function getUser() {
+    return {
+        name: "Sakib",
+        role: "Developer"
+    };
+}
+```
+
+#### `main.js`
+```javascript
+import getUser from "./user.js";
+
+const user = getUser();
+
+console.log(user.name);
+console.log(user.role);
+```
+
+**Expected Output:**
+```text
+Sakib
+Developer
+```
+
+> **Important:** Default import-এর local name নিজের মতো রাখা যায়।
+> ```javascript
+> import fetchUser from "./user.js";
+> ```
+> এখানে `fetchUser` local name, যদিও export করা function-এর নাম `getUser`।
+
+---
+
+### 09.04 Mixed Exports
+একটি module-এ named export এবং default export দুটোই থাকতে পারে।
+
+#### `utils.js`
+```javascript
+export const appName = "JavaScript Mastery";
+
+export function greet(name) {
+    return `Hello ${name}`;
+}
+
+export default function getVersion() {
+    return "1.0.0";
+}
+```
+
+#### `main.js`
+```javascript
+import getVersion, { appName, greet } from "./utils.js";
+
+console.log(appName);
+console.log(greet("Sakib"));
+console.log(getVersion());
+```
+
+**Expected Output:**
+```text
+JavaScript Mastery
+Hello Sakib
+1.0.0
+```
+
+---
+
+### 09.05 Module Scope
+
+#### 🇬🇧 English Explanation
+Variables and functions declared inside a module are scoped to that module unless exported.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+একটি module-এর variable বা function অন্য file-এ সরাসরি access করা যায় না, export না করলে।
+
+#### 💡 Example
+
+#### `secret.js`
+```javascript
+const secret = "Hidden Data";
+
+export function getSecret() {
+    return secret;
+}
+```
+
+#### `main.js`
+```javascript
+import { getSecret } from "./secret.js";
+
+console.log(getSecret());
+```
+
+**Expected Output:**
+```text
+Hidden Data
+```
+`secret` সরাসরি import করা যাবে না, কারণ সেটি export করা হয়নি।
+
+#### 📋 Module Features
+- Module scope
+- Explicit imports and exports
+- Strict mode automatically
+- Module code is deferred in browser HTML by default
+- Import/export dependency structure
+
+---
+
+### 09.06 Dynamic Import
+
+#### 🇬🇧 English Explanation
+**Dynamic Import** loads a module on demand and returns a Promise.
+
+#### 🇧🇩 সহজ বাংলা Explanation
+সব module page load-এর সময় import না করে, প্রয়োজন হলে পরে load করতে চাইলে Dynamic Import ব্যবহার করা হয়।
+
+#### 📌 Syntax
+```javascript
+import("./module.js")
+    .then(function (module) {
+        // Use module
+    });
+```
+
+#### 💡 Example
+
+#### `math.js`
+```javascript
+export function multiply(a, b) {
+    return a * b;
+}
+```
+
+#### `main.js`
+```javascript
+async function loadMath() {
+    const mathModule = await import("./math.js");
+
+    console.log(mathModule.multiply(5, 4));
+}
+
+loadMath();
+```
+
+**Expected Output:**
+```text
+20
+```
+
+#### 🔘 Dynamic Import with Button
+```html
+<button id="loadBtn">Load Math Module</button>
+```
+```javascript
+const button = document.getElementById("loadBtn");
+
+button.addEventListener("click", async function () {
+    const mathModule = await import("./math.js");
+
+    console.log(mathModule.multiply(10, 5));
+});
+```
+
+**Expected Output:**
+Button click করলে:
+```text
+50
+```
+
+#### 🌍 Real-Life Use Cases
+- Lazy Loading
+- Large application code splitting
+- Load feature only when needed
+- Conditional module loading
+- Improve initial load performance
+
+---
+
+### 09.07 Import and Export Best Practices
+- Keep each module focused on one responsibility.
+- Use named exports for multiple related values.
+- Use default export when a module has one primary value.
+- Avoid circular dependencies where possible.
+- Use clear file names.
+- Keep module dependencies organized.
+- Use dynamic import for features that do not need initial loading.
+- Prefer bundlers for production apps with complex module dependencies.
+- Use `type="module"` in browser HTML.
+- Run browser module projects through a local development server.
+
+---
