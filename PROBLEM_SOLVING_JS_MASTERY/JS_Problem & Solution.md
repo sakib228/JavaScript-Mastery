@@ -575,3 +575,331 @@ console.log(isPrime ? "Prime" : "Not Prime");
 Prime
 ```
 
+
+### Explanation
+
+`Math.sqrt(number)` পর্যন্ত divisor check করলেই যথেষ্ট।
+
+---
+
+## Problem 15: Print Prime Numbers
+
+### Problem
+
+Print all prime numbers from 1 to 20.
+
+### Solution
+
+```javascript
+for (let number = 2; number <= 20; number++) {
+    let isPrime = true;
+
+    for (let i = 2; i <= Math.sqrt(number); i++) {
+        if (number % i === 0) {
+            isPrime = false;
+            break;
+        }
+    }
+
+    if (isPrime) {
+        console.log(number);
+    }
+}
+```
+
+### Output
+
+```text
+2
+3
+5
+7
+11
+13
+17
+19
+```
+
+---
+
+## Problem 16: Reverse a Number
+
+### Problem
+
+Reverse the digits of a number.
+
+### Solution
+
+```javascript
+let number = 12345;
+let reversed = 0;
+
+while (number > 0) {
+    const digit = number % 10;
+
+    reversed = reversed * 10 + digit;
+
+    number = Math.floor(number / 10);
+}
+
+console.log(reversed);
+```
+
+### Output
+
+```text
+54321
+```
+
+### Explanation
+
+```text
+12345 % 10 = 5
+1234 % 10 = 4
+123 % 10 = 3
+12 % 10 = 2
+1 % 10 = 1
+```
+
+প্রতিবার শেষ digit বের করে reversed number তৈরি করা হয়েছে।
+
+---
+
+## Problem 17: Sum of Digits
+
+### Problem
+
+Find the sum of digits of a number.
+
+### Solution
+
+```javascript
+let number = 1234;
+let sum = 0;
+
+while (number > 0) {
+    const digit = number % 10;
+
+    sum += digit;
+
+    number = Math.floor(number / 10);
+}
+
+console.log(sum);
+```
+
+### Output
+
+```text
+10
+```
+
+### Explanation
+
+```text
+1 + 2 + 3 + 4 = 10
+```
+
+---
+
+## Problem 18: Count Digits
+
+### Problem
+
+Count the digits in a number.
+
+### Solution 1: Using While Loop
+
+```javascript
+let number = 12345;
+let count = 0;
+
+while (number > 0) {
+    number = Math.floor(number / 10);
+    count++;
+}
+
+console.log(count);
+```
+
+### Output
+
+```text
+5
+```
+
+### Important Edge Case
+
+Number `0`-এর digit count হলো 1।
+
+Negative number হলে sign বাদ দিয়ে digit count করতে হবে।
+
+### Solution 2: Using Math.abs() and toString()
+
+```javascript
+const number = -12345;
+
+const count = Math.abs(number).toString().length;
+
+console.log(count);
+```
+
+### Output
+
+```text
+5
+```
+
+---
+
+## Problem 19: Armstrong Number
+
+### Problem
+
+Check whether a number is an Armstrong number.
+
+### Definition
+
+একটি number-এর প্রতিটি digit-কে মোট digit count-এর power-এ উন্নীত করে যোগ করলে original number পাওয়া গেলে সেটি Armstrong number।
+
+### Example
+
+```text
+153 = 1³ + 5³ + 3³
+153 = 1 + 125 + 27
+153 = 153
+```
+
+### Solution
+
+```javascript
+const number = 153;
+
+const digits = number.toString().split("");
+
+const power = digits.length;
+
+let sum = 0;
+
+for (let i = 0; i < digits.length; i++) {
+    sum += Number(digits[i]) ** power;
+}
+
+if (sum === number) {
+    console.log("Armstrong Number");
+} else {
+    console.log("Not Armstrong Number");
+}
+```
+
+### Output
+
+```text
+Armstrong Number
+```
+
+### Examples
+
+```text
+153  → Armstrong
+370  → Armstrong
+371  → Armstrong
+9474 → Armstrong
+123  → Not Armstrong
+```
+
+---
+
+## Problem 20: Find GCD
+
+### Problem
+
+Find the Greatest Common Divisor of two numbers.
+
+### Definition
+
+GCD হলো দুইটি number-এর সবচেয়ে বড় common divisor।
+
+### Solution: Euclidean Algorithm
+
+```javascript
+let a = 48;
+let b = 18;
+
+while (b !== 0) {
+    const remainder = a % b;
+
+    a = b;
+    b = remainder;
+}
+
+console.log(a);
+```
+
+### Output
+
+```text
+6
+```
+
+### Explanation
+
+```text
+48 % 18 = 12
+18 % 12 = 6
+12 % 6 = 0
+
+GCD = 6
+```
+
+---
+
+## Problem 21: Find LCM
+
+### Problem
+
+Find the Least Common Multiple of two numbers.
+
+### Formula
+
+```text
+LCM × GCD = a × b
+```
+
+### Solution
+
+```javascript
+let a = 12;
+let b = 18;
+
+const originalA = a;
+const originalB = b;
+
+while (b !== 0) {
+    const remainder = a % b;
+
+    a = b;
+    b = remainder;
+}
+
+const gcd = a;
+
+const lcm = (originalA * originalB) / gcd;
+
+console.log(lcm);
+```
+
+### Output
+
+```text
+36
+```
+
+### Explanation
+
+```text
+GCD(12, 18) = 6
+
+LCM = (12 × 18) / 6
+LCM = 36
+```
