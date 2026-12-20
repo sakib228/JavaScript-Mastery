@@ -186,3 +186,392 @@ if (a >= b && a >= c) {
 - দুইটি condition true হলে overall condition true।
 - যে number সবগুলোর চেয়ে বড়, সেটি print হবে।
 
+---
+
+## Problem 05: Swap Two Variables
+
+### Problem
+
+Swap the values of two variables.
+
+### Solution 1: Using a Temporary Variable
+
+```javascript
+let a = 10;
+let b = 20;
+
+let temp = a;
+
+a = b;
+b = temp;
+
+console.log(a);
+console.log(b);
+```
+
+### Output
+
+```text
+20
+10
+```
+
+### Solution 2: Using Array Destructuring
+
+```javascript
+let a = 10;
+let b = 20;
+
+[a, b] = [b, a];
+
+console.log(a, b);
+```
+
+### Output
+
+```text
+20 10
+```
+
+---
+
+## Problem 06: Reverse a String
+
+### Problem
+
+Reverse a string without using a built-in reverse method.
+
+### Solution
+
+```javascript
+const text = "hello";
+let reversed = "";
+
+for (let i = text.length - 1; i >= 0; i--) {
+    reversed += text[i];
+}
+
+console.log(reversed);
+```
+
+### Output
+
+```text
+olleh
+```
+
+### Explanation
+
+String-এর শেষ index থেকে প্রথম index পর্যন্ত loop চালানো হয়েছে।
+
+---
+
+## Problem 07: Check Palindrome
+
+### Problem
+
+Check whether a string reads the same forward and backward.
+
+### Solution
+
+```javascript
+const text = "madam";
+
+let reversed = "";
+
+for (let i = text.length - 1; i >= 0; i--) {
+    reversed += text[i];
+}
+
+if (text === reversed) {
+    console.log("Palindrome");
+} else {
+    console.log("Not Palindrome");
+}
+```
+
+### Output
+
+```text
+Palindrome
+```
+
+### Examples
+
+```text
+madam → Palindrome
+level → Palindrome
+hello → Not Palindrome
+```
+
+---
+
+## Problem 08: Count Vowels
+
+### Problem
+
+Count vowels in a string.
+
+### Solution
+
+```javascript
+const text = "javascript";
+let count = 0;
+
+for (let i = 0; i < text.length; i++) {
+    const char = text[i].toLowerCase();
+
+    if (
+        char === "a" ||
+        char === "e" ||
+        char === "i" ||
+        char === "o" ||
+        char === "u"
+    ) {
+        count++;
+    }
+}
+
+console.log(count);
+```
+
+### Output
+
+```text
+3
+```
+
+### Explanation
+
+`javascript`-এ vowel হলো `a`, `a`, `i` — মোট ৩টি।
+
+---
+
+## Problem 09: Factorial
+
+### Problem
+
+Find the factorial of a number.
+
+### Formula
+
+```text
+5! = 5 × 4 × 3 × 2 × 1 = 120
+```
+
+### Solution
+
+```javascript
+const number = 5;
+let factorial = 1;
+
+for (let i = 1; i <= number; i++) {
+    factorial *= i;
+}
+
+console.log(factorial);
+```
+
+### Output
+
+```text
+120
+```
+
+### Important
+
+`0! = 1`
+
+---
+
+## Problem 10: Fibonacci Series
+
+### Problem
+
+Print the first 10 Fibonacci numbers.
+
+### Solution
+
+```javascript
+let a = 0;
+let b = 1;
+
+for (let i = 0; i < 10; i++) {
+    console.log(a);
+
+    const next = a + b;
+
+    a = b;
+    b = next;
+}
+```
+
+### Output
+
+```text
+0
+1
+1
+2
+3
+5
+8
+13
+21
+34
+```
+
+### Explanation
+
+প্রতিটি নতুন number আগের দুইটি number-এর যোগফল।
+
+---
+
+## Problem 11: Find Maximum in an Array
+
+### Problem
+
+Find the largest number in an array without using `Math.max()`.
+
+### Solution
+
+```javascript
+const numbers = [10, 25, 7, 80, 45];
+
+let max = numbers[0];
+
+for (let i = 1; i < numbers.length; i++) {
+    if (numbers[i] > max) {
+        max = numbers[i];
+    }
+}
+
+console.log(max);
+```
+
+### Output
+
+```text
+80
+```
+
+### Explanation
+
+- প্রথম element-কে initial maximum ধরা হয়েছে।
+- প্রতিটি element-এর সঙ্গে compare করা হয়েছে।
+- বড় value পাওয়া গেলে `max` update হয়েছে।
+
+---
+
+## Problem 12: Remove Duplicate Values
+
+### Problem
+
+Remove duplicate numbers from an array.
+
+### Solution 1: Using Loop and includes()
+
+```javascript
+const numbers = [1, 2, 2, 3, 4, 4, 5];
+
+const uniqueNumbers = [];
+
+for (let i = 0; i < numbers.length; i++) {
+    if (!uniqueNumbers.includes(numbers[i])) {
+        uniqueNumbers.push(numbers[i]);
+    }
+}
+
+console.log(uniqueNumbers);
+```
+
+### Output
+
+```javascript
+[1, 2, 3, 4, 5]
+```
+
+### Solution 2: Using Set
+
+```javascript
+const numbers = [1, 2, 2, 3, 4, 4, 5];
+
+const uniqueNumbers = [...new Set(numbers)];
+
+console.log(uniqueNumbers);
+```
+
+### Output
+
+```javascript
+[1, 2, 3, 4, 5]
+```
+
+---
+
+# 02. Number Problems
+
+## Problem 13: Positive, Negative or Zero
+
+### Problem
+
+Determine whether a number is positive, negative or zero.
+
+### Solution
+
+```javascript
+const number = -5;
+
+if (number > 0) {
+    console.log("Positive");
+} else if (number < 0) {
+    console.log("Negative");
+} else {
+    console.log("Zero");
+}
+```
+
+### Output
+
+```text
+Negative
+```
+
+---
+
+## Problem 14: Check Prime Number
+
+### Problem
+
+Check whether a number is prime.
+
+### Definition
+
+Prime number হলো ১-এর চেয়ে বড় এমন number, যার divisor শুধু ১ এবং নিজে।
+
+### Solution
+
+```javascript
+const number = 7;
+let isPrime = true;
+
+if (number <= 1) {
+    isPrime = false;
+} else {
+    for (let i = 2; i <= Math.sqrt(number); i++) {
+        if (number % i === 0) {
+            isPrime = false;
+            break;
+        }
+    }
+}
+
+console.log(isPrime ? "Prime" : "Not Prime");
+```
+
+### Output
+
+```text
+Prime
+```
+
