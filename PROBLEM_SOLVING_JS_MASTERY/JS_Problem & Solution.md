@@ -903,3 +903,210 @@ GCD(12, 18) = 6
 LCM = (12 × 18) / 6
 LCM = 36
 ```
+
+---
+
+## Problem 22: Check Perfect Number
+
+### Problem
+
+Check whether a number is a perfect number.
+
+### Definition
+
+যে number-এর proper divisors-এর sum number-এর সমান, সেটি Perfect Number।
+
+### Example
+
+```text
+6-এর proper divisors:
+1, 2, 3
+
+1 + 2 + 3 = 6
+```
+
+### Solution
+
+```javascript
+const number = 6;
+let sum = 0;
+
+for (let i = 1; i < number; i++) {
+    if (number % i === 0) {
+        sum += i;
+    }
+}
+
+if (sum === number) {
+    console.log("Perfect Number");
+} else {
+    console.log("Not Perfect Number");
+}
+```
+
+### Output
+
+```text
+Perfect Number
+```
+
+### Examples
+
+```text
+6  → Perfect
+28 → Perfect
+12 → Not Perfect
+```
+
+---
+
+## Problem 23: Decimal to Binary
+
+### Problem
+
+Convert a decimal number into binary without using `toString(2)`.
+
+### Solution 1: Using While Loop
+
+```javascript
+let number = 10;
+let binary = "";
+
+while (number > 0) {
+    const remainder = number % 2;
+
+    binary = remainder + binary;
+
+    number = Math.floor(number / 2);
+}
+
+console.log(binary);
+```
+
+### Output
+
+```text
+1010
+```
+
+### Explanation
+
+```text
+10 ÷ 2 → remainder 0
+5 ÷ 2  → remainder 1
+2 ÷ 2  → remainder 0
+1 ÷ 2  → remainder 1
+
+Binary = 1010
+```
+
+### Solution 2: Using toString()
+
+```javascript
+const number = 10;
+
+console.log(number.toString(2));
+```
+
+### Output
+
+```text
+1010
+```
+
+---
+
+## Problem 24: Find Power Without Math.pow()
+
+### Problem
+
+Calculate `2` to the power of `5` without using `Math.pow()` or `**`.
+
+### Solution
+
+```javascript
+const base = 2;
+const exponent = 5;
+
+let result = 1;
+
+for (let i = 1; i <= exponent; i++) {
+    result *= base;
+}
+
+console.log(result);
+```
+
+### Output
+
+```text
+32
+```
+
+### Explanation
+
+```text
+1 × 2 = 2
+2 × 2 = 4
+4 × 2 = 8
+8 × 2 = 16
+16 × 2 = 32
+```
+
+---
+
+# 03. Revision Checklist
+
+Use this checklist to track your problem-solving progress.
+
+- [ ] Loop Logic
+- [ ] Sum of Numbers
+- [ ] Even / Odd
+- [ ] Largest Number
+- [ ] Variable Swapping
+- [ ] String Reversal
+- [ ] Palindrome
+- [ ] Vowel Counting
+- [ ] Factorial
+- [ ] Fibonacci
+- [ ] Array Maximum
+- [ ] Remove Duplicates
+- [ ] Positive / Negative / Zero
+- [ ] Prime Number
+- [ ] Prime Number Series
+- [ ] Reverse Number
+- [ ] Sum of Digits
+- [ ] Count Digits
+- [ ] Armstrong Number
+- [ ] GCD
+- [ ] LCM
+- [ ] Perfect Number
+- [ ] Decimal to Binary
+- [ ] Power Calculation
+
+---
+
+# 04. Keep Practicing
+
+> **Understand the logic first → Write code yourself → Test edge cases → Compare with the solution.**
+
+### Problem-Solving Strategy
+
+1. Understand the problem.
+2. Identify the input and expected output.
+3. Break the problem into smaller steps.
+4. Write the logic using pseudocode.
+5. Implement the solution in JavaScript.
+6. Test with different inputs.
+7. Check edge cases.
+8. Optimize your solution when possible.
+
+### Final Reminder
+
+**Consistency is the key to becoming a better programmer.**
+
+Keep practicing every day and focus on understanding the logic rather than memorizing code.
+
+---
+
+**Happy Coding! 🚀**
