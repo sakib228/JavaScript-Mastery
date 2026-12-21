@@ -1148,3 +1148,191 @@ console.log(findPair([2, 7, 11, 15], 9));
 [⬆ Back to Top](#-table-of-contents)
 
 ---
+### 02.14 Sort Array Without `sort()`
+
+#### Solution (Bubble Sort)
+```javascript
+        if (result[j] > result[j + 1]) {
+            const temp = result[j];
+
+            result[j] = result[j + 1];
+            result[j + 1] = temp;
+        }
+    }
+
+    return result;
+}
+
+console.log(bubbleSort([5, 2, 8, 1, 3]));
+```
+
+#### Expected Output
+```text
+[1, 2, 3, 5, 8]
+```
+
+#### Explanation
+- পাশের দুটি element compare করা হয়। বড় number ছোট number-এর আগে থাকলে swap করা হয়।
+- প্রতিটি pass-এ সবচেয়ে বড় number শেষের দিকে চলে যায়।
+
+> **Important:** Bubble Sort-এর worst-case time complexity হলো `O(n²)`. এটি learning-এর জন্য ভালো, কিন্তু বড় array sort করার জন্য efficient নয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.15 Merge Two Sorted Arrays
+
+**Problem:** Merge two sorted arrays into one sorted array without using `sort()`.
+
+#### Example
+- **Input:**
+  - `[1, 3, 5]`
+  - `[2, 4, 6]`
+- **Output:** `[1, 2, 3, 4, 5, 6]`
+
+#### Solution
+```javascript
+function mergeSortedArrays(arr1, arr2) {
+    const result = [];
+
+    let i = 0;
+    let j = 0;
+
+    while (i < arr1.length && j < arr2.length) {
+        if (arr1[i] < arr2[j]) {
+            result.push(arr1[i]);
+            i++;
+        } else {
+            result.push(arr2[j]);
+            j++;
+        }
+    }
+
+    while (i < arr1.length) {
+        result.push(arr1[i]);
+        i++;
+    }
+
+    while (j < arr2.length) {
+        result.push(arr2[j]);
+        j++;
+    }
+
+    return result;
+}
+
+console.log(mergeSortedArrays([1, 3, 5], [2, 4, 6]));
+```
+
+#### Expected Output
+```text
+[1, 2, 3, 4, 5, 6]
+```
+
+#### Explanation
+- `i` প্রথম array-এর index track করে।
+- `j` দ্বিতীয় array-এর index track করে। দুই array-এর current value compare করে ছোট value `result`-এ push হয়।
+- কোনো array শেষ হয়ে গেলে অন্য array-এর remaining values push হয়।
+
+#### Time Complexity
+- `O(n + m)` — এখানে `n` এবং `m` হলো দুই array-এর length।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+## 03. Problem Solving Tips
+
+### String Problems-এর জন্য
+- `split()`
+- `join()`
+- `slice()`
+- `substring()`
+- `includes()`
+- `indexOf()`
+- `lastIndexOf()`
+- `replace()`
+- `trim()`
+- `toLowerCase()`
+- `toUpperCase()`
+- `map()`
+- `filter()`
+- `Set`
+- Regular Expressions
+
+### Array Problems-এর জন্য
+- `for`
+- `for...of`
+- `map()`
+- `filter()`
+- `find()`
+- `reduce()`
+- `forEach()`
+- `slice()`
+- `splice()`
+- `concat()`
+- `sort()`
+- `flat()`
+- `Set`
+- `Object`
+- `push()`
+- `pop()`
+- `shift()`
+- `unshift()`
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+## 04. Revision Checklist
+
+### String
+- [ ] Reverse String
+- [ ] Palindrome
+- [ ] Count Vowels
+- [ ] Count Consonants
+- [ ] Character Frequency
+- [ ] Remove Spaces
+- [ ] Capitalize Words
+- [ ] First Non-Repeating Character
+- [ ] Duplicate Characters
+- [ ] Anagram
+- [ ] Longest Word
+- [ ] Count Words
+- [ ] Replace Spaces
+- [ ] Title Case
+- [ ] Count Substring Occurrences
+
+### Array
+- [ ] Sum of Elements
+- [ ] Maximum and Minimum
+- [ ] Reverse Array
+- [ ] Remove Duplicates
+- [ ] Element Frequency
+- [ ] Second Largest
+- [ ] Flatten Array
+- [ ] Rotate Array
+- [ ] Chunk Array
+- [ ] Common Elements
+- [ ] Missing Number
+- [ ] Move Zeros
+- [ ] Pair Sum
+- [ ] Bubble Sort
+- [ ] Merge Sorted Arrays
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+<h2 align="center">🚀 30 Problems Completed!</h2>
+<p align="center">
+  <b>Practice First • Understand the Logic • Write Code Yourself • Keep Building</b>
+</p>
+
+| Navigation | Topic |
+|---|---|
+| **Previous** | JavaScript Fundamentals & Operators |
+| **Next** | Advanced Problem Solving & Mini Projects |
+
+[⬅ Back to JavaScript Mastery](../README.md)
