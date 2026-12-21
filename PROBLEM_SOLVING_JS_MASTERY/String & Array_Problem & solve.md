@@ -710,3 +710,290 @@ console.log(findMaxMin([12, 5, 30, 8, 2]));
 [⬆ Back to Top](#-table-of-contents)
 
 ---
+#### Explanation
+- প্রথম element-কে initial `max` এবং `min` ধরা হয়। এরপর প্রতিটি number compare করে update করা হয়।
+
+> **Note:** Empty array হলে এই solution-এর জন্য আলাদা validation প্রয়োজন।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.03 Reverse an Array
+
+**Problem:** Reverse an array without using `reverse()`.
+
+#### Example
+- **Input:** `[1, 2, 3, 4, 5]`
+- **Output:** `[5, 4, 3, 2, 1]`
+
+#### Solution
+```javascript
+function reverseArray(arr) {
+    const reversed = [];
+
+    for (let i = arr.length - 1; i >= 0; i--) {
+        reversed.push(arr[i]);
+    }
+
+    return reversed;
+}
+
+console.log(reverseArray([1, 2, 3, 4, 5]));
+```
+
+#### Expected Output
+```javascript
+[5, 4, 3, 2, 1]
+```
+
+#### Explanation
+- শেষ index থেকে শুরু করে প্রথম index পর্যন্ত element নতুন array-তে `push` করা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.04 Remove Duplicate Elements
+
+**Problem:** Remove duplicate values from an array.
+
+#### Example
+- **Input:** `[1, 2, 2, 3, 4, 4, 5]`
+- **Output:** `[1, 2, 3, 4, 5]`
+
+#### Solution
+```javascript
+function removeDuplicates(arr) {
+    return [...new Set(arr)];
+}
+
+console.log(removeDuplicates([1, 2, 2, 3, 4, 4, 5]));
+```
+
+#### Expected Output
+```javascript
+[1, 2, 3, 4, 5]
+```
+
+#### Explanation
+- `Set` unique value রাখে।
+- Duplicate value store করে না।
+- Spread operator (`...`) `Set`-এর values array-তে নিয়ে আসে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.05 Count Element Frequency
+
+**Problem:** Count how many times each element appears in an array.
+
+#### Example
+- **Input:** `["apple", "banana", "apple", "orange", "banana", "apple"]`
+- **Output:**
+```text
+apple: 3
+banana: 2
+orange: 1
+```
+
+#### Solution
+```javascript
+function arrayFrequency(arr) {
+    const frequency = {};
+
+    for (let item of arr) {
+        frequency[item] = (frequency[item] || 0) + 1;
+    }
+
+    return frequency;
+}
+
+console.log(arrayFrequency([
+    "apple",
+    "banana",
+    "apple",
+    "orange",
+    "banana",
+    "apple"
+]));
+```
+
+#### Expected Output
+```javascript
+{
+    apple: 3,
+    banana: 2,
+    orange: 1
+}
+```
+
+#### Explanation
+- প্রতিটি item-এর count object-এর মধ্যে store হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.06 Find Second Largest Number
+
+**Problem:** Find the second largest distinct number in an array without sorting.
+
+#### Example
+- **Input:** `[10, 20, 5, 20, 8]`
+- **Output:** `10`
+
+#### Solution
+```javascript
+function secondLargest(arr) {
+    let largest = -Infinity;
+    let second = -Infinity;
+
+    for (let num of arr) {
+        if (num > largest) {
+            second = largest;
+            largest = num;
+        } else if (num > second && num < largest) {
+            second = num;
+        }
+    }
+
+    return second === -Infinity ? null : second;
+}
+
+console.log(secondLargest([10, 20, 5, 20, 8]));
+```
+
+#### Expected Output
+```text
+10
+```
+
+#### Explanation
+- Loop চালিয়ে `largest` ও `second` ট্র্যাক করা হয়। নতুন সংখ্যা `largest`-এর চেয়ে বড় হলে পুরনো `largest` হয় `second`; আর duplicate সংখ্যা (`num === largest`) এড়াতে `num < largest` শর্ত রাখা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+### 02.07 Flatten a One-Level Nested Array
+
+#### Expected Output
+```text
+[1, 2, 3, 4, 5, 6]
+```
+
+#### Explanation
+- `flat()` defaultভাবে এক level-এর nested array flatten করে।
+
+#### Without `flat()`
+```javascript
+function flattenArray(arr) {
+    const result = [];
+
+    for (let item of arr) {
+        if (Array.isArray(item)) {
+            for (let value of item) {
+                result.push(value);
+            }
+        } else {
+            result.push(item);
+        }
+    }
+
+    return result;
+}
+
+console.log(flattenArray([1, [2, 3], 4, [5, 6]]));
+```
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.08 Rotate Array to the Right
+
+**Problem:** Rotate an array to the right by `k` positions.
+
+#### Example
+- **Input:** `[1, 2, 3, 4, 5]`, `k = 2`
+- **Output:** `[4, 5, 1, 2, 3]`
+
+#### Solution
+```javascript
+function rotateRight(arr, k) {
+    if (arr.length === 0) {
+        return [];
+    }
+
+    k = k % arr.length;
+
+    return arr.slice(-k).concat(arr.slice(0, arr.length - k));
+}
+
+console.log(rotateRight([1, 2, 3, 4, 5], 2));
+```
+
+#### Expected Output
+```text
+[4, 5, 1, 2, 3]
+```
+
+#### Explanation
+- `k % arr.length` rotation count সীমার মধ্যে রাখে।
+- `slice(-k)` শেষের `k` elements নেয়। `slice(0, arr.length - k)` বাকি elements নেয়।
+- `concat()` দুই অংশ join করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.09 Split Array into Chunks
+
+**Problem:** Split an array into smaller arrays of a given size.
+
+#### Example
+- **Input:** `[1, 2, 3, 4, 5, 6, 7]`, `size = 3`
+- **Output:**
+```javascript
+[
+    [1, 2, 3],
+    [4, 5, 6],
+    [7]
+]
+```
+
+#### Solution
+```javascript
+function chunkArray(arr, size) {
+    if (size <= 0) {
+        return [];
+    }
+
+    const result = [];
+
+    for (let i = 0; i < arr.length; i += size) {
+        result.push(arr.slice(i, i + size));
+    }
+
+    return result;
+}
+
+console.log(chunkArray([1, 2, 3, 4, 5, 6, 7], 3));
+```
+
+#### Expected Output
+```javascript
+[
+    [1, 2, 3],
+    [4, 5, 6],
+    [7]
+]
+```
+
+#### Explanation
+- Loop প্রতিবার `size` পরিমাণ index skip করে। `slice()` ওই অংশের array তৈরি করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
