@@ -997,3 +997,154 @@ console.log(chunkArray([1, 2, 3, 4, 5, 6, 7], 3));
 [⬆ Back to Top](#-table-of-contents)
 
 ---
+### 02.10 Find Common Elements
+
+**Problem:** Find common elements between two arrays without duplicates.
+
+#### Example
+- **Input:**
+  - `[1, 2, 3, 4]`
+  - `[3, 4, 5, 6]`
+- **Output:** `[3, 4]`
+
+#### Solution
+```javascript
+function commonElements(arr1, arr2) {
+    const set2 = new Set(arr2);
+
+    return [...new Set(arr1)].filter(function (item) {
+        return set2.has(item);
+    });
+}
+
+console.log(commonElements([1, 2, 3, 4], [3, 4, 5, 6]));
+```
+
+#### Expected Output
+```text
+[3, 4]
+```
+
+#### Explanation
+- দ্বিতীয় array-এর values `Set`-এ রাখা হয়। প্রথম array-এর unique values নেওয়া হয় এবং `filter()` common value-গুলো রাখে।
+- `has()` দ্রুত membership check করতে সাহায্য করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.11 Find Missing Number
+
+**Problem:** An array contains numbers from 1 to `n`, but one number is missing. Find the missing number.
+
+#### Example
+- **Input:** `[1, 2, 3, 5]`
+- **Output:** `4`
+
+#### Solution
+```javascript
+function findMissingNumber(arr, n) {
+    const expectedSum = (n * (n + 1)) / 2;
+
+    const actualSum = arr.reduce(function (sum, num) {
+        return sum + num;
+    }, 0);
+
+    return expectedSum - actualSum;
+}
+
+console.log(findMissingNumber([1, 2, 3, 5], 5));
+```
+
+#### Expected Output
+```text
+4
+```
+
+#### Explanation
+- `1` থেকে `n` পর্যন্ত sum-এর formula: `n * (n + 1) / 2`।
+- Expected sum থেকে array-এর actual sum বাদ দিলে missing number পাওয়া যায়।
+
+> **Condition:** Array-তে `1` থেকে `n`-এর মধ্যে একটি number missing থাকবে এবং duplicate থাকবে না।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.12 Move Zeros to the End
+
+**Problem:** Move all zeros to the end while preserving the order of non-zero elements.
+
+#### Example
+- **Input:** `[0, 1, 0, 3, 12]`
+- **Output:** `[1, 3, 12, 0, 0]`
+
+#### Solution
+```javascript
+function moveZeros(arr) {
+    const nonZeros = arr.filter(function (num) {
+        return num !== 0;
+    });
+
+    const zeroCount = arr.length - nonZeros.length;
+
+    return nonZeros.concat(Array(zeroCount).fill(0));
+}
+
+console.log(moveZeros([0, 1, 0, 3, 12]));
+```
+
+#### Expected Output
+```text
+[1, 3, 12, 0, 0]
+```
+
+#### Explanation
+- `filter()` non-zero values নেয়।
+- Zero-এর count বের করা হয়। `Array().fill(0)` দিয়ে zeros তৈরি হয়।
+- `concat()` non-zero ও zero join করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.13 Find Pair with Target Sum
+
+**Problem:** Find two numbers whose sum equals a target value.
+
+#### Example
+- **Input:** `[2, 7, 11, 15]`, `target = 9`
+- **Output:** `[2, 7]`
+
+#### Solution
+```javascript
+function findPair(arr, target) {
+    const seen = new Set();
+
+    for (let num of arr) {
+        const needed = target - num;
+
+        if (seen.has(needed)) {
+            return [needed, num];
+        }
+
+        seen.add(num);
+    }
+
+    return null;
+}
+
+console.log(findPair([2, 7, 11, 15], 9));
+```
+
+#### Expected Output
+```text
+[2, 7]
+```
+
+#### Explanation
+- প্রতিটি element-এর জন্য `target - num` (`needed`) হিসাব করা হয়। `needed` আগে `seen` সেটে থাকলে pair return করা হয়; নাহলে বর্তমান সংখ্যা `seen`-এ যোগ হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
