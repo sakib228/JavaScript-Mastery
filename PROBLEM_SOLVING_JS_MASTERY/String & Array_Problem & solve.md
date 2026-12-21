@@ -533,3 +533,180 @@ javascript-problem-solving
 [⬆ Back to Top](#-table-of-contents)
 
 ---
+#### Explanation
+- `replace()` regex ব্যবহার করে এক বা একাধিক whitespace-কে `-` দিয়ে replace করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.14 Convert to Title Case
+
+**Problem:** Convert a sentence into title case, where each word starts with an uppercase letter and remaining letters are lowercase.
+
+#### Example
+- **Input:** `"jAVAscript IS AWESOME"`
+- **Output:** `"Javascript Is Awesome"`
+
+#### Solution
+```javascript
+function titleCase(str) {
+    return str
+        .toLowerCase()
+        .split(/\s+/)
+        .map(function (word) {
+            return word.charAt(0).toUpperCase() + word.slice(1);
+        })
+        .join(" ");
+}
+
+console.log(titleCase("jAVAscript IS AWESOME"));
+```
+
+#### Expected Output
+```text
+Javascript Is Awesome
+```
+
+#### Explanation
+- প্রথমে পুরো string lowercase হয়। তারপর প্রতিটি word-এর first character uppercase করা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.15 Count Occurrences of a Substring
+
+**Problem:** Count how many times a substring appears in a string, including overlapping occurrences.
+
+#### Example
+- **Input:** `"banana"`, `"ana"`
+- **Output:** `2`
+
+#### Solution
+```javascript
+function countSubstring(str, sub) {
+    if (sub === "") {
+        return 0;
+    }
+
+    let count = 0;
+
+    for (let i = 0; i <= str.length - sub.length; i++) {
+        if (str.slice(i, i + sub.length) === sub) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+console.log(countSubstring("banana", "ana"));
+```
+
+#### Expected Output
+```text
+2
+```
+
+#### Explanation
+- `banana`-এর মধ্যে `ana` দুটি জায়গায় পাওয়া যায়:
+  - Index `1`
+  - Index `3` থেকে `5`
+- এই solution overlapping match-ও count করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+## 02. Array Problems
+
+### 02.01 Sum of Array Elements
+
+**Problem:** Calculate the sum of all numbers in an array.
+
+#### Example
+- **Input:** `[10, 20, 30, 40]`
+- **Output:** `100`
+
+#### Solution
+```javascript
+function arraySum(arr) {
+    let sum = 0;
+
+    for (let num of arr) {
+        sum += num;
+    }
+
+    return sum;
+}
+
+console.log(arraySum([10, 20, 30, 40]));
+```
+
+#### Expected Output
+```text
+100
+```
+
+#### Alternative Solution
+```javascript
+const sum = [10, 20, 30, 40].reduce(function (total, num) {
+    return total + num;
+}, 0);
+
+console.log(sum);
+```
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 02.02 Find Maximum and Minimum
+
+**Problem:** Find the largest and smallest number in an array.
+
+#### Example
+- **Input:** `[12, 5, 30, 8, 2]`
+- **Output:**
+```text
+Maximum: 30
+Minimum: 2
+```
+
+#### Solution
+```javascript
+function findMaxMin(arr) {
+    let max = arr[0];
+    let min = arr[0];
+
+    for (let num of arr) {
+        if (num > max) {
+            max = num;
+        }
+
+        if (num < min) {
+            min = num;
+        }
+    }
+
+    return { max, min };
+}
+
+console.log(findMaxMin([12, 5, 30, 8, 2]));
+```
+
+#### Expected Output
+```javascript
+{
+    max: 30,
+    min: 2
+}
+```
+
+#### Explanation
+- শুরুতে `max` এবং `min` উভয়কেই প্রথম element (`arr[0]`) ধরা হয়। এরপর loop চালিয়ে বড় সংখ্যা পেলে `max` এবং ছোট সংখ্যা পেলে `min` আপডেট করা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
