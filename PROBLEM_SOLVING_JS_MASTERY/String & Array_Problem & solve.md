@@ -304,3 +304,232 @@ Javascript Is Awesome
 [⬆ Back to Top](#-table-of-contents)
 
 ---
+#### Explanation
+- `split(" ")` words-এ ভাগ করে।
+- `map()` প্রতিটি word transform করে।
+- `charAt(0)` প্রথম character নেয়। `toUpperCase()` প্রথম character capital করে।
+- `slice(1)` বাকি অংশ নেয়। `join(" ")` words-গুলো আবার join করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.08 Find First Non-Repeating Character
+
+**Problem:** Find the first character that appears only once.
+
+#### Example
+- **Input:** `"aabbcdde"`
+- **Output:** `"c"`
+
+#### Solution
+```javascript
+function firstNonRepeating(str) {
+    for (let char of str) {
+        if (str.indexOf(char) === str.lastIndexOf(char)) {
+            return char;
+        }
+    }
+
+    return null;
+}
+
+console.log(firstNonRepeating("aabbcdde"));
+```
+
+#### Expected Output
+```text
+c
+```
+
+#### Explanation
+- `indexOf()` প্রথম occurrence-এর index দেয়। `lastIndexOf()` শেষ occurrence-এর index দেয়।
+- দুটো index একই হলে character একবারই আছে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.09 Find Duplicate Characters
+
+**Problem:** Find all characters that appear more than once.
+
+#### Example
+- **Input:** `"programming"`
+- **Output:** `["r", "g", "m"]`
+
+#### Solution
+```javascript
+function findDuplicates(str) {
+    const frequency = {};
+    const duplicates = [];
+
+    for (let char of str) {
+        frequency[char] = (frequency[char] || 0) + 1;
+    }
+
+    for (let char in frequency) {
+        if (frequency[char] > 1) {
+            duplicates.push(char);
+        }
+    }
+
+    return duplicates;
+}
+
+console.log(findDuplicates("programming"));
+```
+
+#### Expected Output
+```javascript
+["r", "g", "m"]
+```
+
+#### Explanation
+- প্রথম loop character frequency তৈরি করে। দ্বিতীয় loop count 1-এর বেশি হলে duplicate character result array-তে যোগ করে।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.10 Check Anagram
+
+**Problem:** Check whether two strings contain the same characters in a different order.
+
+#### Example
+- **Input:** `"listen"`, `"silent"`
+- **Output:** `true`
+
+#### Solution
+```javascript
+function isAnagram(str1, str2) {
+    const first = str1.toLowerCase().split("").sort().join("");
+    const second = str2.toLowerCase().split("").sort().join("");
+
+    return first === second;
+}
+
+console.log(isAnagram("listen", "silent"));
+console.log(isAnagram("hello", "world"));
+```
+
+#### Expected Output
+```text
+true
+false
+```
+
+#### Explanation
+- দুটি string lowercase করে character sort করা হয়। Sorted string একই হলে anagram।
+
+> **Challenge:** Space ও punctuation ignore করে anagram check করো।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.11 Find Longest Word
+
+**Problem:** Find the longest word in a sentence.
+
+#### Example
+- **Input:** `"I am learning JavaScript programming"`
+- **Output:** `"programming"`
+
+#### Solution
+```javascript
+function longestWord(sentence) {
+    const words = sentence.split(" ");
+
+    let longest = "";
+
+    for (let word of words) {
+        if (word.length > longest.length) {
+            longest = word;
+        }
+    }
+
+    return longest;
+}
+
+console.log(longestWord("I am learning JavaScript programming"));
+```
+
+#### Expected Output
+```text
+programming
+```
+
+#### Explanation
+- প্রতিটি word-এর length compare করা হয়। সবচেয়ে বড় word `longest` variable-এ রাখা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.12 Count Words
+
+**Problem:** Count the words in a sentence. Ignore extra spaces at the beginning and end.
+
+#### Example
+- **Input:** `"  I love JavaScript  "`
+- **Output:** `3`
+
+#### Solution
+```javascript
+function countWords(sentence) {
+    const words = sentence.trim().split(/\s+/);
+
+    if (sentence.trim() === "") {
+        return 0;
+    }
+
+    return words.length;
+}
+
+console.log(countWords("  I love JavaScript  "));
+console.log(countWords("     "));
+```
+
+#### Expected Output
+```text
+3
+0
+```
+
+#### Explanation
+- `trim()` শুরু ও শেষের whitespace সরায়।
+- `/\s+/` এক বা একাধিক whitespace দিয়ে split করে। Empty string হলে `0` return করা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
+
+### 01.13 Replace Spaces with Hyphens
+
+**Problem:** Replace all spaces in a string with hyphens.
+
+#### Example
+- **Input:** `"javascript problem solving"`
+- **Output:** `"javascript-problem-solving"`
+
+#### Solution
+```javascript
+function replaceSpaces(str) {
+    return str.trim().replace(/\s+/g, "-");
+}
+
+console.log(replaceSpaces("javascript problem solving"));
+```
+
+#### Expected Output
+```text
+javascript-problem-solving
+```
+
+#### Explanation
+- `trim()` শুরু ও শেষের extra space সরায় এবং `/\s+/` দিয়ে একাধিক space-কে `-` দিয়ে replace করা হয়।
+
+[⬆ Back to Top](#-table-of-contents)
+
+---
