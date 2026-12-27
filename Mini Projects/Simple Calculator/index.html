@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <h1>Simple Calculator</h1>
+
+    <div class="display" aria-live="polite">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result">0</div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" id="clear" class="btn control span-two">AC</button>
+      <button type="button" id="delete" class="btn control">DEL</button>
+      <button type="button" class="btn operator" data-operator="/" aria-label="Divide">&divide;</button>
+
+      <button type="button" class="btn" data-number="7">7</button>
+      <button type="button" class="btn" data-number="8">8</button>
+      <button type="button" class="btn" data-number="9">9</button>
+      <button type="button" class="btn operator" data-operator="*" aria-label="Multiply">&times;</button>
+
+      <button type="button" class="btn" data-number="4">4</button>
+      <button type="button" class="btn" data-number="5">5</button>
+      <button type="button" class="btn" data-number="6">6</button>
+      <button type="button" class="btn operator" data-operator="-" aria-label="Subtract">&minus;</button>
+
+      <button type="button" class="btn" data-number="1">1</button>
+      <button type="button" class="btn" data-number="2">2</button>
+      <button type="button" class="btn" data-number="3">3</button>
+      <button type="button" class="btn operator" data-operator="+" aria-label="Add">+</button>
+
+      <button type="button" class="btn span-two" data-number="0">0</button>
+      <button type="button" id="decimal" class="btn" aria-label="Decimal point">.</button>
+      <button type="button" id="equals" class="btn equals" aria-label="Equals">=</button>
+    </div>
+
+    <p class="hint">Keyboard: 0-9 . + - * / &nbsp;|&nbsp; Enter, Backspace, Esc</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
