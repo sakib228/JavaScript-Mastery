@@ -1,0 +1,131 @@
+:root {
+  --background: #0b0d14;
+  --card: #141724;
+  --text: #e8eaf2;
+  --muted: #8b90a7;
+  --cyan: #3ee6e0;
+  --purple: #a78bfa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+.clock {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 16px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid rgba(62, 230, 224, 0.2);
+  border-radius: 24px;
+  animation: glow 4s ease-in-out infinite;
+}
+
+h1 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.weekday {
+  margin-top: 24px;
+  font-size: 1.3rem;
+  color: var(--purple);
+}
+
+.time {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0;
+  /* grows and shrinks with the screen width */
+  font-size: clamp(2.6rem, 13vw, 5rem);
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 16px rgba(62, 230, 224, 0.5);
+}
+
+.seconds {
+  color: var(--purple);
+  text-shadow: 0 0 16px rgba(167, 139, 250, 0.5);
+}
+
+.colon {
+  animation: blink 1s step-start infinite;
+}
+
+.ampm {
+  display: inline-block;
+  padding: 4px 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: 1px solid var(--cyan);
+  border-radius: 20px;
+  color: var(--cyan);
+}
+
+.progress {
+  width: 80%;
+  height: 4px;
+  margin: 28px auto 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  transition: width 0.3s;
+}
+
+.date {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(62, 230, 224, 0.06);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(62, 230, 224, 0.16);
+  }
+}
+
+/* Turn animations off for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .clock,
+  .colon {
+    animation: none;
+  }
+
+  .progress-bar {
+    transition: none;
+  }
+}

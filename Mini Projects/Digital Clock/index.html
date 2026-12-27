@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="clock">
+    <h1>Digital Clock</h1>
+    <p id="weekday" class="weekday">---</p>
+
+    <div class="time">
+      <span id="hours">--</span>
+      <span class="colon">:</span>
+      <span id="minutes">--</span>
+      <span class="colon">:</span>
+      <span id="seconds" class="seconds">--</span>
+    </div>
+
+    <p id="ampm" class="ampm">--</p>
+
+    <div class="progress" aria-hidden="true">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <p id="date" class="date">---</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
