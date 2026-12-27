@@ -1,0 +1,146 @@
+:root {
+  --background: #0a0f12;
+  --card: #121a1f;
+  --button: #1c272e;
+  --text: #e6f1f0;
+  --muted: #8a9ca0;
+  --green: #39ff9c;
+  --cyan: #3ee6e0;
+  --pink: #ff6b81;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+.counter {
+  width: 100%;
+  max-width: 380px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid rgba(62, 230, 224, 0.2);
+  border-radius: 24px;
+  box-shadow: 0 0 40px rgba(57, 255, 156, 0.08);
+}
+
+h1 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.count {
+  margin: 20px 0 8px;
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--cyan);
+  text-shadow: 0 0 20px currentColor;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.count.long {
+  font-size: 3rem;
+}
+
+.count.positive {
+  color: var(--green);
+}
+
+.count.negative {
+  color: var(--pink);
+}
+
+/* Small "pop" when the value changes */
+.count.pop {
+  transform: scale(1.1);
+}
+
+.status {
+  min-height: 1.5em;
+  margin-bottom: 28px;
+  color: var(--muted);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.btn {
+  height: 64px;
+  font-family: inherit;
+  font-size: 1.8rem;
+  color: var(--cyan);
+  background: var(--button);
+  border: 1px solid rgba(62, 230, 224, 0.3);
+  border-radius: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+
+.btn:hover {
+  box-shadow: 0 0 14px rgba(62, 230, 224, 0.4);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.reset {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.step {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.step input {
+  width: 90px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid rgba(62, 230, 224, 0.3);
+  border-radius: 10px;
+}
+
+.step-error {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--pink);
+}
