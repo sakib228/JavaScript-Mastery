@@ -548,3 +548,306 @@ console.log(groupExpenses([
 
 - **Expected Output:** `{ Food: 800, Transport: 200 }`
 - **Explanation:** একই category-এর expense একত্রে যোগ করা হয়।
+# 💻 JavaScript Real-World Problems — Part 2 (Problems 20–32)
+
+---
+
+## 04. Expense Tracker & Finance (Continued)
+
+### Problem 20 — Monthly Budget Status
+**Problem Statement:** Budget ও total expense compare করে status return করো।
+
+**Rules:**
+- Expense budget-এর কম হলে `"Within Budget"`
+- Expense budget-এর সমান হলে `"Budget Used"`
+- Expense budget-এর বেশি হলে `"Over Budget"`
+
+```js
+function getBudgetStatus(budget, expenses) {
+  if (expenses < budget) return "Within Budget";
+  if (expenses === budget) return "Budget Used";
+
+  return "Over Budget";
+}
+
+console.log(getBudgetStatus(10000, 8000));
+console.log(getBudgetStatus(10000, 10000));
+console.log(getBudgetStatus(10000, 12000));
+```
+
+- **Expected Output:** `Within Budget`, `Budget Used`, `Over Budget`
+- **Explanation:** Expense ও budget compare করে status নির্ধারণ করা হয়।
+
+---
+
+## 05. Todo & Task Management
+
+### Problem 21 — Add a New Task
+**Problem Statement:** Existing task array-তে নতুন task add করো।
+
+```js
+function addTask(tasks, title) {
+  const newTask = {
+    id: Date.now(),
+    title,
+    completed: false
+  };
+
+  return [...tasks, newTask];
+}
+
+console.log(addTask([], "Learn JavaScript"));
+```
+
+- **Expected Output:** `[{ id: 1730000000000, title: "Learn JavaScript", completed: false }]`
+- **Explanation:** `Date.now()` একটি timestamp দেয়, যা simple example-এ ID হিসেবে ব্যবহার করা হয়েছে। Real application-এ UUID বা backend-generated ID বেশি নির্ভরযোগ্য।
+
+---
+
+### Problem 22 — Mark Task as Completed
+**Problem Statement:** নির্দিষ্ট task ID-এর completed status true করো।
+
+```js
+function completeTask(tasks, taskId) {
+  return tasks.map(task =>
+    task.id === taskId
+      ? { ...task, completed: true }
+      : task
+  );
+}
+
+console.log(completeTask([
+  { id: 1, title: "Study", completed: false },
+  { id: 2, title: "Practice", completed: false }
+], 1));
+```
+
+- **Expected Output:** `[{ id: 1, title: "Study", completed: true }, { id: 2, title: "Practice", completed: false }]`
+- **Explanation:** Matching task-এর জন্য নতুন object তৈরি করে `completed` `true` করা হয়।
+
+---
+
+### Problem 23 — Delete a Task
+**Problem Statement:** Task list থেকে নির্দিষ্ট ID-এর task remove করো।
+
+```js
+function deleteTask(tasks, taskId) {
+  return tasks.filter(task => task.id !== taskId);
+}
+
+console.log(deleteTask([
+  { id: 1, title: "Study" },
+  { id: 2, title: "Practice" }
+], 1));
+```
+
+- **Expected Output:** `[{ id: 2, title: "Practice" }]`
+- **Explanation:** `filter()` target task বাদ দিয়ে নতুন array return করে।
+
+---
+
+### Problem 24 — Filter Pending Tasks
+**Problem Statement:** যেসব task এখনও complete হয়নি, সেগুলো বের করো।
+
+```js
+function getPendingTasks(tasks) {
+  return tasks.filter(task => !task.completed);
+}
+
+console.log(getPendingTasks([
+  { id: 1, title: "Study", completed: true },
+  { id: 2, title: "Practice", completed: false },
+  { id: 3, title: "Revision", completed: false }
+]));
+```
+
+- **Expected Output:** `[{ id: 2, title: "Practice", completed: false }, { id: 3, title: "Revision", completed: false }]`
+- **Explanation:** `!task.completed` condition true হলে pending task হিসেবে return হয়।
+
+---
+
+### Problem 25 — Calculate Task Completion Rate
+**Problem Statement:** Task-এর কত percentage complete হয়েছে তা বের করো।
+
+```js
+function completionRate(tasks) {
+  if (tasks.length === 0) return 0;
+
+  const completed = tasks.filter(task => task.completed).length;
+
+  return (completed / tasks.length) * 100;
+}
+
+console.log(completionRate([
+  { completed: true },
+  { completed: true },
+  { completed: false },
+  { completed: false }
+]));
+```
+
+- **Expected Output:** `50`
+- **Explanation:** Completed task সংখ্যা total task সংখ্যা দিয়ে ভাগ করে `100` গুণ করা হয়।
+
+---
+
+## 06. Inventory & Stock Management
+
+### Problem 26 — Check Product Availability
+**Problem Statement:** নির্দিষ্ট product-এর stock আছে কি না check করো।
+
+```js
+function isAvailable(products, productId) {
+  const product = products.find(item => item.id === productId);
+
+  return product !== undefined && product.stock > 0;
+}
+
+console.log(isAvailable([
+  { id: 1, name: "Laptop", stock: 5 },
+  { id: 2, name: "Mouse", stock: 0 }
+], 1));
+```
+
+- **Expected Output:** `true`
+- **Explanation:** Product পাওয়া গেলে এবং stock positive হলে `true` return হয়।
+
+---
+
+### Problem 27 — Update Product Stock
+**Problem Statement:** কোনো product বিক্রি হলে তার stock quantity কমাও।
+
+```js
+function sellProduct(products, productId, quantity) {
+  return products.map(product => {
+    if (product.id !== productId) return product;
+
+    if (product.stock < quantity) {
+      throw new Error("Insufficient Stock");
+    }
+
+    return {
+      ...product,
+      stock: product.stock - quantity
+    };
+  });
+}
+
+console.log(sellProduct([
+  { id: 1, name: "Laptop", stock: 10 }
+], 1, 3));
+```
+
+- **Expected Output:** `[{ id: 1, name: "Laptop", stock: 7 }]`
+- **Explanation:** Product ID match হলে stock থেকে sold quantity বাদ দেওয়া হয়।
+
+---
+
+### Problem 28 — Find Low Stock Products
+**Problem Statement:** যেসব product-এর stock `5` বা তার কম, সেগুলো বের করো।
+
+```js
+function getLowStockProducts(products) {
+  return products.filter(product => product.stock <= 5);
+}
+
+console.log(getLowStockProducts([
+  { name: "Laptop", stock: 10 },
+  { name: "Mouse", stock: 3 },
+  { name: "Keyboard", stock: 5 }
+]));
+```
+
+- **Expected Output:** `[{ name: "Mouse", stock: 3 }, { name: "Keyboard", stock: 5 }]`
+- **Explanation:** `filter()` low stock condition match করা product return করে।
+
+---
+
+### Problem 29 — Calculate Inventory Value
+**Problem Statement:** Inventory-এর সব product-এর `price × stock` করে total value বের করো।
+
+```js
+function calculateInventoryValue(products) {
+  return products.reduce((total, product) => {
+    return total + product.price * product.stock;
+  }, 0);
+}
+
+console.log(calculateInventoryValue([
+  { name: "Laptop", price: 800, stock: 5 },
+  { name: "Mouse", price: 20, stock: 10 }
+]));
+```
+
+- **Expected Output:** `4200`
+- **Explanation:** Laptop value = `800 × 5 = 4000`, Mouse value = `20 × 10 = 200`, Total inventory value = `4200`।
+
+---
+
+### Problem 30 — Restock Product
+**Problem Statement:** নির্দিষ্ট product-এর stock-এ নতুন quantity যোগ করো।
+
+```js
+function restockProduct(products, productId, quantity) {
+  return products.map(product =>
+    product.id === productId
+      ? { ...product, stock: product.stock + quantity }
+      : product
+  );
+}
+
+console.log(restockProduct([
+  { id: 1, name: "Laptop", stock: 5 }
+], 1, 10));
+```
+
+- **Expected Output:** `[{ id: 1, name: "Laptop", stock: 15 }]`
+- **Explanation:** Product ID match হলে নতুন stock হবে old stock + restock quantity।
+
+---
+
+## 07. Search, Filter, Sort & Pagination
+
+### Problem 31 — Search Products by Name
+**Problem Statement:** Product name-এর মধ্যে search keyword থাকলে product return করো। Case-insensitive search হবে।
+
+```js
+function searchProducts(products, keyword) {
+  const search = keyword.toLowerCase();
+
+  return products.filter(product =>
+    product.name.toLowerCase().includes(search)
+  );
+}
+
+console.log(searchProducts([
+  { name: "Laptop" },
+  { name: "Gaming Mouse" },
+  { name: "Keyboard" }
+], "mouse"));
+```
+
+- **Expected Output:** `[{ name: "Gaming Mouse" }]`
+- **Explanation:** `toLowerCase()` case difference বাদ দেয়। `includes()` keyword match করে।
+
+---
+
+### Problem 32 — Filter Products by Price
+**Problem Statement:** Minimum ও maximum price-এর মধ্যে থাকা product বের করো।
+
+```js
+function filterByPrice(products, min, max) {
+  return products.filter(product =>
+    product.price >= min && product.price <= max
+  );
+}
+
+console.log(filterByPrice([
+  { name: "Mouse", price: 20 },
+  { name: "Keyboard", price: 50 },
+  { name: "Laptop", price: 800 }
+], 20, 100));
+```
+
+- **Expected Output:** `[{ name: "Mouse", price: 20 }, { name: "Keyboard", price: 50 }]`
+- **Explanation:** `filter()` `min` থেকে `max` range-এর মধ্যে থাকা product return করে।
