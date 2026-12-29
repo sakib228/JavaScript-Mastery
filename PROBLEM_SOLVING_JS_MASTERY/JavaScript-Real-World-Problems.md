@@ -851,3 +851,261 @@ console.log(filterByPrice([
 
 - **Expected Output:** `[{ name: "Mouse", price: 20 }, { name: "Keyboard", price: 50 }]`
 - **Explanation:** `filter()` `min` থেকে `max` range-এর মধ্যে থাকা product return করে।
+# 💻 JavaScript Real-World Problems — Part 3 (Problems 33–42)
+
+---
+
+## 07. Search, Filter, Sort & Pagination (Continued)
+
+### Problem 33 — Sort Users by Name
+**Problem Statement:** User list-কে `name` অনুযায়ী alphabetical order-এ sort করো (original array mutate না করে)।
+
+```js
+function sortUsersByName(users) {
+  return [...users].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+console.log(sortUsersByName([
+  { name: "Tamim" },
+  { name: "Sakib" },
+  { name: "Maruf" }
+]));
+```
+
+- **Expected Output:** `[{ name: "Maruf" }, { name: "Sakib" }, { name: "Tamim" }]`
+- **Explanation:** `localeCompare()` string sorting করতে সাহায্য করে। `[...users]` copy নেওয়ায় original array mutate হয় না।
+
+---
+
+### Problem 34 — Remove Duplicate Emails
+**Problem Statement:** User list থেকে duplicate email remove করো। Email comparison case-insensitive হবে।
+
+```js
+function removeDuplicateEmails(users) {
+  const seen = new Set();
+
+  return users.filter(user => {
+    const email = user.email.toLowerCase();
+
+    if (seen.has(email)) {
+      return false;
+    }
+
+    seen.add(email);
+    return true;
+  });
+}
+
+console.log(removeDuplicateEmails([
+  { name: "Sakib", email: "sakib@example.com" },
+  { name: "Maruf", email: "maruf@example.com" },
+  { name: "Another Sakib", email: "SAKIB@example.com" }
+]));
+```
+
+- **Expected Output:** `[{ name: "Sakib", email: "sakib@example.com" }, { name: "Maruf", email: "maruf@example.com" }]`
+- **Explanation:** `Set`-এ normalized email রাখা হয়। Email আগে পাওয়া গেলে user বাদ দেওয়া হয়।
+
+---
+
+### Problem 35 — Implement Pagination
+**Problem Statement:** Array থেকে নির্দিষ্ট page-এর data বের করো।
+
+- **Formula:** `Start Index = (Page Number - 1) × Items Per Page`
+
+```js
+function paginate(items, page, limit) {
+  const start = (page - 1) * limit;
+
+  return items.slice(start, start + limit);
+}
+
+console.log(paginate([
+  "A", "B", "C", "D", "E", "F"
+], 2, 3));
+```
+
+- **Expected Output:** `["D", "E", "F"]`
+- **Explanation:** Page `2` এবং limit `3` হলে index `3` থেকে পরের `3`টি item নেওয়া হয়।
+
+---
+
+## 08. Form Validation & User Data
+
+### Problem 36 — Validate Email
+**Problem Statement:** একটি basic email format valid কি না check করো।
+
+```js
+function isValidEmail(email) {
+  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  return pattern.test(email);
+}
+
+console.log(isValidEmail("sakib@example.com"));
+console.log(isValidEmail("invalid-email"));
+```
+
+- **Expected Output:** `true`, `false`
+- **Explanation:** Regex দিয়ে basic email pattern check করা হচ্ছে।
+- **Note:** এটি simple client-side format validation, পূর্ণ email verification নয়।
+
+---
+
+### Problem 37 — Validate Password Strength
+**Problem Statement:** Password strong কি না check করো।
+
+**Rules:**
+- Minimum `8` characters
+- At least one uppercase letter
+- At least one lowercase letter
+- At least one number
+
+```js
+function isStrongPassword(password) {
+  return (
+    password.length >= 8 &&
+    /[A-Z]/.test(password) &&
+    /[a-z]/.test(password) &&
+    /[0-9]/.test(password)
+  );
+}
+
+console.log(isStrongPassword("JavaScript123"));
+console.log(isStrongPassword("hello123"));
+```
+
+- **Expected Output:** `true`, `false`
+- **Explanation:** প্রতিটি requirement আলাদা regex দিয়ে check করা হয়।
+- **Important:** এটি demo validation। Production security-এর জন্য server-side validation, password hashing ও আরও নিরাপদ authentication ব্যবস্থা প্রয়োজন।
+
+---
+
+### Problem 38 — Check Required Fields
+**Problem Statement:** Form object-এর required field-গুলো empty কি না check করো।
+
+```js
+function validateRequiredFields(formData, requiredFields) {
+  return requiredFields.every(field => {
+    const value = formData[field];
+
+    return value !== undefined &&
+      value !== null &&
+      String(value).trim() !== "";
+  });
+}
+
+const formData = {
+  name: "Sakib",
+  email: "sakib@example.com",
+  phone: ""
+};
+
+console.log(validateRequiredFields(formData, [
+  "name",
+  "email",
+  "phone"
+]));
+```
+
+- **Expected Output:** `false`
+- **Explanation:** `every()` সব required field valid হলে `true` return করে।
+
+---
+
+### Problem 39 — Validate Phone Number
+**Problem Statement:** একটি 11-digit Bangladesh mobile number-এর basic format check করো।
+
+```js
+function isValidPhone(phone) {
+  return /^01[3-9]\d{8}$/.test(phone);
+}
+
+console.log(isValidPhone("01712345678"));
+console.log(isValidPhone("12345"));
+```
+
+- **Expected Output:** `true`, `false`
+- **Explanation:** Regex দিয়ে `01` দিয়ে শুরু এবং নির্দিষ্ট format-এর 11-digit number check করা হয়।
+- **Note:** Number format valid হওয়া মানেই number active বা user-এর own number প্রমাণিত নয়।
+
+---
+
+### Problem 40 — Normalize User Data
+**Problem Statement:** User form data clean করে normalized object তৈরি করো।
+
+```js
+function normalizeUser(user) {
+  return {
+    name: user.name.trim(),
+    email: user.email.trim().toLowerCase()
+  };
+}
+
+console.log(normalizeUser({
+  name: "  sakib hossain  ",
+  email: " SAKIB@EXAMPLE.COM "
+}));
+```
+
+- **Expected Output:** `{ name: "sakib hossain", email: "sakib@example.com" }`
+- **Explanation:** `trim()` extra spaces remove করে। `toLowerCase()` email-কে lowercase format-এ convert করে।
+
+---
+
+## 09. API & Asynchronous Data Handling
+
+### Problem 41 — Fetch Users from API
+**Problem Statement:** API থেকে user list fetch করে return করো।
+
+```js
+async function fetchUsers() {
+  const response = await fetch(
+    "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch users");
+  }
+
+  return response.json();
+}
+
+fetchUsers()
+  .then(users => console.log(users))
+  .catch(error => console.log(error.message));
+```
+
+- **Expected Output:** Users array from JSONPlaceholder API (or `"Failed to fetch users"` on HTTP error)
+- **Explanation:** API request-এর response check করা হয়। Successful হলে JSON data return হয়।
+
+---
+
+### Problem 42 — Fetch Data with Error Handling
+**Problem Statement:** API request-এর network error এবং HTTP error handle করো।
+
+```js
+async function getPosts() {
+  try {
+    const response = await fetch(
+      "[https://jsonplaceholder.typicode.com/posts](https://jsonplaceholder.typicode.com/posts)"
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Request failed:", error.message);
+    throw error;
+  }
+}
+
+getPosts()
+  .then(posts => console.log(posts.length))
+  .catch(() => console.log("Unable to load posts"));
+```
+
+- **Expected Output:** Posts count (e.g., `100`), or `"Unable to load posts"` on failure
+- **Explanation:** `try...catch` error handle করে। Error log করার পর rethrow করা হয়েছে, যাতে caller-ও failure বুঝতে পারে।
