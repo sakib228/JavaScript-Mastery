@@ -1109,3 +1109,328 @@ getPosts()
 
 - **Expected Output:** Posts count (e.g., `100`), or `"Unable to load posts"` on failure
 - **Explanation:** `try...catch` error handle করে। Error log করার পর rethrow করা হয়েছে, যাতে caller-ও failure বুঝতে পারে।
+# 💻 JavaScript Real-World Problems — Part 4 (Problems 43–50 + Bonus & Checklist)
+
+---
+
+## 09. API & Asynchronous Data Handling (Continued)
+
+### Problem 43 — Fetch Multiple APIs in Parallel
+**Problem Statement:** Users এবং Posts API একই সময়ে fetch করে combined data return করো।
+
+```js
+async function fetchDashboard() {
+  const [usersResponse, postsResponse] = await Promise.all([
+    fetch("[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"),
+    fetch("[https://jsonplaceholder.typicode.com/posts](https://jsonplaceholder.typicode.com/posts)")
+  ]);
+
+  if (!usersResponse.ok || !postsResponse.ok) {
+    throw new Error("Dashboard API failed");
+  }
+
+  const [users, posts] = await Promise.all([
+    usersResponse.json(),
+    postsResponse.json()
+  ]);
+
+  return {
+    totalUsers: users.length,
+    totalPosts: posts.length
+  };
+}
+
+fetchDashboard()
+  .then(data => console.log(data))
+  .catch(error => console.log(error.message));
+```
+
+- **Expected Output:** `{ totalUsers: 10, totalPosts: 100 }`
+- **Explanation:** দুটি request parallel-এ করা হয়। এরপর response data থেকে summary তৈরি করা হয়।
+
+---
+
+### Problem 44 — Transform API Response
+**Problem Statement:** API থেকে user data fetch করে শুধু `id`, `name` এবং `email` নিয়ে নতুন array তৈরি করো।
+
+```js
+async function getFormattedUsers() {
+  const response = await fetch(
+    "[https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)"
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to load users");
+  }
+
+  const users = await response.json();
+
+  return users.map(user => ({
+    id: user.id,
+    name: user.name,
+    email: user.email
+  }));
+}
+
+getFormattedUsers()
+  .then(users => console.log(users))
+  .catch(error => console.log(error.message));
+```
+
+- **Expected Output:** Array of `{ id, name, email }` objects
+- **Explanation:** API response-এর প্রয়োজনীয় property-গুলো নিয়ে frontend-friendly data তৈরি করা হচ্ছে।
+
+---
+
+### Problem 45 — Search API with Debouncing
+**Problem Statement:** User search input-এ typing বন্ধ করার `500ms` পরে API call করো।
+
+```js
+let timer;
+
+function debounceSearch(query, callback) {
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    callback(query);
+  }, 500);
+}
+
+async function searchPosts(query) {
+  if (!query.trim()) return [];
+
+  const response = await fetch(
+    `[https://jsonplaceholder.typicode.com/posts?q=$](https://jsonplaceholder.typicode.com/posts?q=$){encodeURIComponent(query)}`
+  );
+
+  if (!response.ok) {
+    throw new Error("Search failed");
+  }
+
+  return response.json();
+}
+
+debounceSearch("javascript", async query => {
+  try {
+    const posts = await searchPosts(query);
+    console.log(posts);
+  } catch (error) {
+    console.log(error.message);
+  }
+});
+```
+
+- **Expected Output:** Matching posts array after `500ms` pause
+- **Explanation:** Debouncing API call frequency কমায়। User `500ms` typing বন্ধ করলে callback execute হয়।
+
+---
+
+## 10. Business Logic & Utility Problems
+
+### Problem 46 — Generate Unique ID
+**Problem Statement:** একটি simple unique ID generator তৈরি করো।
+
+```js
+function generateId() {
+  return crypto.randomUUID();
+}
+
+console.log(generateId());
+```
+
+- **Expected Output:** A randomly generated UUID
+- **Explanation:** `crypto.randomUUID()` একটি UUID তৈরি করে। এটি browser ও supported modern JavaScript runtime-এ পাওয়া যায়।
+- **Important:** ID uniqueness গুরুত্বপূর্ণ হলে backend/database-এও uniqueness enforce করা উচিত।
+
+---
+
+### Problem 47 — Calculate Age
+**Problem Statement:** Birth date থেকে current age বের করো।
+
+```js
+function calculateAge(birthDate) {
+  const today = new Date();
+  const birth = new Date(birthDate);
+
+  let age = today.getFullYear() - birth.getFullYear();
+
+  const birthdayNotReached =
+    today.getMonth() < birth.getMonth() ||
+    (
+      today.getMonth() === birth.getMonth() &&
+      today.getDate() < birth.getDate()
+    );
+
+  if (birthdayNotReached) {
+    age--;
+  }
+
+  return age;
+}
+
+console.log(calculateAge("2004-05-10"));
+```
+
+- **Expected Output:** Age depends on the current date
+- **Explanation:** Current year থেকে birth year বাদ দেওয়া হয়। এই বছরে birthday এখনও না এলে age `1` কমানো হয়।
+
+---
+
+### Problem 48 — Format Currency
+**Problem Statement:** Number-কে Bangladesh Taka currency format-এ convert করো।
+
+```js
+function formatCurrency(amount) {
+  return new Intl.NumberFormat("en-BD", {
+    style: "currency",
+    currency: "BDT"
+  }).format(amount);
+}
+
+console.log(formatCurrency(1500));
+```
+
+- **Expected Output:** `৳1,500.00`
+- **Explanation:** `Intl.NumberFormat()` locale অনুযায়ী number এবং currency format করে। Output environment অনুযায়ী সামান্য format difference হতে পারে।
+
+---
+
+### Problem 49 — Calculate Order Status
+**Problem Statement:** Order-এর payment ও delivery information অনুযায়ী status return করো।
+
+**Rules:**
+- Payment না হলে: `"Payment Pending"`
+- Paid কিন্তু shipped না হলে: `"Processing"`
+- Shipped কিন্তু delivered না হলে: `"In Transit"`
+- Delivered হলে: `"Delivered"`
+
+```js
+function getOrderStatus(order) {
+  if (!order.paid) return "Payment Pending";
+  if (order.delivered) return "Delivered";
+  if (order.shipped) return "In Transit";
+
+  return "Processing";
+}
+
+console.log(getOrderStatus({
+  paid: true,
+  shipped: true,
+  delivered: false
+}));
+```
+
+- **Expected Output:** `"In Transit"`
+- **Explanation:** Condition-এর priority অনুযায়ী order status return করা হয়।
+
+---
+
+### Problem 50 — Generate Dashboard Summary
+**Problem Statement:** একটি task array থেকে dashboard-এর জন্য `total`, `completed`, `pending` এবং `completionRate` বের করো।
+
+```js
+const tasks = [
+  { id: 1, title: "Study", completed: true },
+  { id: 2, title: "Practice", completed: false },
+  { id: 3, title: "Revision", completed: true },
+  { id: 4, title: "Project", completed: false }
+];
+
+function generateDashboardSummary(tasks) {
+  const total = tasks.length;
+
+  const completed = tasks.filter(
+    task => task.completed
+  ).length;
+
+  const pending = total - completed;
+
+  const completionRate = total === 0
+    ? 0
+    : (completed / total) * 100;
+
+  return {
+    total,
+    completed,
+    pending,
+    completionRate
+  };
+}
+
+console.log(generateDashboardSummary(tasks));
+```
+
+- **Expected Output:** `{ total: 4, completed: 2, pending: 2, completionRate: 50 }`
+- **Explanation:** `total` দিয়ে সব task count করা হয়, `filter()` completed task count করে, `pending` হলো `total - completed`, এবং `completionRate` percentage হিসেবে calculate হয়। এই logic Todo App বা Student Productivity Dashboard-এর summary card-এ ব্যবহার করা যায়।
+
+---
+
+## 🎁 Bonus — 10 Additional Real-World Challenges
+
+নিচের 10টি problem নিজে solve করার চেষ্টা করো। এগুলো মূল 50টি problem-এর বাইরে extra practice:
+
+| No. | Problem | Main Concept |
+| :---: | :--- | :--- |
+| `51` | Implement a Cart Quantity Increment/Decrement | Array, Object, Conditions |
+| `52` | Find Duplicate Products by Name | Set, Filter |
+| `53` | Generate Invoice from Cart | Reduce, Object |
+| `54` | Calculate Tax and Final Price | Arithmetic, Business Logic |
+| `55` | Find Users Who Have Not Logged In | Date, Filter |
+| `56` | Convert API Data into Dropdown Options | Map, Data Transformation |
+| `57` | Implement Search with Multiple Filters | Filter, Conditions |
+| `58` | Create a Notification Counter | Array, Reduce |
+| `59` | Track Daily Study Time | Object, Reduce |
+| `60` | Create a Simple Leaderboard | Sort, Array of Objects |
+
+---
+
+## ✅ Final Practice Checklist
+
+### JavaScript Fundamentals
+- [ ] Functions
+- [ ] Conditions
+- [ ] Loops
+- [ ] Arrays
+- [ ] Objects
+- [ ] String Methods
+- [ ] Recursion
+
+### Array Problem Solving
+- [ ] `map()`
+- [ ] `filter()`
+- [ ] `reduce()`
+- [ ] `find()`
+- [ ] `some()`
+- [ ] `every()`
+- [ ] `sort()`
+- [ ] `flatMap()`
+- [ ] `Set`
+
+### Real-World Development
+- [ ] Student Management Logic
+- [ ] Employee Management Logic
+- [ ] Shopping Cart Logic
+- [ ] Expense Tracker Logic
+- [ ] Todo Application Logic
+- [ ] Inventory Management Logic
+- [ ] Form Validation
+- [ ] API Integration
+- [ ] Async/Await
+- [ ] Error Handling
+- [ ] Data Transformation
+- [ ] Dashboard Summary
+
+---
+
+## 🧠 Learning Strategy
+
+প্রতিটি problem solve করার সময় এই steps follow করো:
+
+1. **Problem Statement** ভালোভাবে পড়ো — Input ও Expected Output বুঝে নাও।
+2. নিজে logic তৈরি করো।
+3. প্রথমে সাধারণ `for` loop দিয়ে solve করার চেষ্টা করো; এরপর প্রয়োজন অনুযায়ী `map()`, `filter()`, `reduce()` ব্যবহার করো।
+4. **Edge Case** check করো।
+5. Code clean ও reusable করার চেষ্টা করো।
+6. Solution না দেখে আবার problem solve করো।
+
+> **Goal:** শুধু solution মুখস্থ করা নয়, বরং real-world application-এর logic নিজে তৈরি করতে শেখা।
