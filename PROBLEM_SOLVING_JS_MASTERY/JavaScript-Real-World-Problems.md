@@ -1,0 +1,550 @@
+<div align="center">
+
+# 💻 JavaScript Real-World Problems
+**50 Coding Problems with Solutions — Part 1 (Problems 01–19)**
+
+<p>
+  <img src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript ES6+">
+  <img src="https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-00A98F?style=for-the-badge" alt="Beginner to Intermediate">
+  <img src="https://img.shields.io/badge/Part%201-Problems%2001--19-6C63FF?style=for-the-badge" alt="Part 1">
+</p>
+
+<p>
+  <b>Logic Building · Data Handling · Business Logic · Application Development</b>
+</p>
+
+</div>
+
+---
+
+## 📚 Table of Contents
+
+- **01. Student Management System** (`01`–`05`)
+- **02. Employee Management System** (`06`–`10`)
+- **03. E-commerce & Shopping Cart** (`11`–`15`)
+- **04. Expense Tracker & Finance** (`16`–`20` — `16`–`19` in this part)
+- **05. Todo & Task Management** (`21`–`25`)
+- **06. Inventory & Stock Management** (`26`–`30`)
+- **07. Search, Filter, Sort & Pagination** (`31`–`35`)
+- **08. Form Validation & User Data** (`36`–`40`)
+- **09. API & Asynchronous Data Handling** (`41`–`45`)
+- **10. Business Logic & Utility Problems** (`46`–`50`)
+
+---
+
+## 01. Student Management System
+
+### Problem 01 — Find Student by ID
+**Problem Statement:** একটি student array থেকে নির্দিষ্ট ID-এর student খুঁজে বের করো। Student না পাওয়া গেলে `"Student Not Found"` return করবে।
+
+```js
+const students = [
+  { id: 1, name: "Sakib", marks: 85 },
+  { id: 2, name: "Maruf", marks: 90 },
+  { id: 3, name: "Tamim", marks: 75 }
+];
+
+function findStudent(students, id) {
+  return students.find(student => student.id === id)
+    || "Student Not Found";
+}
+
+console.log(findStudent(students, 2));
+```
+
+- **Expected Output:** `{ id: 2, name: "Maruf", marks: 90 }`
+- **Explanation:** `find()` প্রথম matching student return করে। ID না পেলে `"Student Not Found"` return হয়।
+
+---
+
+### Problem 02 — Calculate Average Marks
+**Problem Statement:** সব student-এর marks থেকে average বের করো।
+
+```js
+const students = [
+  { name: "Sakib", marks: 80 },
+  { name: "Maruf", marks: 90 },
+  { name: "Tamim", marks: 70 }
+];
+
+function calculateAverage(students) {
+  if (students.length === 0) return 0;
+
+  const total = students.reduce(
+    (sum, student) => sum + student.marks,
+    0
+  );
+
+  return total / students.length;
+}
+
+console.log(calculateAverage(students));
+```
+
+- **Expected Output:** `80`
+- **Explanation:** প্রথমে `reduce()` দিয়ে total marks বের করা হয়। তারপর student সংখ্যা দিয়ে ভাগ করা হয়।
+
+---
+
+### Problem 03 — Find Top Student
+**Problem Statement:** সবচেয়ে বেশি marks পাওয়া student বের করো।
+
+```js
+function findTopStudent(students) {
+  if (students.length === 0) return null;
+
+  return students.reduce((top, student) =>
+    student.marks > top.marks ? student : top
+  );
+}
+
+console.log(findTopStudent(students));
+```
+
+- **Expected Output:** `{ name: "Maruf", marks: 90 }`
+- **Explanation:** প্রতিটি student-এর marks বর্তমান top student-এর সঙ্গে compare করা হয়।
+
+---
+
+### Problem 04 — Filter Passed Students
+**Problem Statement:** যেসব student `40` বা তার বেশি marks পেয়েছে, তাদের filter করো।
+
+```js
+function getPassedStudents(students) {
+  return students.filter(student => student.marks >= 40);
+}
+
+console.log(getPassedStudents([
+  { name: "Sakib", marks: 85 },
+  { name: "Rafi", marks: 35 },
+  { name: "Maruf", marks: 65 }
+]));
+```
+
+- **Expected Output:**
+```json
+[
+  { "name": "Sakib", "marks": 85 },
+  { "name": "Maruf", "marks": 65 }
+]
+```
+- **Explanation:** `filter()` pass করা student-দের নিয়ে নতুন array তৈরি করে।
+
+---
+
+### Problem 05 — Generate Student Result
+**Problem Statement:** Student-এর marks অনুযায়ী grade ও pass/fail result তৈরি করো।
+
+**Rules:**
+- `80` বা বেশি: `A+`
+- `70` বা বেশি: `A`
+- `60` বা বেশি: `B`
+- `50` বা বেশি: `C`
+- `40` বা বেশি: `D`
+- `40`-এর কম: `F`
+
+```js
+function generateResult(student) {
+  let grade;
+
+  if (student.marks >= 80) grade = "A+";
+  else if (student.marks >= 70) grade = "A";
+  else if (student.marks >= 60) grade = "B";
+  else if (student.marks >= 50) grade = "C";
+  else if (student.marks >= 40) grade = "D";
+  else grade = "F";
+
+  return {
+    ...student,
+    grade,
+    status: student.marks >= 40 ? "Passed" : "Failed"
+  };
+}
+
+console.log(generateResult({ name: "Sakib", marks: 85 }));
+```
+
+- **Expected Output:**
+```json
+{
+  "name": "Sakib",
+  "marks": 85,
+  "grade": "A+",
+  "status": "Passed"
+}
+```
+- **Explanation:** Object spread দিয়ে original student information রাখা হয়েছে। এরপর `grade` ও `status` যোগ করা হয়েছে।
+
+---
+
+## 02. Employee Management System
+
+### Problem 06 — Calculate Total Salary
+**Problem Statement:** সব employee-এর salary যোগ করে monthly salary expense বের করো।
+
+```js
+function calculateTotalSalary(employees) {
+  return employees.reduce(
+    (total, employee) => total + employee.salary,
+    0
+  );
+}
+
+const employees = [
+  { name: "Sakib", salary: 30000 },
+  { name: "Maruf", salary: 40000 },
+  { name: "Tamim", salary: 35000 }
+];
+
+console.log(calculateTotalSalary(employees));
+```
+
+- **Expected Output:** `105000`
+- **Explanation:** প্রতিটি employee-এর salary accumulator-এর সঙ্গে যোগ করা হয়।
+
+---
+
+### Problem 07 — Find Employee by Department
+**Problem Statement:** নির্দিষ্ট department-এর employee-দের বের করো।
+
+```js
+function getEmployeesByDepartment(employees, department) {
+  return employees.filter(
+    employee => employee.department === department
+  );
+}
+
+console.log(getEmployeesByDepartment([
+  { name: "Sakib", department: "IT" },
+  { name: "Maruf", department: "HR" },
+  { name: "Tamim", department: "IT" }
+], "IT"));
+```
+
+- **Expected Output:**
+```json
+[
+  { "name": "Sakib", "department": "IT" },
+  { "name": "Tamim", "department": "IT" }
+]
+```
+- **Explanation:** `filter()` department match করা employee-দের return করে।
+
+---
+
+### Problem 08 — Find Highest Paid Employee
+**Problem Statement:** সবচেয়ে বেশি salary পাওয়া employee বের করো।
+
+```js
+function findHighestPaidEmployee(employees) {
+  if (employees.length === 0) return null;
+
+  return employees.reduce((highest, employee) =>
+    employee.salary > highest.salary ? employee : highest
+  );
+}
+
+console.log(findHighestPaidEmployee([
+  { name: "Sakib", salary: 30000 },
+  { name: "Maruf", salary: 50000 },
+  { name: "Tamim", salary: 40000 }
+]));
+```
+
+- **Expected Output:** `{ name: "Maruf", salary: 50000 }`
+- **Explanation:** `reduce()` ব্যবহার করে highest salary পাওয়া employee-কে ধরে রাখা হয়।
+
+---
+
+### Problem 09 — Increase Employee Salary
+**Problem Statement:** সব employee-এর salary `10%` increase করে নতুন employee array তৈরি করো।
+
+```js
+function increaseSalary(employees, percentage) {
+  return employees.map(employee => ({
+    ...employee,
+    salary: employee.salary * (1 + percentage / 100)
+  }));
+}
+
+console.log(increaseSalary([
+  { name: "Sakib", salary: 30000 },
+  { name: "Maruf", salary: 40000 }
+], 10));
+```
+
+- **Expected Output:**
+```json
+[
+  { "name": "Sakib", "salary": 33000 },
+  { "name": "Maruf", "salary": 44000 }
+]
+```
+- **Explanation:** `map()` দিয়ে নতুন object তৈরি করা হয়। Original employee data পরিবর্তন হয় না।
+
+---
+
+### Problem 10 — Group Employees by Department
+**Problem Statement:** Employee-দের department অনুযায়ী group করো।
+
+```js
+function groupEmployees(employees) {
+  return employees.reduce((groups, employee) => {
+    const department = employee.department;
+
+    if (!groups[department]) {
+      groups[department] = [];
+    }
+
+    groups[department].push(employee);
+
+    return groups;
+  }, {});
+}
+
+console.log(groupEmployees([
+  { name: "Sakib", department: "IT" },
+  { name: "Maruf", department: "HR" },
+  { name: "Tamim", department: "IT" }
+]));
+```
+
+- **Expected Output:**
+```json
+{
+  "IT": [
+    { "name": "Sakib", "department": "IT" },
+    { "name": "Tamim", "department": "IT" }
+  ],
+  "HR": [
+    { "name": "Maruf", "department": "HR" }
+  ]
+}
+```
+- **Explanation:** Department অনুযায়ী object-এর key তৈরি হয়। Employee-দের সেই key-এর array-তে রাখা হয়।
+
+---
+
+## 03. E-commerce & Shopping Cart
+
+### Problem 11 — Calculate Cart Total
+**Problem Statement:** Shopping cart-এর প্রতিটি product-এর `price` ও `quantity` ব্যবহার করে total price বের করো।
+
+```js
+function calculateCartTotal(cart) {
+  return cart.reduce((total, item) => {
+    return total + item.price * item.quantity;
+  }, 0);
+}
+
+const cart = [
+  { name: "Laptop", price: 800, quantity: 1 },
+  { name: "Mouse", price: 20, quantity: 2 }
+];
+
+console.log(calculateCartTotal(cart));
+```
+
+- **Expected Output:** `840`
+- **Explanation:** প্রতিটি item-এর subtotal হলো `price × quantity`। সব subtotal যোগ করলে cart total পাওয়া যায়।
+
+---
+
+### Problem 12 — Apply Discount
+**Problem Statement:** Total purchase `1000` বা বেশি হলে `10%` discount apply করো।
+
+```js
+function applyDiscount(total) {
+  if (total >= 1000) {
+    return total * 0.9;
+  }
+
+  return total;
+}
+
+console.log(applyDiscount(1500));
+console.log(applyDiscount(800));
+```
+
+- **Expected Output:** `1350`, `800`
+- **Explanation:** `1000` বা তার বেশি হলে total-এর `90%` payment করতে হয়।
+
+---
+
+### Problem 13 — Add Product to Cart
+**Problem Statement:** Cart-এ নতুন product add করো। একই ID-এর product থাকলে quantity বাড়াও।
+
+```js
+function addToCart(cart, newProduct) {
+  const existing = cart.find(item => item.id === newProduct.id);
+
+  if (existing) {
+    return cart.map(item =>
+      item.id === newProduct.id
+        ? { ...item, quantity: item.quantity + newProduct.quantity }
+        : item
+    );
+  }
+
+  return [...cart, newProduct];
+}
+
+const cart = [
+  { id: 1, name: "Mouse", quantity: 1 }
+];
+
+console.log(addToCart(cart, {
+  id: 1,
+  name: "Mouse",
+  quantity: 2
+}));
+```
+
+- **Expected Output:** `[{ id: 1, name: "Mouse", quantity: 3 }]`
+- **Explanation:** Product আগে থাকলে quantity বাড়ানো হয়। না থাকলে নতুন product cart-এ যোগ হয়।
+
+---
+
+### Problem 14 — Remove Product from Cart
+**Problem Statement:** Cart থেকে নির্দিষ্ট product ID remove করো।
+
+```js
+function removeFromCart(cart, productId) {
+  return cart.filter(item => item.id !== productId);
+}
+
+console.log(removeFromCart([
+  { id: 1, name: "Laptop" },
+  { id: 2, name: "Mouse" },
+  { id: 3, name: "Keyboard" }
+], 2));
+```
+
+- **Expected Output:** `[{ id: 1, name: "Laptop" }, { id: 3, name: "Keyboard" }]`
+- **Explanation:** `filter()` target ID ছাড়া বাকি item-গুলো return করে।
+
+---
+
+### Problem 15 — Calculate Shipping Cost
+**Problem Statement:** Order total অনুযায়ী shipping cost বের করো।
+
+**Rules:**
+- `1000` বা বেশি: Free Shipping (`0`)
+- `500` থেকে `999`: `60` টাকা
+- `500`-এর কম: `100` টাকা
+
+```js
+function calculateShipping(total) {
+  if (total >= 1000) return 0;
+  if (total >= 500) return 60;
+
+  return 100;
+}
+
+console.log(calculateShipping(1200));
+console.log(calculateShipping(700));
+console.log(calculateShipping(300));
+```
+
+- **Expected Output:** `0`, `60`, `100`
+- **Explanation:** Order amount অনুযায়ী shipping charge return করা হচ্ছে।
+
+---
+
+## 04. Expense Tracker & Finance
+
+### Problem 16 — Calculate Total Expenses
+**Problem Statement:** সব expense-এর amount যোগ করো।
+
+```js
+function calculateExpenses(expenses) {
+  return expenses.reduce(
+    (total, expense) => total + expense.amount,
+    0
+  );
+}
+
+console.log(calculateExpenses([
+  { title: "Food", amount: 500 },
+  { title: "Transport", amount: 200 },
+  { title: "Internet", amount: 1000 }
+]));
+```
+
+- **Expected Output:** `1700`
+- **Explanation:** `reduce()` দিয়ে expense amount-গুলো যোগ করা হয়।
+
+---
+
+### Problem 17 — Calculate Remaining Balance
+**Problem Statement:** Monthly income থেকে total expense বাদ দিয়ে remaining balance বের করো।
+
+```js
+function calculateBalance(income, expenses) {
+  const totalExpense = expenses.reduce(
+    (total, expense) => total + expense.amount,
+    0
+  );
+
+  return income - totalExpense;
+}
+
+console.log(calculateBalance(30000, [
+  { amount: 5000 },
+  { amount: 3000 },
+  { amount: 2000 }
+]));
+```
+
+- **Expected Output:** `20000`
+- **Explanation:** Balance হলো income থেকে expense বাদ দেওয়ার পর অবশিষ্ট টাকা।
+
+---
+
+### Problem 18 — Find Highest Expense
+**Problem Statement:** Expense list থেকে সবচেয়ে বেশি amount-এর expense বের করো।
+
+```js
+function findHighestExpense(expenses) {
+  if (expenses.length === 0) return null;
+
+  return expenses.reduce((highest, expense) =>
+    expense.amount > highest.amount ? expense : highest
+  );
+}
+
+console.log(findHighestExpense([
+  { title: "Food", amount: 500 },
+  { title: "Rent", amount: 10000 },
+  { title: "Transport", amount: 300 }
+]));
+```
+
+- **Expected Output:** `{ title: "Rent", amount: 10000 }`
+- **Explanation:** প্রতিটি expense-এর amount compare করে maximum expense বের করা হয়।
+
+---
+
+### Problem 19 — Group Expenses by Category
+**Problem Statement:** Expense-গুলো category অনুযায়ী group করে total amount বের করো।
+
+```js
+function groupExpenses(expenses) {
+  return expenses.reduce((result, expense) => {
+    const category = expense.category;
+
+    result[category] = (result[category] || 0) + expense.amount;
+
+    return result;
+  }, {});
+}
+
+console.log(groupExpenses([
+  { category: "Food", amount: 500 },
+  { category: "Transport", amount: 200 },
+  { category: "Food", amount: 300 }
+]));
+```
+
+- **Expected Output:** `{ Food: 800, Transport: 200 }`
+- **Explanation:** একই category-এর expense একত্রে যোগ করা হয়।
