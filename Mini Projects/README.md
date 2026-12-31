@@ -14,6 +14,10 @@ A curated collection of interactive **Vanilla JavaScript** mini projects built a
 | 04 | **Todo List** | [`Todo List`](./Todo%20List) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Todo%20List/) | Add, edit, delete, task filters, LocalStorage |
 | 05 | **Student Management System** | [`Student Management System`](./Student%20Management%20System) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Student%20Management%20System/) | Add, edit, delete and search student records, grades, LocalStorage |
 | 06 | **Quiz Application** | [`Quiz Application`](./Quiz%20Application) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Quiz%20Application/) | Quiz questions, progress bar, result summary |
+| 07 | **Weather Application** | [`Weather Application`](./Weather%20Application) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Weather%20Application/) | City search, current weather, OpenWeatherMap API, loading and error messages |
+| 08 | **Random Password Generator** | [`Random-Password-Generator`](./Random-Password-Generator) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Random-Password-Generator/) | Custom length, character options, strength indicator, copy to clipboard |
+| 09 | **Expense Tracker** | [`Expense-Tracker`](./Expense-Tracker) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Expense-Tracker/) | Income and expenses, balance summary, delete transactions, LocalStorage |
+| 10 | **Shopping Cart** | [`Shopping-Cart`](./Shopping-Cart) | [Live Demo](https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Shopping-Cart/) | Add to cart, quantity control, remove items, total price, LocalStorage |
 
 ---
 
@@ -36,18 +40,38 @@ A curated collection of interactive **Vanilla JavaScript** mini projects built a
 
 ### 4. Todo List
 - **Folder:** `Todo List/`
-- **Live Demo:** http://127.0.0.1:5500/JavaScript-Mastery/Mini%20Projects/Todo%20List/index.html
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Todo%20List/
 - **Highlights:** Task list where tasks can be added, edited, deleted and filtered, and stay saved after a page refresh.
 
 ### 5. Student Management System
 - **Folder:** `Student Management System/`
-- **Live Demo:** http://127.0.0.1:5500/JavaScript-Mastery/Mini%20Projects/Student%20Management%20System/index.html
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Student%20Management%20System/
 - **Highlights:** Manage student records and grades with search, and keep the data saved in the browser.
 
 ### 6. Quiz Application
 - **Folder:** `Quiz Application/`
-- **Live Demo:**http://127.0.0.1:5500/JavaScript-Mastery/Mini%20Projects/Quiz%20Application/index.html
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Quiz%20Application/
 - **Highlights:** Answer quiz questions, follow your progress with a progress bar and see a result summary.
+
+### 7. Weather Application
+- **Folder:** `Weather Application/`
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Weather%20Application/
+- **Highlights:** Search any city to see its current weather, with a loading state and friendly error messages.
+
+### 8. Random Password Generator
+- **Folder:** `Random-Password-Generator/`
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Random-Password-Generator/
+- **Highlights:** Generate passwords from 6 to 32 characters, check their strength and copy them in one click.
+
+### 9. Expense Tracker
+- **Folder:** `Expense-Tracker/`
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Expense-Tracker/
+- **Highlights:** Record income and expenses, see the current balance and keep the data saved in the browser.
+
+### 10. Shopping Cart
+- **Folder:** `Shopping-Cart/`
+- **Live Demo:** https://sakib228.github.io/JavaScript-Mastery/Mini%20Projects/Shopping-Cart/
+- **Highlights:** Add products to a cart, change quantities, remove items and see the total price.
 
 ---
 
@@ -68,5 +92,9 @@ Mini Projects/
 ├── Todo List/
 ├── Student Management System/
 ├── Quiz Application/
+├── Weather Application/
+├── Random-Password-Generator/
+├── Expense-Tracker/
+├── Shopping-Cart/
 └── README.md
 ```
