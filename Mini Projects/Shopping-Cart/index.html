@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <h1>Simple Shop</h1>
+      <a href="#cart" class="cart-link">🛒 Cart (<span id="cartCount">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section aria-labelledby="productsTitle">
+      <h2 id="productsTitle">Products</h2>
+      <!-- Product cards are added by script.js -->
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <aside class="cart" id="cart" aria-labelledby="cartTitle">
+      <h2 id="cartTitle">Your Cart</h2>
+
+      <div class="empty-cart" id="emptyCart">
+        <span aria-hidden="true">🛒</span>
+        <p>Your cart is empty.<br>Add a product to get started.</p>
+      </div>
+
+      <ul class="cart-list" id="cartList"></ul>
+
+      <dl class="summary">
+        <div><dt>Total Items</dt><dd id="totalItems">0</dd></div>
+        <div><dt>Subtotal</dt><dd id="subtotal">৳0</dd></div>
+        <div class="total"><dt>Total Price</dt><dd id="totalPrice">৳0</dd></div>
+      </dl>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
