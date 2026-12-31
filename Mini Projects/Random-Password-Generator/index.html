@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+    <h1>Password Generator</h1>
+    <p class="subtitle">Choose your options and create a random password.</p>
+
+    <!-- Result and copy button -->
+    <div class="output">
+      <label for="passwordOutput" class="visually-hidden">Generated password</label>
+      <input type="text" id="passwordOutput" placeholder="Your password" readonly>
+      <button type="button" class="copy-btn" id="copyButton">Copy</button>
+    </div>
+
+    <p class="strength">Strength: <strong id="strengthText">-</strong></p>
+    <div class="strength-bar"><div id="strengthFill"></div></div>
+
+    <form id="generatorForm" novalidate>
+      <div class="length-row">
+        <label for="lengthNumber">Password length</label>
+        <input type="number" id="lengthNumber" min="6" max="32" value="12">
+      </div>
+      <input type="range" id="lengthSlider" min="6" max="32" value="12" aria-label="Password length slider">
+
+      <fieldset>
+        <legend>Include</legend>
+        <label><input type="checkbox" id="uppercase" checked> Uppercase Letters (A–Z)</label>
+        <label><input type="checkbox" id="lowercase" checked> Lowercase Letters (a–z)</label>
+        <label><input type="checkbox" id="numbers" checked> Numbers (0–9)</label>
+        <label><input type="checkbox" id="symbols" checked> Symbols (!@#$%^&amp;*)</label>
+      </fieldset>
+
+      <button type="submit" class="generate-btn">Generate Password</button>
+    </form>
+
+    <!-- Success and validation messages -->
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
