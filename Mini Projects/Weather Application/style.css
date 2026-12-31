@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  background: #e8f1fb;
+  color: #1f2937;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+}
+
+.weather-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 1.25rem;
+}
+
+/* ===== Search ===== */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+}
+
+input:focus,
+button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+button {
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: wait;
+}
+
+.message {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.message.error {
+  color: #b91c1c;
+}
+
+/* ===== Result ===== */
+.result {
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.temperature {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.condition {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.description {
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.details div {
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 0.6rem 0.3rem;
+}
+
+dt {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+dd {
+  font-weight: 700;
+}
+
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+
+  .weather-card {
+    padding: 1.25rem;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+}

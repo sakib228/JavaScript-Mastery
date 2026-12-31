@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Application</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="weather-card">
+    <h1>Weather App</h1>
+    <p class="subtitle">Search a city to see its current weather.</p>
+
+    <!-- A form lets the Enter key search too -->
+    <form class="search-form" id="searchForm">
+      <label for="cityInput" class="visually-hidden">City name</label>
+      <input type="text" id="cityInput" placeholder="Enter city name, e.g. Dhaka" autocomplete="off">
+      <button type="submit" id="searchButton">Search</button>
+    </form>
+
+    <!-- Loading and error messages -->
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+
+    <!-- Hidden until weather data arrives -->
+    <section class="result" id="result" hidden>
+      <h2 id="cityName"></h2>
+      <img id="weatherIcon" src="" alt="" width="100" height="100">
+      <p class="temperature" id="temperature"></p>
+      <p class="condition" id="condition"></p>
+      <p class="description" id="description"></p>
+
+      <dl class="details">
+        <div>
+          <dt>Feels like</dt>
+          <dd id="feelsLike"></dd>
+        </div>
+        <div>
+          <dt>Humidity</dt>
+          <dd id="humidity"></dd>
+        </div>
+        <div>
+          <dt>Wind</dt>
+          <dd id="windSpeed"></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
